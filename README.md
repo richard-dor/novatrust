@@ -21,6 +21,14 @@ The [003A interface and architecture](docs/architecture/enterprise-blueprint.md)
 describe the approved business model and outstanding assumptions. S1 validation
 is separate from the S0 assurance demonstration and creates no estate.
 
+## Validate common control contracts
+
+After installation, run `python -m novatrust.control_catalog --export-summary`
+for a synthetic example of one objective with two implementations. See the
+[003B1 contracts](docs/architecture/control-contracts.md) for revision checks,
+applicability, mapping direction and export restrictions. Validation performs
+no assessment and makes no compliance determination.
+
 ## Run Operation Customer Trust
 
 Use Python 3.12+ from the checkout root. The following commands use a POSIX shell.
