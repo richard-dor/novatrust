@@ -1,0 +1,23 @@
+digraph contracts {
+ graph [bgcolor="white", pad=0.25, nodesep=0.42, ranksep=0.52, fontname="DejaVu Sans", labelloc=t, fontsize=18, label="003B1    /    Common control contracts 1.0"];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, margin="0.18,0.12", color="#64748B", fontcolor="#172B4D", fillcolor="#DBEAFE"];
+ edge [color="#475569", fontname="DejaVu Sans", fontsize=10, fontcolor="#334155", arrowsize=0.7];
+ objective [label="Objective revision\nOBJ1@1 · manual",fillcolor="#DCFCE7"];
+ relation [label="Reviewed mapping\nMAP1@1 · supports",fillcolor="#EDE9FE"];
+ requirement [label="Requirement reference\nREQ1@1"];
+ source [label="Fictional source edition\nSRC1@1"];
+ {rank=same; objective; relation; requirement}
+ objective -> relation [label="focal"];
+ relation -> requirement [label="target"];
+ source -> requirement [label="native reference"];
+ decision [label="Applicability\nAPP1@1 · internal",fillcolor="#FEF3C7"];
+ requirement -> decision [label="scope + facts"];
+ impl [label="Implementation\nIMP1@1 · SYS004",fillcolor="#DCFCE7"];
+ objective -> impl [label="objective"];
+ relation -> impl [label="reviewed link"];
+ decision -> impl [label="applicable"];
+ procedure [label="Procedure\nPROC1@1 · human steps",fillcolor="#DCFCE7"];
+ impl -> procedure [label="subject + evidence contract"];
+ future [label="Future assessment boundary\nEvidence → result → finding → decision",style="rounded,dashed",fillcolor="#F1F5F9"];
+ procedure -> future [style=dashed,label="no execution in B1"];
+}

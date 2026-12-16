@@ -1,0 +1,258 @@
+{
+  "version": "1.0",
+  "blueprint": "1.2",
+  "synthetic": true,
+  "sources": [
+    {
+      "id": "SRC1",
+      "revision": 1,
+      "lifecycle": "active",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Original NovaTrust fictional review exercise, December 2026",
+      "publisher": "Fictional Review Council",
+      "title": "Archive exercise",
+      "edition": "2026-A",
+      "url": "https://council.example/exercise/1",
+      "kind": "fictional",
+      "retrieved": "2026-12-01",
+      "acquired": false,
+      "sha256": null
+    },
+    {
+      "id": "SRC2",
+      "revision": 1,
+      "lifecycle": "active",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Original NovaTrust fictional review exercise, December 2026",
+      "publisher": "Fictional Review Council",
+      "title": "Review queue exercise",
+      "edition": "2026-A",
+      "url": "https://council.example/exercise/2",
+      "kind": "fictional",
+      "retrieved": "2026-12-01",
+      "acquired": false,
+      "sha256": null
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ1",
+      "revision": 1,
+      "lifecycle": "active",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Original NovaTrust fictional review exercise, December 2026",
+      "source": "SRC1@1",
+      "native": "Exercise 001.a(01)",
+      "locator": "Part A",
+      "scope": [
+        "SYS004"
+      ],
+      "local_text": null
+    },
+    {
+      "id": "REQ2",
+      "revision": 1,
+      "lifecycle": "active",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Original NovaTrust fictional review exercise, December 2026",
+      "source": "SRC2@1",
+      "native": "Exercise 002.a(01)",
+      "locator": "Part A",
+      "scope": [
+        "SYS012"
+      ],
+      "local_text": null
+    }
+  ],
+  "applicability": [
+    {
+      "id": "APP1",
+      "revision": 1,
+      "lifecycle": "active",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Original NovaTrust fictional review exercise, December 2026",
+      "requirement": "REQ1@1",
+      "scope": "SYS004",
+      "basis": "internal",
+      "state": "applicable",
+      "rationale": "Selected for the internal evidence handling exercise.",
+      "facts": [
+        "SYS004 holds synthetic assurance records."
+      ],
+      "reviewer": "P006",
+      "effective": "2026-12-03",
+      "review_trigger": "System ownership or data boundary changes"
+    },
+    {
+      "id": "APP2",
+      "revision": 1,
+      "lifecycle": "active",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Original NovaTrust fictional review exercise, December 2026",
+      "requirement": "REQ2@1",
+      "scope": "SYS012",
+      "basis": "internal",
+      "state": "applicable",
+      "rationale": "Selected for the internal evidence handling exercise.",
+      "facts": [
+        "SYS012 holds synthetic assurance records."
+      ],
+      "reviewer": "P006",
+      "effective": "2026-12-03",
+      "review_trigger": "System ownership or data boundary changes"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "OBJ1",
+      "revision": 1,
+      "lifecycle": "active",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Original NovaTrust fictional review exercise, December 2026",
+      "statement": "Require another person to review each evidence release before it leaves its queue.",
+      "external_reference": null,
+      "authorization": null,
+      "domain": "Evidence stewardship",
+      "owner": "P006",
+      "rationale": "Reduce the risk of self-approved disclosures.",
+      "scope": [
+        "SYS004",
+        "SYS012"
+      ],
+      "mode": "manual"
+    }
+  ],
+  "mappings": [
+    {
+      "id": "MAP1",
+      "revision": 1,
+      "lifecycle": "active",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Original NovaTrust fictional review exercise, December 2026",
+      "focal": "OBJ1@1",
+      "target": "REQ1@1",
+      "direction": "focal_to_target",
+      "relation": "supports",
+      "rationale": "Independent release review supports archive oversight.",
+      "limitations": "Illustrative only. No publisher endorsement or assurance conclusion.",
+      "upstream_value": null,
+      "review": "reviewed",
+      "reviewer": "P016",
+      "reviewed_at": "2026-12-04T12:00:00Z"
+    },
+    {
+      "id": "MAP2",
+      "revision": 1,
+      "lifecycle": "active",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Original NovaTrust fictional review exercise, December 2026",
+      "focal": "OBJ1@1",
+      "target": "REQ2@1",
+      "direction": "focal_to_target",
+      "relation": "intersects",
+      "rationale": "Queue review overlaps the independent release step.",
+      "limitations": "Illustrative only. No publisher endorsement or assurance conclusion.",
+      "upstream_value": null,
+      "review": "reviewed",
+      "reviewer": "P016",
+      "reviewed_at": "2026-12-04T12:00:00Z"
+    }
+  ],
+  "implementations": [
+    {
+      "id": "IMP1",
+      "revision": 1,
+      "lifecycle": "active",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Original NovaTrust fictional review exercise, December 2026",
+      "objective": "OBJ1@1",
+      "scope": "SYS004",
+      "owner": "P003",
+      "applicability": "APP1@1",
+      "mapping": "MAP1@1",
+      "parameters": [
+        {
+          "name": "queue",
+          "value": "archive"
+        }
+      ],
+      "dependencies": [],
+      "inherits": null,
+      "effective": "2026-12-05",
+      "expires": null
+    },
+    {
+      "id": "IMP2",
+      "revision": 1,
+      "lifecycle": "active",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Original NovaTrust fictional review exercise, December 2026",
+      "objective": "OBJ1@1",
+      "scope": "SYS012",
+      "owner": "P006",
+      "applicability": "APP2@1",
+      "mapping": "MAP2@1",
+      "parameters": [
+        {
+          "name": "queue",
+          "value": "review"
+        }
+      ],
+      "dependencies": [],
+      "inherits": null,
+      "effective": "2026-12-05",
+      "expires": null
+    }
+  ],
+  "procedures": [
+    {
+      "id": "PROC1",
+      "revision": 1,
+      "lifecycle": "active",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Original NovaTrust fictional review exercise, December 2026",
+      "implementation": "IMP1@1",
+      "subject": "SYS004",
+      "evidence_contract": "Dated release ticket with contributor, reviewer and approval time",
+      "freshness_hours": 24,
+      "mode": "manual",
+      "code": null,
+      "steps": [
+        "Select a ticket for the named queue.",
+        "Compare contributor and reviewer identities.",
+        "Record whether approval preceded release."
+      ]
+    },
+    {
+      "id": "PROC2",
+      "revision": 1,
+      "lifecycle": "active",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Original NovaTrust fictional review exercise, December 2026",
+      "implementation": "IMP2@1",
+      "subject": "SYS012",
+      "evidence_contract": "Dated release ticket with contributor, reviewer and approval time",
+      "freshness_hours": 24,
+      "mode": "manual",
+      "code": null,
+      "steps": [
+        "Select a ticket for the named queue.",
+        "Compare contributor and reviewer identities.",
+        "Record whether approval preceded release."
+      ]
+    }
+  ]
+}
