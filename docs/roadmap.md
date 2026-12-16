@@ -1,6 +1,6 @@
 # NovaTrust — Capability roadmap
 
-**Revision:** 1.1 · 2026-12-15 · Scoped, not implemented
+**Revision:** 1.1 · 2026-12-15 · Historical scope baseline. See [NVT-5 evidence](engineering/nvt-5.md) for current implementation and verification.
 
 ![Scope map](assets/diagrams/capabilities.svg)
 

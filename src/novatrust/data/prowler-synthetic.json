@@ -1,0 +1,34 @@
+[
+  {
+    "metadata": {
+      "event_code": "s3_bucket_public_access",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.5.0"
+      },
+      "version": "1.4.0"
+    },
+    "severity_id": 4,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_id": 1,
+    "activity_id": 1,
+    "finding_info": {
+      "title": "Synthetic bucket visibility check",
+      "uid": "synthetic-001"
+    },
+    "resources": [
+      {
+        "uid": "arn:aws:s3:::orion-example"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "time": 1797292800,
+    "type_uid": 200401
+  }
+]

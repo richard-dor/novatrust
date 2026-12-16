@@ -1,0 +1,1 @@
+"""NovaTrust synthetic assurance scenario."""
