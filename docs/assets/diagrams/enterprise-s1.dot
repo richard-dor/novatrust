@@ -1,0 +1,27 @@
+digraph S1 {
+  graph [rankdir=TB, bgcolor="white", pad=0.3, nodesep=0.45, ranksep=0.55, fontname="DejaVu Sans", labelloc=t, fontsize=18, label="Orion Dynamics  /  S1 design targets  •  Blueprint 1.2"];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, margin="0.16,0.12", color="#64748B", fontcolor="#172B4D", fillcolor="#F1F5F9"];
+  edge [color="#475569", fontname="DejaVu Sans", fontsize=10, fontcolor="#334155", arrowsize=0.7];
+  ceo [label="CEO  P001\nDelegated risk authority", fillcolor="#DBEAFE"];
+  committee [label="Audit Committee\nOutside employee hierarchy", fillcolor="#FEF3C7"];
+  {rank=same; ceo; committee}
+  first [label="First line  /  Operate\n10 departments · 242 staff\nIncludes CISO P004",fillcolor="#DCFCE7"];
+  second [label="Second line  /  Challenge\nCCRO P006 · 6 staff\nSYS012  NovaTrust",fillcolor="#EDE9FE"];
+  third [label="Third line  /  Independent audit\nP016 · 2 staff\nSYS016  Audit workpapers", fillcolor="#FEF3C7"];
+  {rank=same; first; second; third}
+  ceo -> first [label="oversight"];
+  ceo -> second [label="administrative"];
+  ceo -> third [label="administrative"];
+  committee -> third [label="functional",style=dashed];
+  corp [label="Corporate IT\nHRIS → directory → endpoints\n370 identities · 340 devices",fillcolor="#DBEAFE"];
+  prod [label="Production\n12 repositories · 9 AWS accounts\nPayment orchestration",fillcolor="#DBEAFE"];
+  evidence [label="Shared evidence  SYS004\nP003 technical custody\nP006 review policy",fillcolor="#EDE9FE"];
+  {rank=same; corp; prod; evidence}
+  first -> corp;
+  first -> prod;
+  corp -> prod [label="federation",style=dashed];
+  second -> evidence [label="review"];
+  third -> evidence [label="assess",style=dashed];
+  provider [label="External processor  SYS005\nHosted checkout and direct settlement\nScope unverified"];
+  prod -> provider [label="redirect / token exchange"];
+}

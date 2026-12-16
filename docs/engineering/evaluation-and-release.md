@@ -4,6 +4,15 @@
 
 ![Release decision flow](../assets/diagrams/release.svg)
 
+## Additional scale gates
+
+[AMD-03 §6](../decisions/BIP-AMD-03-enterprise-simulation-and-assurance-at-scale.md) adds SG01–SG10 to the original gates below.
+[003A](../architecture/enterprise-blueprint.md) provides S0 regression evidence
+and checks S1 configuration assumptions. Inventory generation, catalog rights,
+population evaluation, accuracy, correlation, benchmarks, human governance,
+consumability measurements and release authorization remain open. Wave 1
+synthetic MVP acceptance alone cannot close RG01 or authorize a tag.
+
 ## Required exit criteria
 
 | Gate | Required evidence | Current status |

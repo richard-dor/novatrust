@@ -2,15 +2,19 @@
 
 **Revision:** 1.1 · 2026-12-15 · Historical scope baseline. See [NVT-5 evidence](engineering/nvt-5.md) for current implementation and verification.
 
+[AMD-03](decisions/BIP-AMD-03-enterprise-simulation-and-assurance-at-scale.md) introduces the [S1 configuration foundation](architecture/enterprise-blueprint.md)
+before Wave 2. The [public catalog](capabilities/README.md) records current
+delivery depth. The original GHM assignments and release gates remain separate.
+
 ![Scope map](assets/diagrams/capabilities.svg)
 
 | ID | Capability | Initial artifact / behavior | Depth | State |
 |---|---|---|---|---|
-| M01 | ITGC testing | Ten test definitions; shared checks; results | Executable | Scoped; unverified |
-| M02 | SOC 2 foundation | Scope/readiness memo linked to controls | Documentation | Scoped; unverified |
-| M03 | Access review | Synthetic HR/access reconciliation; departed and unapproved privilege | Executable | Scoped; unverified |
-| M04 | PBC tracker | Generate evidence register including missing | Generated | Scoped; unverified |
-| M05 | Risk register | Five risks linked to obligations, assets and controls | Data | Scoped; unverified |
+| M01 | ITGC testing | Ten test definitions; shared checks; results | Executable | Accepted synthetic MVP |
+| M02 | SOC 2 foundation | Scope/readiness memo linked to controls | Documentation | Accepted synthetic MVP |
+| M03 | Access review | Synthetic HR/access reconciliation; departed and unapproved privilege | Executable | Accepted synthetic MVP |
+| M04 | PBC tracker | Generate evidence register including missing | Generated | Accepted synthetic MVP |
+| M05 | Risk register | Five risks linked to obligations, assets and controls | Data | Accepted synthetic MVP |
 | M06 | Cyber risk memo | Synthetic underwriting-style memo; no SEC analysis | Documentation | Scoped; unverified |
 | M07 | PCI/SOC 2 overlap | Payment flow, provisional scope and mappings; no validated SAQ | Documentation | Scoped; unverified |
 | M08 | Contract terms | Three original clauses, approvals and links | Data | Scoped; unverified |

@@ -1,0 +1,847 @@
+{
+  "blueprint_version": "1.2",
+  "id": "ORION-ENTERPRISE-S1",
+  "synthetic": true,
+  "assessment_date": "2026-12-15",
+  "seed": 20261216,
+  "domain": "orion.example",
+  "legacy_reference": "src/novatrust/data/orion.json",
+  "enterprise": {
+    "name": "Orion Dynamics",
+    "business": "B2B payment orchestration, merchant operations and reconciliation software",
+    "headquarters": "New York, USA",
+    "work_model": "hybrid",
+    "payment_model": "Processor-hosted payment collection; token and authenticated status exchange; processor/acquirer settles directly to merchant; no intended Orion custody of merchant funds or collection of PAN/CVV. Assumption, subject to validation.",
+    "lanes": [
+      "corporate_it",
+      "production"
+    ],
+    "active_employees": 250,
+    "departed_people": 25,
+    "value_chain": [
+      "Marketing and demand generation",
+      "Sales and contracting",
+      "Merchant onboarding and provider enrollment",
+      "Product and Engineering",
+      "Payment orchestration and operations",
+      "Reconciliation and support",
+      "Customer Success: adoption, renewals, expansion"
+    ],
+    "market": "US-only initial contracted service; EEA expansion prospect, no approved launch"
+  },
+  "departments": [
+    {
+      "id": "EXEC",
+      "name": "Executive Office",
+      "active_headcount": 2,
+      "accountable_person": "P001",
+      "team_allocations": {
+        "CEO": 1,
+        "Executive support": 1
+      }
+    },
+    {
+      "id": "PROD",
+      "name": "Product & Engineering",
+      "active_headcount": 95,
+      "accountable_person": "P002",
+      "team_allocations": {
+        "Software Engineering": 40,
+        "Platform Engineering, SRE & DevOps": 16,
+        "Product Management & Design": 12,
+        "Data Engineering & Analytics": 8,
+        "AI & Automation": 8,
+        "QA & Test Engineering": 7,
+        "Architecture & CTO Office": 4
+      }
+    },
+    {
+      "id": "SALES",
+      "name": "Sales & Marketing",
+      "active_headcount": 60,
+      "accountable_person": "P013",
+      "team_allocations": {
+        "Account executives": 20,
+        "Sales development": 14,
+        "Solutions engineering": 8,
+        "Marketing": 10,
+        "Revenue operations": 5,
+        "Commercial leadership": 3
+      }
+    },
+    {
+      "id": "CUSTOMER",
+      "name": "Customer Success",
+      "active_headcount": 27,
+      "accountable_person": "P015",
+      "team_allocations": {
+        "Customer success managers": 10,
+        "Technical account managers": 5,
+        "Onboarding specialists": 5,
+        "Customer support": 5,
+        "Renewals & expansion": 1,
+        "CS leadership": 1
+      }
+    },
+    {
+      "id": "OPERATIONS",
+      "name": "Payment Operations",
+      "active_headcount": 26,
+      "accountable_person": "P014",
+      "team_allocations": {
+        "Operations leadership": 1,
+        "Operations staff": 25
+      }
+    },
+    {
+      "id": "FIN",
+      "name": "Finance",
+      "active_headcount": 10,
+      "accountable_person": "P008",
+      "team_allocations": {
+        "Finance leadership": 1,
+        "Finance staff": 9
+      }
+    },
+    {
+      "id": "SEC",
+      "name": "Security Operations & Engineering",
+      "active_headcount": 9,
+      "accountable_person": "P004",
+      "team_allocations": {
+        "CISO": 1,
+        "Security staff": 8
+      }
+    },
+    {
+      "id": "IT",
+      "name": "Corporate IT",
+      "active_headcount": 6,
+      "accountable_person": "P007",
+      "team_allocations": {
+        "IT Operations Manager": 1,
+        "Identity and SaaS Administrator": 1,
+        "Endpoint Management Engineer": 1,
+        "IT Systems Engineer": 1,
+        "IT Support Specialists": 2
+      }
+    },
+    {
+      "id": "ASSURE",
+      "name": "GRC, Risk & Compliance",
+      "active_headcount": 6,
+      "accountable_person": "P006",
+      "team_allocations": {
+        "CCRO": 1,
+        "GRC Engineering Lead": 1,
+        "GRC Engineer": 1,
+        "Risk & Compliance Analyst": 1,
+        "Third-Party Risk Analyst": 1,
+        "Assurance Analyst": 1
+      }
+    },
+    {
+      "id": "HR",
+      "name": "Human Resources",
+      "active_headcount": 4,
+      "accountable_person": "P010",
+      "team_allocations": {
+        "Head of People": 1,
+        "HR Business Partner / Generalist": 1,
+        "Talent Acquisition Specialist": 1,
+        "People Operations & Benefits Specialist": 1
+      }
+    },
+    {
+      "id": "LEGAL",
+      "name": "Legal & Privacy",
+      "active_headcount": 3,
+      "accountable_person": "P009",
+      "team_allocations": {
+        "Legal & Privacy Counsel": 1,
+        "Legal staff": 2
+      }
+    },
+    {
+      "id": "AUDIT",
+      "name": "Internal Audit",
+      "active_headcount": 2,
+      "accountable_person": "P016",
+      "team_allocations": {
+        "Head of Internal Audit": 1,
+        "Internal Auditor": 1
+      }
+    }
+  ],
+  "anchor_people": [
+    {
+      "id": "P001",
+      "display_label": "Executive",
+      "role": "CEO and risk authority",
+      "manager": null,
+      "department": "EXEC",
+      "active": true
+    },
+    {
+      "id": "P002",
+      "display_label": "CTO",
+      "role": "Chief Technology Officer and Chief Architect",
+      "manager": "P001",
+      "department": "PROD",
+      "active": true
+    },
+    {
+      "id": "P003",
+      "display_label": "Automation Lead",
+      "role": "AI and Automation Engineer and team lead",
+      "manager": "P002",
+      "department": "PROD",
+      "active": true
+    },
+    {
+      "id": "P004",
+      "display_label": "CISO",
+      "role": "Chief Information Security Officer and Security Operations Lead",
+      "manager": "P001",
+      "department": "SEC",
+      "active": true
+    },
+    {
+      "id": "P005",
+      "display_label": "Security Engineer",
+      "role": "Security Engineer",
+      "manager": "P004",
+      "department": "SEC",
+      "active": true
+    },
+    {
+      "id": "P006",
+      "display_label": "CCRO",
+      "role": "Chief Compliance & Risk Officer and second-line Assurance Lead",
+      "manager": "P001",
+      "department": "ASSURE",
+      "active": true
+    },
+    {
+      "id": "P007",
+      "display_label": "IT Manager",
+      "role": "IT Operations Manager",
+      "manager": "P002",
+      "department": "IT",
+      "active": true
+    },
+    {
+      "id": "P008",
+      "display_label": "CFO",
+      "role": "Chief Financial Officer",
+      "manager": "P001",
+      "department": "FIN",
+      "active": true
+    },
+    {
+      "id": "P009",
+      "display_label": "Legal Lead",
+      "role": "Legal & Privacy Counsel",
+      "manager": "P001",
+      "department": "LEGAL",
+      "active": true
+    },
+    {
+      "id": "P010",
+      "display_label": "HR Lead",
+      "role": "Head of People",
+      "manager": "P014",
+      "department": "HR",
+      "active": true
+    },
+    {
+      "id": "P011",
+      "display_label": "Product Engineering Lead",
+      "role": "Product Engineering",
+      "manager": "P002",
+      "department": "PROD",
+      "active": true
+    },
+    {
+      "id": "P012",
+      "display_label": "Former Operator",
+      "role": "Former operator",
+      "manager": "P007",
+      "department": "IT",
+      "active": false
+    },
+    {
+      "id": "P013",
+      "display_label": "CRO",
+      "role": "Chief Revenue Officer",
+      "department": "SALES",
+      "manager": "P001",
+      "active": true
+    },
+    {
+      "id": "P014",
+      "display_label": "COO",
+      "role": "Chief Operating Officer",
+      "department": "OPERATIONS",
+      "manager": "P001",
+      "active": true
+    },
+    {
+      "id": "P015",
+      "display_label": "CS Lead",
+      "role": "Head of Customer Success",
+      "department": "CUSTOMER",
+      "manager": "P013",
+      "active": true
+    },
+    {
+      "id": "P016",
+      "display_label": "Audit Lead",
+      "role": "Head of Internal Audit",
+      "department": "AUDIT",
+      "manager": "P001",
+      "active": true
+    }
+  ],
+  "external_actors": [
+    {
+      "id": "C001",
+      "role": "Customer representative 1"
+    },
+    {
+      "id": "C002",
+      "role": "Customer representative 2"
+    },
+    {
+      "id": "C003",
+      "role": "Customer representative 3"
+    },
+    {
+      "id": "X001",
+      "role": "External researcher, no standing access"
+    },
+    {
+      "id": "T001",
+      "role": "Simulated adversary"
+    }
+  ],
+  "systems": [
+    {
+      "id": "SYS001",
+      "name": "Payments",
+      "owner": "P002",
+      "lane": "production"
+    },
+    {
+      "id": "SYS002",
+      "name": "Workforce identity",
+      "owner": "P007",
+      "lane": "corporate_it"
+    },
+    {
+      "id": "SYS003",
+      "name": "AWS",
+      "owner": "P002",
+      "lane": "production"
+    },
+    {
+      "id": "SYS004",
+      "name": "Evidence storage",
+      "owner": "P003",
+      "lane": "shared"
+    },
+    {
+      "id": "SYS005",
+      "name": "External processor",
+      "owner": "P002",
+      "lane": "production"
+    },
+    {
+      "id": "SYS006",
+      "name": "CRM",
+      "owner": "P013",
+      "lane": "corporate_it"
+    },
+    {
+      "id": "SYS007",
+      "name": "Marketing automation",
+      "owner": "P013",
+      "lane": "corporate_it"
+    },
+    {
+      "id": "SYS008",
+      "name": "Customer support and onboarding",
+      "owner": "P015",
+      "lane": "corporate_it"
+    },
+    {
+      "id": "SYS009",
+      "name": "Accounting, billing and financial management",
+      "owner": "P008",
+      "lane": "corporate_it"
+    },
+    {
+      "id": "SYS010",
+      "name": "HRIS",
+      "owner": "P010",
+      "lane": "corporate_it"
+    },
+    {
+      "id": "SYS011",
+      "name": "Contract lifecycle management",
+      "owner": "P009",
+      "lane": "corporate_it"
+    },
+    {
+      "id": "SYS012",
+      "name": "NovaTrust assurance platform",
+      "owner": "P006",
+      "lane": "shared"
+    },
+    {
+      "id": "SYS013",
+      "name": "ITSM",
+      "owner": "P007",
+      "lane": "corporate_it"
+    },
+    {
+      "id": "SYS014",
+      "name": "Endpoint management",
+      "owner": "P007",
+      "lane": "corporate_it"
+    },
+    {
+      "id": "SYS015",
+      "name": "Enterprise productivity",
+      "owner": "P007",
+      "lane": "corporate_it"
+    },
+    {
+      "id": "SYS016",
+      "name": "Independent audit workpapers",
+      "owner": "P016",
+      "lane": "shared"
+    }
+  ],
+  "reserved_legacy_accounts": [
+    {
+      "id": "A01",
+      "person": "P012",
+      "privileged": false
+    },
+    {
+      "id": "A02",
+      "person": "P005",
+      "privileged": true
+    }
+  ],
+  "identity_counts": {
+    "employee_user": 250,
+    "guest_user": 20,
+    "departed_user": 25,
+    "admin_user": 15,
+    "service_user": 30,
+    "application_service_principal": 20,
+    "agent_associated_principal": 10
+  },
+  "endpoint_counts": {
+    "windows_laptop": 160,
+    "macos_laptop": 75,
+    "ubuntu_laptop": 25,
+    "iphone": 55,
+    "ipad": 15,
+    "shared_spare": 10
+  },
+  "aws": {
+    "primary_region": "us-east-1",
+    "recovery_region": "us-west-2",
+    "accounts": [
+      {
+        "id": "AWS001",
+        "name": "management",
+        "ou": "root"
+      },
+      {
+        "id": "AWS002",
+        "name": "security-tooling",
+        "ou": "security"
+      },
+      {
+        "id": "AWS003",
+        "name": "log-archive",
+        "ou": "security"
+      },
+      {
+        "id": "AWS004",
+        "name": "network",
+        "ou": "infrastructure"
+      },
+      {
+        "id": "AWS005",
+        "name": "shared-services",
+        "ou": "infrastructure"
+      },
+      {
+        "id": "AWS006",
+        "name": "production",
+        "ou": "workloads"
+      },
+      {
+        "id": "AWS007",
+        "name": "staging",
+        "ou": "workloads"
+      },
+      {
+        "id": "AWS008",
+        "name": "development",
+        "ou": "workloads"
+      },
+      {
+        "id": "AWS009",
+        "name": "sandbox",
+        "ou": "sandbox"
+      }
+    ]
+  },
+  "github_repositories": [
+    {
+      "id": "REPO001",
+      "name": "orion-payment-api"
+    },
+    {
+      "id": "REPO002",
+      "name": "orion-merchant-portal"
+    },
+    {
+      "id": "REPO003",
+      "name": "orion-settlement-engine"
+    },
+    {
+      "id": "REPO004",
+      "name": "orion-risk-engine"
+    },
+    {
+      "id": "REPO005",
+      "name": "orion-ai-assistant"
+    },
+    {
+      "id": "REPO006",
+      "name": "orion-cloud-foundation"
+    },
+    {
+      "id": "REPO007",
+      "name": "orion-network-infrastructure"
+    },
+    {
+      "id": "REPO008",
+      "name": "orion-identity-platform"
+    },
+    {
+      "id": "REPO009",
+      "name": "orion-security-policies"
+    },
+    {
+      "id": "REPO010",
+      "name": "orion-shared-libraries"
+    },
+    {
+      "id": "REPO011",
+      "name": "orion-data-platform"
+    },
+    {
+      "id": "REPO012",
+      "name": "orion-observability"
+    }
+  ],
+  "control_target": 425,
+  "source_target": 15,
+  "reviewed_mapped_source_minimum": 11,
+  "scale_profiles": {
+    "S1": 1,
+    "S2": 10,
+    "S3": 100
+  },
+  "status": "approved commercial design input; no generated population or implemented schema",
+  "executive_ids": [
+    "P001",
+    "P002",
+    "P013",
+    "P014",
+    "P008",
+    "P004",
+    "P006"
+  ],
+  "governance": {
+    "board_id": "BOARD001",
+    "audit_committee_id": "COMMITTEE001",
+    "board_membership": "not counted as employees unless separately employed; composition deferred",
+    "audit_functional_reporting": {
+      "P016": "COMMITTEE001"
+    },
+    "audit_administrative_reporting": {
+      "P016": "P001"
+    },
+    "second_line_lead": "P006",
+    "risk_acceptance_authority": "P001",
+    "risk_acceptance_constraint": "within delegated board-approved appetite; escalate outside authority",
+    "first_line_departments": [
+      "EXEC",
+      "PROD",
+      "SALES",
+      "CUSTOMER",
+      "OPERATIONS",
+      "FIN",
+      "SEC",
+      "IT",
+      "HR",
+      "LEGAL"
+    ],
+    "second_line_departments": [
+      "ASSURE"
+    ],
+    "third_line_departments": [
+      "AUDIT"
+    ]
+  },
+  "anchor_team_assignments": {
+    "P001": "CEO",
+    "P002": "Architecture & CTO Office",
+    "P003": "AI & Automation",
+    "P004": "CISO",
+    "P005": "Security staff",
+    "P006": "CCRO",
+    "P007": "IT Operations Manager",
+    "P008": "Finance leadership",
+    "P009": "Legal & Privacy Counsel",
+    "P010": "Head of People",
+    "P011": "Software Engineering",
+    "P013": "Commercial leadership",
+    "P014": "Operations leadership",
+    "P015": "CS leadership",
+    "P016": "Head of Internal Audit"
+  },
+  "commercial_model": {
+    "version": "1.0",
+    "status": "synthetic planning assumptions; not verified market pricing, audited financials, regulatory determination or contracted SLA",
+    "currency": "USD",
+    "period": "illustrative annualized steady-state S1; no historical actuals",
+    "legal_entity": {
+      "id": "LE001",
+      "type": "privately held US software company",
+      "headquarters": "New York, USA",
+      "operating_markets": [
+        "US"
+      ],
+      "prospective_markets": [
+        "EEA"
+      ],
+      "incorporation_state": "undetermined",
+      "license_status": "undetermined; no claim of exemption or authorization"
+    },
+    "segments": [
+      {
+        "id": "SEG001",
+        "name": "Growth merchants",
+        "accounts": 500,
+        "annual_eligible_volume_per_account_usd": 1800000,
+        "monthly_platform_fee_per_account_usd": 1000,
+        "orchestration_fee_bps": 60
+      },
+      {
+        "id": "SEG002",
+        "name": "Mid-market merchants",
+        "accounts": 150,
+        "annual_eligible_volume_per_account_usd": 12000000,
+        "monthly_platform_fee_per_account_usd": 5000,
+        "orchestration_fee_bps": 40
+      },
+      {
+        "id": "SEG003",
+        "name": "Enterprise merchants",
+        "accounts": 50,
+        "annual_eligible_volume_per_account_usd": 60000000,
+        "monthly_platform_fee_per_account_usd": 20000,
+        "orchestration_fee_bps": 25
+      }
+    ],
+    "professional_services_annual_usd": 2900000,
+    "eligible_average_transaction_usd": 100,
+    "peak_to_mean_rate_assumption": 20,
+    "annual_operating_costs_usd": {
+      "fully_loaded_personnel_including_sales_compensation": 35000000,
+      "cloud_and_third_party_technology": 4500000,
+      "nonpayroll_sales_and_marketing": 3000000,
+      "facilities_insurance_and_professional_services": 3000000
+    },
+    "economics_assumptions": [
+      "Segment accounts represent both S1 snapshot count and simplified annual average; one merchant contract account is not necessarily one outlet or user.",
+      "Eligible volume is successful captured value net of reversals/refunds for this simplified fee model; not Orion revenue or funds held.",
+      "Provider processing fees billed directly to merchants, excluded from Orion revenue and expenses; no pass-through assumptions.",
+      "Tier platform fee includes portal, reconciliation and analytics; do not add separate revenue for included functions.",
+      "Professional services are one-time onboarding/integration revenue, not recurring. No growth, churn, taxes, depreciation, interest, working capital or revenue recognition model."
+    ],
+    "business_services": [
+      {
+        "id": "BS001",
+        "name": "Merchant onboarding and enrollment",
+        "owner": "P013",
+        "systems": [
+          "SYS006",
+          "SYS008",
+          "SYS011",
+          "SYS005",
+          "SYS001"
+        ]
+      },
+      {
+        "id": "BS002",
+        "name": "Payment orchestration",
+        "owner": "P014",
+        "systems": [
+          "SYS001",
+          "SYS003",
+          "SYS005"
+        ]
+      },
+      {
+        "id": "BS003",
+        "name": "Merchant portal and reporting",
+        "owner": "P002",
+        "systems": [
+          "SYS001",
+          "SYS003",
+          "SYS008"
+        ]
+      },
+      {
+        "id": "BS004",
+        "name": "Settlement reconciliation and disputes support",
+        "owner": "P014",
+        "systems": [
+          "SYS001",
+          "SYS003",
+          "SYS005",
+          "SYS009"
+        ]
+      },
+      {
+        "id": "BS005",
+        "name": "Risk analytics and transaction alerts",
+        "owner": "P014",
+        "systems": [
+          "SYS001",
+          "SYS003",
+          "SYS005"
+        ]
+      },
+      {
+        "id": "BS006",
+        "name": "Customer support, renewals and expansion",
+        "owner": "P015",
+        "systems": [
+          "SYS006",
+          "SYS008",
+          "SYS011"
+        ]
+      },
+      {
+        "id": "BS007",
+        "name": "Enterprise assurance and customer trust",
+        "owner": "P006",
+        "systems": [
+          "SYS004",
+          "SYS012",
+          "SYS016",
+          "SYS011"
+        ]
+      }
+    ],
+    "customer_actors": [
+      {
+        "actor_id": "C001",
+        "relationship": "prospective US mid-market merchant representative; Operation Customer Trust",
+        "segment": "SEG002",
+        "included_in_active_accounts": false
+      },
+      {
+        "actor_id": "C002",
+        "relationship": "existing US enterprise merchant representative",
+        "segment": "SEG003",
+        "included_in_active_accounts": true
+      },
+      {
+        "actor_id": "C003",
+        "relationship": "prospective EEA merchant representative; no live service or EEA launch approved",
+        "segment": null,
+        "included_in_active_accounts": false
+      }
+    ],
+    "commitment_targets": {
+      "api_monthly_availability_percent": 99.95,
+      "critical_service_rto_minutes": 240,
+      "critical_service_rpo_minutes": 15,
+      "status": "illustrative targets only; scope, measurement, exclusions and customer-specific terms require approval"
+    },
+    "payment_boundary": {
+      "card_entry": "processor-hosted redirect; merchant customer browser submits card data directly to provider",
+      "orion_data": [
+        "merchant identity",
+        "customer contact data when required",
+        "opaque payment tokens",
+        "transaction IDs and amounts",
+        "status and reconciliation records",
+        "support records",
+        "security and audit events"
+      ],
+      "prohibited_intended_data": [
+        "PAN",
+        "CVV",
+        "merchant settlement funds"
+      ],
+      "settlement": "provider/acquirer to merchant directly; Orion consumes reconciliation records",
+      "provider_responsibilities": [
+        "card capture",
+        "authorization and processing",
+        "settlement execution"
+      ],
+      "orion_responsibilities": [
+        "merchant onboarding coordination",
+        "payment initiation and orchestration",
+        "webhook authentication and replay protection",
+        "reconciliation and dispute support",
+        "provider oversight",
+        "service security and availability"
+      ],
+      "technical_owner": "P002",
+      "business_owner": "P014",
+      "contract_owner": "P009",
+      "oversight_owner": "P006"
+    },
+    "ai_scope": {
+      "internal_assistant": "read-only operational assistance; human review; no autonomous payment, risk acceptance or remediation",
+      "risk_analytics": "decision support; not autonomous denial or settlement authority; models and legal classification deferred"
+    },
+    "applicability_hypotheses": [
+      {
+        "source": "SOC 2 TSC",
+        "basis": "customer assurance expectations; contract scope to confirm"
+      },
+      {
+        "source": "PCI DSS",
+        "basis": "payment integration and potential security-impacting systems; scope and validation method undetermined"
+      },
+      {
+        "source": "GDPR / DORA / EU AI Act",
+        "basis": "prospective EEA market, data flows and contractual dependencies; no current applicability conclusion"
+      },
+      {
+        "source": "NYDFS 23 NYCRR 500 / CT privacy law",
+        "basis": "entity, licensing, jurisdiction, data and thresholds to assess; no current applicability conclusion"
+      },
+      {
+        "source": "ISO and NIST portfolio",
+        "basis": "candidate voluntary or contractual references; no certification or authorization claim"
+      }
+    ]
+  }
+}

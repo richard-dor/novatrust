@@ -1,6 +1,10 @@
 # System context
 
-**State:** Target reference architecture · v1.1
+**State:** S0 reference context · v1.1
+
+For S1, use the [enterprise blueprint and lane topology](enterprise-blueprint.md).
+The five systems below retain their original IDs and custodians in the expanded
+sixteen-system registry.
 
 ![System context](../assets/diagrams/context.svg)
 

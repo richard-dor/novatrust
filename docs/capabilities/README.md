@@ -8,16 +8,17 @@ evidence behind each state.
 **Scoped** means requirements only. **Partially implemented** means a subset
 exists. **Implemented** means the stated artifact is available. **Tested** adds
 repeatable checks for the stated depth. **Accepted** requires a recorded
-maintainer decision. All known deliveries await acceptance. Unknown IDs have
+maintainer decision. [Wave 1 review](https://github.com/richard-dor/novatrust/pull/3)
+accepted M01–M05 at synthetic MVP depth. M06–M14 remain pending. Unknown IDs have
 no assigned requirement. A passing test does not confer GHM acceptance.
 
 ID | Capability | Available depth | Delivery | Acceptance
 ---|---|---|---|---
-M01 | [ITGC Testing Kit](M01.md) | Ten tests and [workbook](samples/workbook.md) | Tested | Pending
-M02 | [SOC 2 Readiness Kit](M02.md) | Scope, baseline policies, briefing and [register](samples/requests.md) | Implemented | Pending
-M03 | [Access Review Automation](M03.md) | Two accounts and [retest](samples/access.md) | Tested | Pending
-M04 | [PBC Evidence Management](M04.md) | [Requests](samples/requests.md) and stale evidence drill | Tested | Pending
-M05 | [Enterprise Risk Register](M05.md) | Five [risk assessments](samples/risks.md) with tested joins | Tested | Pending
+M01 | [ITGC Testing Kit](M01.md) | Ten tests and [workbook](samples/workbook.md) | Tested | Accepted synthetic MVP
+M02 | [SOC 2 Readiness Kit](M02.md) | Scope, baseline policies, briefing and [register](samples/requests.md) | Implemented | Accepted synthetic MVP
+M03 | [Access Review Automation](M03.md) | Two accounts and [retest](samples/access.md) | Tested | Accepted synthetic MVP
+M04 | [PBC Evidence Management](M04.md) | [Requests](samples/requests.md) and stale evidence drill | Tested | Accepted synthetic MVP
+M05 | [Enterprise Risk Register](M05.md) | Five [risk assessments](samples/risks.md) with tested joins | Tested | Accepted synthetic MVP
 M06 | [Cyber risk memo](../engineering/nvt-5.md) | Synthetic underwriting view | Implemented | Pending
 M07 | [PCI and SOC 2 overlap](../engineering/nvt-5.md) | Provisional payment flow | Implemented | Pending
 M08 | [Contract terms](../../src/novatrust/data/catalog.json) | Three sample clauses | Implemented | Pending

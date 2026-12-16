@@ -13,6 +13,14 @@ Open a synthetic deliverable without installing Python. Start with the [testing 
 
 One modular assurance system, thirty target capabilities, fourteen known and in initial release scope. Operation: Customer Trust uses fictional Orion Dynamics. Plug and play, not prompt and pray.
 
+## Validate the S1 enterprise blueprint
+
+After installing with the commands below, run `python -m novatrust.blueprint`
+to reconcile the [synthetic S1 configuration](src/novatrust/data/orion-enterprise-blueprint.v1.json).
+The [003A interface and architecture](docs/architecture/enterprise-blueprint.md)
+describe the approved business model and outstanding assumptions. S1 validation
+is separate from the S0 assurance demonstration and creates no estate.
+
 ## Run Operation Customer Trust
 
 Use Python 3.12+ from the checkout root. The following commands use a POSIX shell.
@@ -45,7 +53,7 @@ assumptions, framework mappings, scanner contract and remaining release gates.
 
 | Start here | Purpose |
 |---|---|
-| [Decision index](docs/bootstrap-index.md) | Seven bootstrap decisions and two accepted amendments |
+| [Decision index](docs/bootstrap-index.md) | Seven bootstrap decisions and three controlling amendments |
 | [Capability roadmap](docs/roadmap.md) | All thirty IDs; known vs unknown, initial depth |
 | [System context](docs/architecture/system-context.md) | Actors and systems |
 | [Logical architecture](docs/architecture/logical-architecture.md) | Module relationships |
