@@ -3,11 +3,41 @@
 **GRC Engineering Commons · Documentation baseline v1.1 · 2026-12-15**
 
 > [!NOTE]
-> Public engineering baseline. The maintainer created this repository on 2026-12-15. No capability implementation, cloud deployment or release is implied. All diagrams describe target architecture or accepted decisions, not implementation evidence.
+> Public engineering baseline. The maintainer created this repository on 2026-12-15. NVT-5 implements a local synthetic slice. No deployment or release. All diagrams describe target architecture or accepted decisions, not implementation evidence.
 
 ![NovaTrust target logical architecture](docs/assets/diagrams/architecture.svg)
 
 One modular assurance system, thirty target capabilities, fourteen known and in initial release scope. Operation: Customer Trust uses fictional Orion Dynamics. Plug and play, not prompt and pray.
+
+## Run Operation Customer Trust
+
+Use Python 3.12+ from the checkout root. The following commands use a POSIX shell.
+
+```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements-ci.txt
+python -m pip install --no-build-isolation .
+python -m pip check
+python -m unittest discover -s tests -v
+novatrust
+novatrust --remediate --output outputs/after
+```
+
+Each command prints a unique `Reports:` directory under its output root. Compare
+`results.json` and `results.md` in those two directories. The second run disables A01 in memory. The installed package includes
+the fixtures. Reinstall after editing the source tree.
+
+```text
+PASS=6 FAIL=3 UNKNOWN=1 CTL01=FAIL storage=BLOCK
+PASS=7 FAIL=2 UNKNOWN=1 CTL01=PASS storage=BLOCK
+```
+
+A successful run exits 0 even with findings. Invalid inputs exit 2. Use only the directory printed
+by the successful invocation. Previous runs and legacy root files are historical.
+Supply synthetic v2 scenarios and the supported scanner sample with `--scenario PATH` and `--prowler PATH`.
+See [slice evidence and boundaries](docs/engineering/nvt-5.md) for the control
+assumptions, framework mappings, scanner contract and remaining release gates.
 
 | Start here | Purpose |
 |---|---|

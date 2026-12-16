@@ -1,0 +1,331 @@
+{
+  "version": 2,
+  "synthetic": true,
+  "enterprise": "Orion Dynamics",
+  "workforce": 250,
+  "people": {
+    "P001": {
+      "role": "CEO and risk authority",
+      "manager": null,
+      "active": true,
+      "email": "p001@orion.example"
+    },
+    "P002": {
+      "role": "Chief Architect",
+      "manager": "P001",
+      "active": true,
+      "email": "p002@orion.example"
+    },
+    "P003": {
+      "role": "AI and Automation Engineer",
+      "manager": "P002",
+      "active": true,
+      "email": "p003@orion.example"
+    },
+    "P004": {
+      "role": "Security Operations Lead",
+      "manager": "P001",
+      "active": true,
+      "email": "p004@orion.example"
+    },
+    "P005": {
+      "role": "Security Engineer",
+      "manager": "P004",
+      "active": true,
+      "email": "p005@orion.example"
+    },
+    "P006": {
+      "role": "Assurance Lead",
+      "manager": "P001",
+      "active": true,
+      "email": "p006@orion.example"
+    },
+    "P007": {
+      "role": "IT Operations Manager",
+      "manager": "P002",
+      "active": true,
+      "email": "p007@orion.example"
+    },
+    "P008": {
+      "role": "Finance",
+      "manager": "P001",
+      "active": true,
+      "email": "p008@orion.example"
+    },
+    "P009": {
+      "role": "Legal",
+      "manager": "P001",
+      "active": true,
+      "email": "p009@orion.example"
+    },
+    "P010": {
+      "role": "HR",
+      "manager": "P001",
+      "active": true,
+      "email": "p010@orion.example"
+    },
+    "P011": {
+      "role": "Product Engineering",
+      "manager": "P002",
+      "active": true,
+      "email": "p011@orion.example"
+    },
+    "P012": {
+      "role": "Former operator",
+      "manager": "P007",
+      "active": false,
+      "email": "p012@orion.example"
+    }
+  },
+  "systems": {
+    "SYS001": {
+      "name": "Payments",
+      "owner": "P002"
+    },
+    "SYS002": {
+      "name": "Workforce identity",
+      "owner": "P007"
+    },
+    "SYS003": {
+      "name": "AWS",
+      "owner": "P002"
+    },
+    "SYS004": {
+      "name": "Evidence storage",
+      "owner": "P003"
+    },
+    "SYS005": {
+      "name": "External processor",
+      "owner": "P002"
+    }
+  },
+  "external": {
+    "C001": "Customer A",
+    "C002": "Customer B",
+    "C003": "Customer C",
+    "X001": "External researcher without standing access",
+    "T001": "Simulated adversary lead"
+  },
+  "access": {
+    "A01": {
+      "person": "P012",
+      "privileged": false
+    },
+    "A02": {
+      "person": "P005",
+      "privileged": true
+    }
+  },
+  "evidence": {
+    "E01": {
+      "control": "CTL01",
+      "date": "2026-12-14",
+      "source": "access.SYS002",
+      "value": true,
+      "reviewed": true,
+      "account": "A01",
+      "asset": "SYS002",
+      "reliability": "direct",
+      "modifications": 0
+    },
+    "E11": {
+      "control": "CTL01",
+      "date": "2026-12-15",
+      "source": "access.SYS002",
+      "value": true,
+      "reviewed": true,
+      "account": "A01",
+      "asset": "SYS002",
+      "reliability": "direct",
+      "modifications": 0
+    },
+    "E02": {
+      "control": "CTL02",
+      "date": "2026-12-14",
+      "source": "access.SYS002",
+      "value": true,
+      "reviewed": true,
+      "account": "A02",
+      "asset": "SYS002",
+      "reliability": "direct",
+      "modifications": 0
+    },
+    "E12": {
+      "control": "CTL02",
+      "date": "2026-12-15",
+      "source": "access.SYS002",
+      "value": false,
+      "reviewed": false,
+      "account": "A02",
+      "asset": "SYS002",
+      "reliability": "direct",
+      "modifications": 1
+    },
+    "E03": {
+      "control": "CTL03",
+      "date": "2026-12-14",
+      "source": "cloud-config.SYS004",
+      "value": true,
+      "reviewed": true,
+      "asset": "SYS004",
+      "reliability": "direct",
+      "modifications": 0
+    },
+    "E13": {
+      "control": "CTL03",
+      "date": "2026-12-15",
+      "source": "cloud-config.SYS004",
+      "value": true,
+      "reviewed": true,
+      "asset": "SYS004",
+      "reliability": "direct",
+      "modifications": 0
+    },
+    "E04": {
+      "control": "CTL04",
+      "date": "2026-12-14",
+      "source": "cloud-config.SYS004",
+      "value": true,
+      "reviewed": false,
+      "asset": "SYS004",
+      "reliability": "direct",
+      "modifications": 0
+    },
+    "E14": {
+      "control": "CTL04",
+      "date": "2026-12-15",
+      "source": "cloud-config.SYS004",
+      "value": false,
+      "reviewed": true,
+      "asset": "SYS004",
+      "reliability": "direct",
+      "modifications": 0
+    },
+    "E05": {
+      "control": "CTL05",
+      "date": "2026-12-14",
+      "source": "cloud-config.SYS003",
+      "value": true,
+      "reviewed": true,
+      "asset": "SYS003",
+      "reliability": "direct",
+      "modifications": 0
+    },
+    "E15": {
+      "control": "CTL05",
+      "date": "2026-12-15",
+      "source": "cloud-config.SYS003",
+      "value": true,
+      "reviewed": false,
+      "asset": "SYS003",
+      "reliability": "direct",
+      "modifications": 0
+    },
+    "E06": {
+      "control": "CTL06",
+      "date": "2026-12-14",
+      "source": "access.SYS002",
+      "value": true,
+      "reviewed": false,
+      "account": "A02",
+      "asset": "SYS002",
+      "reliability": "direct",
+      "modifications": 0
+    },
+    "E16": {
+      "control": "CTL06",
+      "date": "2026-12-15",
+      "source": "access.SYS002",
+      "value": true,
+      "reviewed": true,
+      "account": "A02",
+      "asset": "SYS002",
+      "reliability": "direct",
+      "modifications": 0
+    },
+    "E07": {
+      "control": "CTL07",
+      "date": "2026-12-14",
+      "source": "cloud-config.SYS001",
+      "value": true,
+      "reviewed": true,
+      "asset": "SYS001",
+      "reliability": "direct",
+      "modifications": 0
+    },
+    "E17": {
+      "control": "CTL07",
+      "date": "2026-12-15",
+      "source": "cloud-config.SYS001",
+      "value": true,
+      "reviewed": true,
+      "asset": "SYS001",
+      "reliability": "direct",
+      "modifications": 0
+    },
+    "E08": {
+      "control": "CTL08",
+      "date": "2026-12-14",
+      "source": "cloud-config.SYS005",
+      "value": true,
+      "reviewed": true,
+      "asset": "SYS005",
+      "reliability": "attested",
+      "modifications": 1
+    },
+    "E18": {
+      "control": "CTL08",
+      "date": "2026-12-15",
+      "source": "cloud-config.SYS005",
+      "value": true,
+      "reviewed": false,
+      "asset": "SYS005",
+      "reliability": "attested",
+      "modifications": 1
+    },
+    "E09": {
+      "control": "CTL09",
+      "date": "2026-12-14",
+      "source": "cloud-config.SYS001",
+      "value": true,
+      "reviewed": false,
+      "asset": "SYS001",
+      "reliability": "attested",
+      "modifications": 0
+    },
+    "E19": {
+      "control": "CTL09",
+      "date": "2026-12-15",
+      "source": "cloud-config.SYS001",
+      "value": true,
+      "reviewed": true,
+      "asset": "SYS001",
+      "reliability": "attested",
+      "modifications": 0
+    },
+    "E10": {
+      "control": "CTL10",
+      "date": "2026-12-14",
+      "source": "cloud-config.SYS003",
+      "value": true,
+      "reviewed": true,
+      "asset": "SYS003",
+      "reliability": "direct",
+      "modifications": 0
+    },
+    "E20": {
+      "control": "CTL10",
+      "date": "2026-12-15",
+      "source": "cloud-config.SYS003",
+      "value": null,
+      "reviewed": true,
+      "asset": "SYS003",
+      "reliability": "direct",
+      "modifications": 0
+    }
+  },
+  "proposal": {
+    "asset": "SYS004",
+    "private": false
+  }
+}
