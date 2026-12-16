@@ -76,10 +76,11 @@ string describes the original handoff before the schema existed.
   services yield $50M revenue. Costs of $45.5M leave $4.5M illustrative
   surplus. Fee arithmetic accumulates integer basis points before division.
   No discrepancy was found in these totals.
-- **Ownership clarification pending.** The lifecycle narrative assigns
-  onboarding to P015 while the BS001 table and JSON name P013. Validation
-  preserves P013 as accountable for BS001 and P015 for BS006. Operational
-  coordination by P015 is a possible reading that needs maintainer confirmation.
+- **Ownership clarification accepted (2026-12-16).** P013 is accountable
+  for BS001 commercial onboarding outcomes; P015 is responsible for operational
+  onboarding execution and remains accountable for BS006. P002, P009 and P006
+  are consulted for integration, contractual and assurance readiness respectively.
+  The approved JSON baseline is unchanged.
   The brief overview lists five initial activities. The detailed table and
   JSON enumerate seven services including portal reporting and customer support.
 - The US market, processor boundary, legal obligations and service levels are
@@ -94,3 +95,12 @@ supplement the existing 38 tests. The [Wave 1 verification record](../capabiliti
 describes the unchanged S0 results. The [release gates](../engineering/evaluation-and-release.md)
 remain open. S2/S3 scaling, generation, live collection, mappings and population
 evaluation are outside this increment.
+
+## Deferred extensibility — NVT-003A-REV-002
+
+Maintainer decision (2026-12-16): retain the strict S1 validator for 003A.
+In 003C, separate generic enterprise structural/semantic invariants from
+Orion-specific approved profile enforcement before implementing reusable
+enterprise generation. Preserve the S1 hash and drift checks and S0 regression
+behavior; demonstrate generic validation with a distinct valid synthetic profile.
+The fixed synthetic assessment date is intentional (NVT-003A-REV-003).
