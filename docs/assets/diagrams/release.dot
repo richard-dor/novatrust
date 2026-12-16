@@ -1,0 +1,21 @@
+digraph G {
+graph [rankdir=TB, bgcolor="transparent", pad="0.2", nodesep="0.32", ranksep="0.50", fontname="DejaVu Sans", labelloc=t, label="Outcome-based release gate", fontsize=18, fontcolor="#64748B"];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, margin="0.18,0.12", color="#64748B", fontcolor="#172B4D"];
+edge [color="#64748B", fontname="DejaVu Sans", fontsize=9, fontcolor="#64748B", arrowsize=0.7];
+a [label="Reconcile actual state and effort", fillcolor="#F1F5F9"];
+b [label="Shared foundation", fillcolor="#EDE9FE"];
+c [label="M01–M14 acceptance evidence\nTen controls + Prowler adapter", fillcolor="#EDE9FE"];
+d [label="Integrated evaluation\nNegative paths, remediation, CI", fillcolor="#FEF3C7"];
+e [label="All required gates satisfied?", fillcolor="#FEF3C7"];
+f [label="Explicit publication approval", fillcolor="#DBEAFE"];
+g [label="v0.1.0 release", fillcolor="#DCFCE7"];
+h [label="Remediate or approved amendment", fillcolor="#FEE2E2"];
+a -> b;
+b -> c;
+c -> d;
+d -> e;
+e -> f [label="yes"];
+e -> h [label="no"];
+h -> c;
+f -> g [label="approved"];
+}

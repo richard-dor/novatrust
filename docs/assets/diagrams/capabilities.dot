@@ -1,0 +1,17 @@
+digraph G {
+graph [rankdir=TB, bgcolor="transparent", pad="0.2", nodesep="0.32", ranksep="0.50", fontname="DejaVu Sans", labelloc=t, label="Capability scope — not completion", fontsize=18, fontcolor="#64748B"];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, margin="0.18,0.12", color="#64748B", fontcolor="#172B4D"];
+edge [color="#64748B", fontname="DejaVu Sans", fontsize=9, fontcolor="#64748B", arrowsize=0.7];
+a [label="30 target capabilities", fillcolor="#EDE9FE"];
+b [label="14 known and in scope", fillcolor="#CFFAFE"];
+c [label="16 awaiting requirements", fillcolor="#F1F5F9"];
+d [label="M01–M10\nOriginal bootstrap", fillcolor="#EDE9FE"];
+e [label="M11–M14\nBIP-AMD-01 expansion", fillcolor="#DCFCE7"];
+f [label="Scoped → designed → implemented\n→ tested → released", fillcolor="#DBEAFE"];
+a -> b;
+a -> c;
+b -> d;
+b -> e;
+d -> f;
+e -> f;
+}

@@ -1,0 +1,24 @@
+digraph G {
+graph [rankdir=TB, bgcolor="transparent", pad="0.2", nodesep="0.32", ranksep="0.50", fontname="DejaVu Sans", labelloc=t, label="Evidence flow and trust boundary", fontsize=18, fontcolor="#64748B"];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, margin="0.18,0.12", color="#64748B", fontcolor="#172B4D"];
+edge [color="#64748B", fontname="DejaVu Sans", fontsize=9, fontcolor="#64748B", arrowsize=0.7];
+a [label="Synthetic sources / adapter input\nUNTRUSTED", fillcolor="#FEE2E2"];
+b [label="Parse + validate schema / version", fillcolor="#FEF3C7"];
+c [label="Normalize + join stable IDs", fillcolor="#CFFAFE"];
+d [label="Apply control tests", fillcolor="#EDE9FE"];
+e [label="PASS / FAIL / UNKNOWN", fillcolor="#DCFCE7"];
+f [label="Provenance + evidence register", fillcolor="#DCFCE7"];
+g [label="Evidence trust score\nNot control effectiveness", fillcolor="#CFFAFE"];
+h [label="Reviewer decision", fillcolor="#DBEAFE"];
+i [label="Invalid / unavailable input\nUNKNOWN or explicit error", fillcolor="#FEE2E2"];
+a -> b;
+b -> c [label="valid"];
+b -> i [label="invalid / absent"];
+c -> d;
+d -> e;
+i -> f;
+e -> f;
+f -> g;
+g -> h;
+e -> h [label="result"];
+}

@@ -1,0 +1,19 @@
+digraph G {
+graph [rankdir=TB, bgcolor="transparent", pad="0.2", nodesep="0.32", ranksep="0.50", fontname="DejaVu Sans", labelloc=t, label="Synthetic reporting relationships", fontsize=18, fontcolor="#64748B"];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, margin="0.18,0.12", color="#64748B", fontcolor="#172B4D"];
+edge [color="#64748B", fontname="DejaVu Sans", fontsize=9, fontcolor="#64748B", arrowsize=0.7];
+a [label="P001 Executive P001\nCEO / risk acceptance", fillcolor="#DBEAFE"];
+b [label="P002 Architect P002\nTechnology architecture", fillcolor="#EDE9FE"];
+c [label="P004 Operations Lead P004\nSecurity operations", fillcolor="#EDE9FE"];
+d [label="P006 Assurance Lead P006\nIndependent assurance", fillcolor="#DCFCE7"];
+e [label="P003 P003\nAutomation", fillcolor="#CFFAFE"];
+f [label="P007 IT Manager P007\nIT operations", fillcolor="#CFFAFE"];
+g [label="P005 Security Engineer P005\nSecurity engineering", fillcolor="#CFFAFE"];
+h [label="Finance / Legal / HR / Product\nReporting lines TBD", fillcolor="#F1F5F9"];
+a -> b [label="proposed executive context"];
+a -> c [label="proposed executive context"];
+a -> d;
+b -> e;
+b -> f;
+c -> g;
+}

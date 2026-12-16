@@ -1,0 +1,24 @@
+digraph G {
+graph [rankdir=TB, bgcolor="transparent", pad="0.2", nodesep="0.32", ranksep="0.50", fontname="DejaVu Sans", labelloc=t, label="Target logical architecture — not implemented", fontsize=18, fontcolor="#64748B"];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, margin="0.18,0.12", color="#64748B", fontcolor="#172B4D"];
+edge [color="#64748B", fontname="DejaVu Sans", fontsize=9, fontcolor="#64748B", arrowsize=0.7];
+g [label="Governance inputs\nM02 SOC 2 · M05 risk\nM07 scoping · M08 contracts", fillcolor="#DBEAFE"];
+c [label="Shared control catalog & mapping\nM10 · M11", fillcolor="#EDE9FE"];
+s [label="Synthetic HR / identity / cloud\nProwler structured output", fillcolor="#CFFAFE"];
+n [label="Validation & normalization\nM13 · M03", fillcolor="#CFFAFE"];
+e [label="Detective evaluation\nM01 · M09", fillcolor="#FEF3C7"];
+p [label="Preventive policy gate\nM12 + exception lifecycle", fillcolor="#FEF3C7"];
+r [label="Control result\nPASS / FAIL / UNKNOWN", fillcolor="#DCFCE7"];
+v [label="Evidence register & trust\nM04 · M14", fillcolor="#DCFCE7"];
+m [label="Risk intelligence & customer response\nM06 + reviewer judgment", fillcolor="#DBEAFE"];
+g -> c;
+s -> n [label="untrusted input"];
+c -> e;
+n -> e;
+c -> p;
+n -> p [label="change input"];
+e -> r;
+p -> v [label="policy result"];
+r -> v;
+v -> m;
+}

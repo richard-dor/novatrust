@@ -1,0 +1,42 @@
+# NovaTrust — Capability roadmap
+
+**Revision:** 1.1 · 2026-12-15 · Scoped, not implemented
+
+![Scope map](assets/diagrams/capabilities.svg)
+
+| ID | Capability | Initial artifact / behavior | Depth | State |
+|---|---|---|---|---|
+| M01 | ITGC testing | Ten test definitions; shared checks; results | Executable | Scoped; unverified |
+| M02 | SOC 2 foundation | Scope/readiness memo linked to controls | Documentation | Scoped; unverified |
+| M03 | Access review | Synthetic HR/access reconciliation; departed and unapproved privilege | Executable | Scoped; unverified |
+| M04 | PBC tracker | Generate evidence register including missing | Generated | Scoped; unverified |
+| M05 | Risk register | Five risks linked to obligations, assets and controls | Data | Scoped; unverified |
+| M06 | Cyber risk memo | Synthetic underwriting-style memo; no SEC analysis | Documentation | Scoped; unverified |
+| M07 | PCI/SOC 2 overlap | Payment flow, provisional scope and mappings; no validated SAQ | Documentation | Scoped; unverified |
+| M08 | Contract terms | Three original clauses, approvals and links | Data | Scoped; unverified |
+| M09 | Cloud monitoring | Synthetic checks and Prowler adapter; no live two-week monitoring | Executable | Scoped; unverified |
+| M10 | Control catalog | Ten JSON controls, schema, CI and readable catalog | Executable | Scoped; unverified |
+| M11 | Common control framework | Map existing ten controls across applicable frameworks; deduplication | Proposed initial mapping | Scoped; unverified |
+| M12 | Policy-as-code | One preventive check, owner/expiry exception; blocked/valid/expired tests | Proposed initial executable | Scoped; unverified |
+| M13 | Compliance data engineering | Normalize synthetic sources and demonstrate one joined check | Proposed initial executable | Scoped; unverified |
+| M14 | Evidence trust | Spec, model and transparent ranking of 20 synthetic evidence items | Proposed initial executable | Scoped; unverified |
+| M15 | Awaiting requirement | TBD | TBD | Unknown |
+| M16 | Awaiting requirement | TBD | TBD | Unknown |
+| M17 | Awaiting requirement | TBD | TBD | Unknown |
+| M18 | Awaiting requirement | TBD | TBD | Unknown |
+| M19 | Awaiting requirement | TBD | TBD | Unknown |
+| M20 | Awaiting requirement | TBD | TBD | Unknown |
+| M21 | Awaiting requirement | TBD | TBD | Unknown |
+| M22 | Awaiting requirement | TBD | TBD | Unknown |
+| M23 | Awaiting requirement | TBD | TBD | Unknown |
+| M24 | Awaiting requirement | TBD | TBD | Unknown |
+| M25 | Awaiting requirement | TBD | TBD | Unknown |
+| M26 | Awaiting requirement | TBD | TBD | Unknown |
+| M27 | Awaiting requirement | TBD | TBD | Unknown |
+| M28 | Awaiting requirement | TBD | TBD | Unknown |
+| M29 | Awaiting requirement | TBD | TBD | Unknown |
+| M30 | Awaiting requirement | TBD | TBD | Unknown |
+
+Original assignments are not all fully covered. M11–M14 initial depths are proposals retained in the current execution baseline; original targets remain in the [intake](product/GHM-11-14-intake.md). Lifecycle: unknown → scoped → designed → implemented → tested → released.
+
+See [future capability extension map](architecture/future-capability-extension-map.md) for candidate attachment zones. No module IDs are preassigned.

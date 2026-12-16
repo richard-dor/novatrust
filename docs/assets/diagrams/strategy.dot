@@ -1,0 +1,18 @@
+digraph G {
+graph [rankdir=TB, bgcolor="transparent", pad="0.2", nodesep="0.32", ranksep="0.50", fontname="DejaVu Sans", labelloc=t, label="Build / adopt / integrate", fontsize=18, fontcolor="#64748B"];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, margin="0.18,0.12", color="#64748B", fontcolor="#172B4D"];
+edge [color="#64748B", fontname="DejaVu Sans", fontsize=9, fontcolor="#64748B", arrowsize=0.7];
+a [label="Shared modular monolith", fillcolor="#EDE9FE"];
+b [label="BUILD\nIDs, contracts, checks, reports", fillcolor="#EDE9FE"];
+c [label="ADOPT\nJSON Schema, unittest, Actions", fillcolor="#CFFAFE"];
+d [label="INTEGRATE\nProwler structured output adapter", fillcolor="#FEF3C7"];
+e [label="Reproducible assurance result", fillcolor="#DCFCE7"];
+f [label="DEFER\nOPA / Conftest, native OSCAL", fillcolor="#F1F5F9"];
+a -> b;
+a -> c;
+a -> d;
+b -> e;
+c -> e;
+d -> e;
+a -> f [label="not in scope"];
+}
