@@ -4,6 +4,7 @@ import argparse
 import json
 import re
 import sys
+from dataclasses import dataclass
 from datetime import datetime
 from graphlib import CycleError, TopologicalSorter
 from pathlib import Path
@@ -25,8 +26,25 @@ BASIS = {
     "contractual": {"contract"},
     "adopted": {"adopted"},
 }
+
+
 # Declarative references only. No imports or procedure dispatch from input.
-REGISTERED = {"STORAGE_PRIVATE_V1": CHECKS["private"][0]}
+@dataclass(frozen=True)
+class ProcedureBinding:
+    objective: str
+    statement: str
+    subject: str
+    evidence: str
+
+
+REGISTERED = {
+    "STORAGE_PRIVATE_V1": ProcedureBinding(
+        objective="OBJ_STORAGE@1",
+        statement="Deny anonymous read access to stored assurance evidence.",
+        subject=CHECKS["private"][0],
+        evidence="EFFECTIVE_PUBLIC_READ_BOOLEAN_V1",
+    )
+}
 
 
 class Invalid(ValueError):
@@ -277,23 +295,68 @@ def check_procedures(row, path, resolve):
         "code_required",
     )
     if row["code"]:
+        binding = REGISTERED.get(row["code"])
+        check(binding is not None, path, "unregistered_code")
         check(
-            REGISTERED.get(row["code"]) == row["subject"],
+            impl["objective"] == binding.objective
+            and objective["statement"] == binding.statement,
             path,
-            "unregistered_code",
+            "procedure_objective",
         )
+        check(row["subject"] == binding.subject, path, "procedure_scope")
+        check(row["evidence_contract"] == binding.evidence, path, "procedure_evidence")
 
 
-def validate_catalog(data, previous=None, *, export=False):
+def check_current(tables, links, paths, previous_refs):
+    """Follow pinned edges from current consumers, including superseded intermediates."""
+    latest = {}
+    for table in tables.values():
+        for row in table.values():
+            if row["lifecycle"] == "draft":
+                continue
+            key = row["id"]
+            if key not in latest or row["revision"] > latest[key]["revision"]:
+                latest[key] = row
+
+    retired = {key for key, row in latest.items() if row["lifecycle"] == "retired"}
+    pending = []
+    for table in tables.values():
+        for ref, row in table.items():
+            if row["lifecycle"] != "active":
+                continue
+            new = previous_refs is not None and ref not in previous_refs
+            if new or row is latest[row["id"]]:
+                pending.append(ref)
+
+    seen = set()
+    while pending:
+        consumer = pending.pop()
+        if consumer in seen:
+            continue
+        seen.add(consumer)
+        for target in sorted(links[consumer]):
+            check(
+                target.partition("@")[0] not in retired,
+                paths[consumer],
+                "retired_reference",
+            )
+            pending.append(target)
+
+
+def validate_catalog(data, previous=None, *, export=False, historical=False):
+    check(not (historical and export), "$", "historical_export_denied")
     tables = index(data)
+    previous_refs = None
     if previous is not None:
-        validate_catalog(previous)
+        validate_catalog(previous, historical=True)
+        previous_refs = set()
         for kind in RECORDS:
             for i, old in enumerate(previous[kind]):
                 ref = f"{old['id']}@{old['revision']}"
                 check(
                     tables[kind].get(ref) == old, f"$.{kind}[{i}]", "immutable_revision"
                 )
+                previous_refs.add(ref)
     blueprint = load(APPROVED)
     validate_blueprint(blueprint)
     people = {p["id"] for p in blueprint["anchor_people"] if p["active"]}
@@ -302,6 +365,8 @@ def validate_catalog(data, previous=None, *, export=False):
         for s in blueprint["systems"]
         + blueprint["commercial_model"]["business_services"]
     }
+    links = {}
+    paths = {}
     dependencies = {}
     public = True
     editions = {}
@@ -326,7 +391,11 @@ def validate_catalog(data, previous=None, *, export=False):
                 "unknown_scope",
             )
 
-            def resolve(target, ref, path=path, active=active):
+            consumer = f"{row['id']}@{row['revision']}"
+            paths[consumer] = path
+            links[consumer] = set()
+
+            def resolve(target, ref, path=path, active=active, edges=links[consumer]):
                 linked = tables[target].get(ref)
                 check(linked is not None, path, "unresolved_" + target)
                 check(
@@ -334,6 +403,7 @@ def validate_catalog(data, previous=None, *, export=False):
                     path,
                     "inactive_reference",
                 )
+                edges.add(ref)
                 return linked
 
             if kind == "sources":
@@ -373,6 +443,9 @@ def validate_catalog(data, previous=None, *, export=False):
         TopologicalSorter(dependencies).prepare()
     except CycleError:
         raise Invalid("$.implementations: dependency_cycle") from None
+    if historical:
+        return {"status": "history_valid", "version": "1.0"}
+    check_current(tables, links, paths, previous_refs)
     if not export:
         return {"status": "valid", "version": "1.0"}
     check(public, "$", "export_denied")
@@ -390,16 +463,26 @@ def main():
     parser.add_argument("--input", type=Path, default=SAMPLE)
     parser.add_argument("--previous", type=Path)
     parser.add_argument("--schema", action="store_true")
+    parser.add_argument(
+        "--historical",
+        action="store_true",
+        help="Check pinned records without current eligibility",
+    )
     parser.add_argument("--export-summary", action="store_true")
     args = parser.parse_args()
     if args.schema:
         print(json.dumps(CATALOG, sort_keys=True))
         return
     try:
+        previous = None
+        if args.previous:
+            previous = read_catalog(args.previous)
+            check(previous is not None, "$", "invalid_previous")
         summary = validate_catalog(
             read_catalog(args.input),
-            read_catalog(args.previous) if args.previous else None,
+            previous,
             export=args.export_summary,
+            historical=args.historical,
         )
     except (Invalid, OSError) as error:
         diagnostic = str(error) if isinstance(error, Invalid) else "$: input_error"

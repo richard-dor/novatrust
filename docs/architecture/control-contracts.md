@@ -51,7 +51,7 @@ PY
 ```
 
 Expected diagnostic is `$.mappings[0]: review_metadata`. Python callers use
-`validate_catalog(data, previous=None, export=False)`. Use `read_catalog(Path(...))`
+`validate_catalog(data, previous=None, export=False, historical=False)`. Use `read_catalog(Path(...))`
 at the file boundary to retain duplicate-key and input-size checks.
 
 ## Identity, history and joins
@@ -59,13 +59,35 @@ at the file boundary to retain duplicate-key and input-size checks.
 Catalog 1.0 binds S1 blueprint 1.2. Every record has an opaque ID, positive
 integer revision, lifecycle (draft, active or retired), origin, rights and
 provenance. An ID belongs to one registry. Revisions begin at one without gaps.
-Append a revision to change content. Retirement ends the chain. Active records
-must reference revisions recorded as active. An exact historical reference
-such as OBJ1@1 stays pinned when OBJ1@2 appears. The validator never selects
-a latest revision or silently migrates a reference. Use a new ID for a new
-objective and review splits, merges and retirements explicitly. Compare with
-a trusted prior file to detect omission or rewriting of existing revisions.
-A standalone snapshot cannot establish historical immutability.
+Append a revision to change content. Retirement ends the chain. Each active
+revision must reference exact revisions recorded as active. Use a new ID for
+a new objective. Review splits, merges and retirements explicitly.
+
+### REV-001 · Snapshot lifecycle
+
+Contract 1.0 keeps its existing schema. The default current check uses revision
+order within each identity, independent of file order and wall time. It does
+not evaluate implementation expiry against today's date.
+
+- The highest non-draft revision determines present status. A draft cannot
+  hide an existing active consumer. A retirement closes the entire identity.
+- From each current active revision, follow the actual pinned references,
+  including dependency, inheritance and indirect edges. An active OBJ1@2
+  leaves an eligible reference to OBJ1@1 pinned there. A retired OBJ1@2
+  blocks current use of OBJ1@1. No reference is rewritten.
+- With `--previous PATH`, every prior revision must remain unchanged. Every
+  newly added active revision also undergoes the current check, even if
+  superseded in the same submission. Without a trusted prior file, validation
+  cannot detect omitted history or distinguish newly inserted older records.
+- Superseded consumers outside the current reference graph retain historical
+  links. Retire or explicitly revise affected consumers when retiring a target.
+  The validator never repairs dangling references.
+
+Use `python -m novatrust.control_catalog --historical --input snapshot.json`
+to check exact links and record semantics without claiming present eligibility.
+The distinct status `history_valid` describes internal consistency only.
+Historical mode rejects summary export. It cannot establish past approval
+dates or reconstruct a global timeline from per-identity revision numbers.
 
 Registry | Required relationship and decision rule
 ---|---
@@ -81,9 +103,19 @@ Owners and reviewers must be active S1 anchors. Scopes are S1 systems or
 business services. S1 does not yet supply a generated asset inventory.
 Calendar dates use YYYY-MM-DD. Review timestamps use UTC whole seconds with
 a trailing Z. Effective dates cannot predate their supporting decisions.
-The registry recognizes STORAGE_PRIVATE_V1 only for the existing private
-storage check's subject. Code identifiers and human steps are data. Input
-cannot select a Python import or execute an expression.
+
+### REV-002 · Registered procedure binding
+
+Run `python -m novatrust.control_catalog --input tests/fixtures/storage-private.v1.json`
+from the checkout root. The [original storage example](../../tests/fixtures/storage-private.v1.json)
+binds STORAGE_PRIVATE_V1 to OBJ_STORAGE@1 and its registered statement denying
+anonymous reads, SYS004, and EFFECTIVE_PUBLIC_READ_BOOLEAN_V1. This evidence
+contract denotes a Boolean observation of effective anonymous read access.
+A ticket showing independent release approval cannot substitute for it.
+A changed revision requires explicit registration even on the same system.
+The validator follows the procedure's implementation to its exact objective.
+Code identifiers and human steps remain data. B1 executes no assessment and
+makes no claim about actual storage permissions.
 
 ### Applicability and relationship semantics
 
@@ -94,6 +126,13 @@ establish either. Conditional, not_applicable and undetermined decisions
 still need documented facts and review. They cannot support an active
 implementation. The validator checks consistency of declarations. It cannot
 verify legal opinions, reviewers' authority or the truth of supplied facts.
+
+**REV-003 · Authorization dependency.** An active S1 reviewer identity proves
+only registry membership and active state. It establishes no authority,
+delegation or independence from the work reviewed. The accepted 003C
+authorization architecture must supply scoped delegation, validity and
+independence checks before a reviewer reference can support an authorization
+decision. B1 provides no approval subsystem.
 
 Direction is always focal_to_target. Equal, subset, superset and intersects
 describe the focal objective's stated coverage relative to the target.
@@ -111,6 +150,12 @@ historical reviewed revisions and carry no coverage or effectiveness claim.
 Use only independently authored synthetic files in this workspace and CI.
 The reader accepts at most 2,000,000 bytes, 1,000 total records, 20 levels of
 JSON nesting and 128 items per nested list. These are miniature B1 limits.
+**REV-004 · Before 003B3**, require a bounded population-scale capacity
+policy covering bytes, records including revisions, nesting and reference
+fan-out. Verify peak memory and time on representative and adversarial
+inputs, test rejection above each boundary and retain the current 2 MB
+and 1,000-record limits until replacement safeguards are reviewed.
+
 Duplicate keys, floating-point numbers, nonstandard numeric constants and
 unknown fields are invalid. Keep any separately authorized local material
 outside the repository. No record export is provided.

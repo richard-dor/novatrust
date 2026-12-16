@@ -17,6 +17,13 @@ from novatrust.control_catalog import (
 )
 from novatrust.control_schema import CATALOG, RECORDS
 
+STORAGE = Path(__file__).parent / "fixtures/storage-private.v1.json"
+
+
+def retire(data, *kinds):
+    for kind in kinds:
+        data[kind].append(dict(data[kind][0], revision=2, lifecycle="retired"))
+
 
 class ControlContracts(unittest.TestCase):
     def setUp(self):
@@ -99,6 +106,104 @@ class ControlContracts(unittest.TestCase):
         )
         with self.assertRaisesRegex(Invalid, "invalid_history"):
             validate_catalog(self.data)
+
+    def test_retirement_blocks_current_but_preserves_history(self):
+        for kind in set(RECORDS) - {"procedures"}:
+            with self.subTest(kind=kind):
+                data = read_catalog(STORAGE)
+                retire(data, kind)
+                data[kind].reverse()
+                self.assertEqual(
+                    validate_catalog(data, historical=True)["status"], "history_valid"
+                )
+                with self.assertRaisesRegex(Invalid, "retired_reference"):
+                    validate_catalog(data)
+                with self.assertRaisesRegex(Invalid, "historical_export_denied"):
+                    validate_catalog(data, historical=True, export=True)
+
+    def test_retired_consumers_preserve_exact_history(self):
+        data = read_catalog(STORAGE)
+        previous = deepcopy(data)
+        retire(data, *RECORDS)
+        validate_catalog(data, previous)
+        self.assertEqual(data["procedures"][0]["implementation"], "IMP_STORAGE@1")
+        data["procedures"][0]["implementation"] = "IMP_STORAGE@2"
+        with self.assertRaisesRegex(Invalid, "immutable_revision"):
+            validate_catalog(data, previous, historical=True)
+        with self.assertRaisesRegex(Invalid, "inactive_reference"):
+            validate_catalog(data, historical=True)
+
+    def test_new_consumer_cannot_reuse_retired_identity(self):
+        data = read_catalog(STORAGE)
+        retire(data, "implementations", "procedures")
+        previous = deepcopy(data)
+        data["procedures"].append(dict(data["procedures"][0], id="PROC_NEW"))
+        with self.assertRaisesRegex(Invalid, "retired_reference"):
+            validate_catalog(data, previous)
+        data["procedures"].append(
+            dict(data["procedures"][-1], revision=2, lifecycle="retired")
+        )
+        with self.assertRaisesRegex(Invalid, "retired_reference"):
+            validate_catalog(data, previous)
+
+    def test_draft_does_not_hide_active_consumer(self):
+        data = read_catalog(STORAGE)
+        retire(data, "implementations")
+        data["procedures"].append(
+            dict(data["procedures"][0], revision=2, lifecycle="draft")
+        )
+        with self.assertRaisesRegex(Invalid, "retired_reference"):
+            validate_catalog(data)
+
+    def test_transitive_retirement_through_superseded_revision(self):
+        data = read_catalog(STORAGE)
+        retire(data, "sources")
+        data["sources"].append(
+            dict(data["sources"][0], id="OTHER", title="Replacement")
+        )
+        data["requirements"].append(
+            dict(data["requirements"][0], revision=2, source="OTHER@1")
+        )
+        with self.assertRaisesRegex(Invalid, "retired_reference"):
+            validate_catalog(data)
+        self.assertEqual(data["applicability"][0]["requirement"], "REQ_STORAGE@1")
+
+    def test_historical_cli(self):
+        data = read_catalog(STORAGE)
+        retire(data, "objectives")
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "history.json"
+            path.write_text(json.dumps(data))
+            command = [
+                sys.executable,
+                "-m",
+                "novatrust.control_catalog",
+                "--input",
+                path,
+            ]
+            result = subprocess.run(
+                command + ["--historical"], capture_output=True, check=True
+            )
+            self.assertEqual(json.loads(result.stdout)["status"], "history_valid")
+            result = subprocess.run(
+                command + ["--export-summary"], capture_output=True, check=False
+            )
+            self.assertEqual(result.returncode, 2)
+            self.assertFalse(result.stdout)
+            self.assertIn(b"retired_reference", result.stderr)
+
+    def test_null_previous_is_not_an_absent_snapshot(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "prior.json"
+            path.write_text("null")
+            result = subprocess.run(
+                [sys.executable, "-m", "novatrust.control_catalog", "--previous", path],
+                capture_output=True,
+                check=False,
+            )
+            self.assertEqual(result.returncode, 2)
+            self.assertIn(b"invalid_previous", result.stderr)
+            self.assertFalse(result.stdout)
 
     def test_references(self):
         self.reject("requirements", source="SRC1@2", scope=["SYS999"])
@@ -230,15 +335,52 @@ class ControlContracts(unittest.TestCase):
             mode="automatic",
             evidence_contract="",
         )
-        self.data["procedures"].pop()
-        self.data["objectives"][0]["mode"] = "hybrid"
-        procedure = self.data["procedures"][0]
-        procedure.update(mode="hybrid", code="STORAGE_PRIVATE_V1")
-        validate_catalog(self.data)
-        procedure.update(mode="automated", steps=[])
-        self.data["objectives"][0]["mode"] = "automated"
+        self.data = read_catalog(STORAGE)
         validate_catalog(self.data)
         self.reject("procedures", code="IMPORT_MODULE")
+
+    def test_unrelated_objective_on_same_system(self):
+        self.data["procedures"].pop()
+        for mode in ("automated", "hybrid"):
+            self.data["objectives"][0]["mode"] = mode
+            self.data["procedures"][0].update(
+                mode=mode,
+                code="STORAGE_PRIVATE_V1",
+                evidence_contract="EFFECTIVE_PUBLIC_READ_BOOLEAN_V1",
+                steps=["Review access"] if mode == "hybrid" else [],
+            )
+            with self.assertRaisesRegex(Invalid, "procedure_objective"):
+                validate_catalog(self.data)
+
+    def test_incompatible_objective_revision(self):
+        data = read_catalog(STORAGE)
+        data["objectives"].append(dict(data["objectives"][0], revision=2))
+        data["mappings"][0]["focal"] = "OBJ_STORAGE@2"
+        data["implementations"][0]["objective"] = "OBJ_STORAGE@2"
+        with self.assertRaisesRegex(Invalid, "procedure_objective"):
+            validate_catalog(data)
+
+    def test_relabelled_objective(self):
+        data = read_catalog(STORAGE)
+        data["objectives"][0]["statement"] = self.data["objectives"][0]["statement"]
+        with self.assertRaisesRegex(Invalid, "procedure_objective"):
+            validate_catalog(data)
+
+    def test_unregistered_scope(self):
+        data = read_catalog(STORAGE)
+        for kind in ("objectives", "requirements"):
+            data[kind][0]["scope"] = ["SYS012"]
+        for kind in ("implementations", "applicability"):
+            data[kind][0]["scope"] = "SYS012"
+        data["procedures"][0]["subject"] = "SYS012"
+        with self.assertRaisesRegex(Invalid, "procedure_scope"):
+            validate_catalog(data)
+
+    def test_incompatible_evidence(self):
+        data = read_catalog(STORAGE)
+        data["procedures"][0]["evidence_contract"] = "RELEASE_APPROVAL_V1"
+        with self.assertRaisesRegex(Invalid, "procedure_evidence"):
+            validate_catalog(data)
 
     def test_mixed_rights(self):
         for kind in RECORDS:

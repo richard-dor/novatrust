@@ -1,0 +1,138 @@
+{
+  "version": "1.0",
+  "blueprint": "1.2",
+  "synthetic": true,
+  "sources": [
+    {
+      "id": "SRC_STORAGE",
+      "revision": 1,
+      "lifecycle": "active",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "NovaTrust synthetic private storage exercise",
+      "publisher": "Fictional Review Council",
+      "title": "Private storage exercise",
+      "edition": "2026-A",
+      "url": "https://council.example/storage",
+      "kind": "fictional",
+      "retrieved": "2026-12-01",
+      "acquired": false,
+      "sha256": null
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ_STORAGE",
+      "revision": 1,
+      "lifecycle": "active",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "NovaTrust synthetic private storage exercise",
+      "source": "SRC_STORAGE@1",
+      "native": "Demo storage 01",
+      "locator": "Part A",
+      "scope": [
+        "SYS004"
+      ],
+      "local_text": null
+    }
+  ],
+  "applicability": [
+    {
+      "id": "APP_STORAGE",
+      "revision": 1,
+      "lifecycle": "active",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "NovaTrust synthetic private storage exercise",
+      "requirement": "REQ_STORAGE@1",
+      "scope": "SYS004",
+      "basis": "internal",
+      "state": "applicable",
+      "rationale": "Storage must prevent anonymous disclosure.",
+      "facts": [
+        "SYS004 holds synthetic assurance records."
+      ],
+      "reviewer": "P006",
+      "effective": "2026-12-03",
+      "review_trigger": "System ownership or data boundary changes"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "OBJ_STORAGE",
+      "revision": 1,
+      "lifecycle": "active",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "NovaTrust synthetic private storage exercise",
+      "statement": "Deny anonymous read access to stored assurance evidence.",
+      "external_reference": null,
+      "authorization": null,
+      "domain": "Storage access",
+      "owner": "P003",
+      "rationale": "Prevent disclosure to anonymous clients.",
+      "scope": [
+        "SYS004"
+      ],
+      "mode": "automated"
+    }
+  ],
+  "mappings": [
+    {
+      "id": "MAP_STORAGE",
+      "revision": 1,
+      "lifecycle": "active",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "NovaTrust synthetic private storage exercise",
+      "focal": "OBJ_STORAGE@1",
+      "target": "REQ_STORAGE@1",
+      "direction": "focal_to_target",
+      "relation": "supports",
+      "rationale": "Preventing public reads supports storage confidentiality.",
+      "limitations": "Illustrative only. No publisher endorsement or assurance conclusion.",
+      "upstream_value": null,
+      "review": "reviewed",
+      "reviewer": "P016",
+      "reviewed_at": "2026-12-04T12:00:00Z"
+    }
+  ],
+  "implementations": [
+    {
+      "id": "IMP_STORAGE",
+      "revision": 1,
+      "lifecycle": "active",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "NovaTrust synthetic private storage exercise",
+      "objective": "OBJ_STORAGE@1",
+      "scope": "SYS004",
+      "owner": "P003",
+      "applicability": "APP_STORAGE@1",
+      "mapping": "MAP_STORAGE@1",
+      "parameters": [],
+      "dependencies": [],
+      "inherits": null,
+      "effective": "2026-12-05",
+      "expires": null
+    }
+  ],
+  "procedures": [
+    {
+      "id": "PROC_STORAGE",
+      "revision": 1,
+      "lifecycle": "active",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "NovaTrust synthetic private storage exercise",
+      "implementation": "IMP_STORAGE@1",
+      "subject": "SYS004",
+      "evidence_contract": "EFFECTIVE_PUBLIC_READ_BOOLEAN_V1",
+      "freshness_hours": 24,
+      "mode": "automated",
+      "code": "STORAGE_PRIVATE_V1",
+      "steps": []
+    }
+  ]
+}
