@@ -43,7 +43,7 @@ def normalize(records):
     item = records[0]
     return {
         "module": "M09",
-        "control": "CTL03",
+        "control": "CTL04",
         "source": "prowler-5.5.0",
         "timestamp": item["time"],
         "subject": item["resources"][0]["uid"],

@@ -5,9 +5,11 @@ import unittest
 from datetime import date
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from jsonschema import Draft202012Validator, ValidationError
 
+from novatrust.cli import main
 from novatrust.contracts import CATALOG, DATA, SCENARIO, load
 from novatrust.core import AS_OF, evaluate, policy, verify
 from novatrust.prowler import FINDING, normalize
@@ -27,7 +29,7 @@ class Assurance(unittest.TestCase):
         report = evaluate(self.data)
         self.assertEqual(
             [r["status"] for r in report["results"]],
-            ["FAIL"] * 3 + ["PASS"] * 6 + ["UNKNOWN"],
+            ["FAIL", "FAIL", "PASS", "FAIL"] + ["PASS"] * 5 + ["UNKNOWN"],
         )
         for r in report["results"]:
             self.assertEqual(self.items[r["evidence"]]["control"], r["control"])
@@ -100,12 +102,12 @@ class Assurance(unittest.TestCase):
             verify(self.data, catalog)
 
     def test_version(self):
-        self.data["version"] = 2
+        self.data["version"] = 1
         with self.assertRaises(ValidationError):
             evaluate(self.data)
 
     def test_missing_field(self):
-        del self.items["E14"]["reviewed"]
+        del self.items["E13"]["reviewed"]
         with self.assertRaises(ValidationError):
             evaluate(self.data)
 
@@ -114,9 +116,9 @@ class Assurance(unittest.TestCase):
         self.assertEqual(len(rows), 20)
         self.assertEqual(rows[-1]["id"], "E20")
         self.assertEqual(rows[-1]["score"], 0)
-        self.assertEqual(rows[0]["score"], 2)
-        self.items["E14"]["reviewed"] = False
-        self.assertEqual(evaluate(self.data)["results"][3]["status"], "PASS")
+        self.assertEqual(rows[0]["score"], 4)
+        self.items["E13"]["reviewed"] = False
+        self.assertEqual(evaluate(self.data)["results"][2]["status"], "PASS")
 
     def test_policy(self):
         tomorrow = date(2026, 12, 16)
@@ -131,7 +133,7 @@ class Assurance(unittest.TestCase):
         self.data["exception"] = {"owner": "P003", "expires": "2026-12-16"}
         report = evaluate(self.data)
         self.assertEqual(report["storage_change"], "EXCEPTION")
-        self.assertEqual(report["results"][2]["status"], "FAIL")
+        self.assertEqual(report["results"][3]["status"], "FAIL")
         self.data["exception"]["expires"] = "2026-12-14"
         self.assertEqual(evaluate(self.data)["storage_change"], "BLOCK")
         self.data["exception"]["owner"] = "P001"
@@ -156,19 +158,137 @@ class Assurance(unittest.TestCase):
         with self.assertRaises(ValidationError):
             normalize(self.scanner)
 
+    def test_stable_objectives(self):
+        rows = evaluate(self.data)["results"]
+        self.assertEqual(
+            [(r["control"], r["test"], r["evidence"]) for r in rows[2:5]],
+            [
+                ("CTL03", "encrypted", "E13"),
+                ("CTL04", "private", "E14"),
+                ("CTL05", "logging", "E15"),
+            ],
+        )
+        self.assertEqual(normalize(self.scanner)["control"], "CTL04")
+
+    def test_asset_substitution(self):
+        for key in ("E03", "E13"):
+            original = self.items[key].copy()
+            for field, wrong in (
+                ("asset", "SYS003"),
+                ("source", "cloud-config.SYS003"),
+                ("asset", "SYS999"),
+            ):
+                with self.subTest(key=key, field=field, wrong=wrong):
+                    self.items[key] = {**original, field: wrong}
+                    with self.assertRaises(ValueError):
+                        evaluate(self.data)
+            self.items[key] = original
+
+    def test_missing_asset(self):
+        del self.items["E13"]["asset"]
+        with self.assertRaises(ValidationError):
+            evaluate(self.data)
+
+    def test_source_and_history(self):
+        def score():
+            report = evaluate(self.data)
+            self.assertEqual(report["results"][2]["status"], "PASS")
+            return next(r["score"] for r in report["ranking"] if r["id"] == "E13")
+
+        item = self.items["E13"]
+        item["reviewed"] = True
+        self.assertEqual(score(), 4)
+        item["reliability"] = "attested"
+        self.assertEqual(score(), 3)
+        item["modifications"] = 1
+        self.assertEqual(score(), 2)
+        item.update(reliability="unknown", modifications=None)
+        self.assertEqual(score(), 2)
+        item["modifications"] = -1
+        with self.assertRaises(ValidationError):
+            evaluate(self.data)
+
+    def test_four_frameworks(self):
+        catalog = load(DATA / "catalog.json")
+        for c in catalog["controls"].values():
+            for field in ("iso27001", "nist80053", "soc2", "pci"):
+                self.assertTrue(c[field])
+        for field in ("iso27001", "nist80053"):
+            c = catalog["controls"]["CTL03"]
+            value = c.pop(field)
+            with self.assertRaises(ValidationError):
+                verify(self.data, catalog)
+            c[field] = value
+
+    def test_independent_proposal(self):
+        self.data["proposal"]["private"] = True
+        report = evaluate(self.data)
+        self.assertEqual(report["storage_change"], "ALLOW")
+        self.assertEqual(report["results"][3]["status"], "FAIL")
+        self.items["E14"]["value"] = True
+        self.data["proposal"]["private"] = False
+        report = evaluate(self.data)
+        self.assertEqual(report["storage_change"], "BLOCK")
+        self.assertEqual(report["results"][3]["status"], "PASS")
+        self.data["exception"] = {"owner": "P003", "expires": "2026-12-16"}
+        self.assertEqual(evaluate(self.data)["storage_change"], "EXCEPTION")
+        self.data["proposal"]["private"] = None
+        self.assertEqual(evaluate(self.data)["storage_change"], "BLOCK")
+        self.data["proposal"]["asset"] = "SYS003"
+        with self.assertRaises(ValidationError):
+            evaluate(self.data)
+
+    def test_partial_output_is_never_published(self):
+        with (
+            TemporaryDirectory() as folder,
+            patch.object(sys, "argv", ["novatrust", "--output", folder]),
+            patch("novatrust.cli.markdown", side_effect=OSError),
+            patch("sys.stderr"),
+        ):
+            with self.assertRaises(SystemExit) as exit_error:
+                main()
+            self.assertEqual(exit_error.exception.code, 2)
+            self.assertEqual(list(Path(folder).iterdir()), [])
+
+    def test_invalid_rerun(self):
+        with TemporaryDirectory() as folder:
+            cmd = [sys.executable, "-m", "novatrust.cli", "--output", folder]
+            subprocess.run(cmd, check=True, capture_output=True)
+            root = Path(folder)
+            (previous,) = root.glob("run-*/results.json")
+            original = previous.read_bytes()
+            for option in ("--scenario", "--prowler"):
+                result = subprocess.run(
+                    cmd + [option, previous], check=False, capture_output=True
+                )
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(result.stdout, b"")
+                self.assertEqual(list(root.iterdir()), [previous.parent])
+                self.assertEqual(previous.read_bytes(), original)
+
     def test_cli(self):
         with TemporaryDirectory() as folder:
             cmd = [sys.executable, "-m", "novatrust.cli", "--output", folder]
-            path = Path(folder) / "results.json"
-            subprocess.run(cmd, check=True)
+
+            def run(*args):
+                result = subprocess.run(
+                    cmd + list(args), check=True, capture_output=True, text=True
+                )
+                return (
+                    Path(result.stdout.splitlines()[0].removeprefix("Reports: "))
+                    / "results.json"
+                )
+
+            path = run()
             first = path.read_bytes()
-            subprocess.run(cmd, check=True)
-            self.assertEqual(first, path.read_bytes())
-            self.assertIn(
-                "E20 | missing | UNKNOWN", path.with_suffix(".md").read_text()
-            )
-            subprocess.run(cmd + ["--remediate"], check=True)
-            after = load(path)["results"]
+            second = run()
+            self.assertNotEqual(path, second)
+            self.assertEqual(first, second.read_bytes())
+            markdown = path.with_suffix(".md").read_text()
+            self.assertIn("E20 | missing | UNKNOWN", markdown)
+            self.assertIn("returned FAIL (CTL04)", markdown)
+            self.assertIn("A.8.24 | SC-28", markdown)
+            after = load(run("--remediate"))["results"]
             self.assertEqual(after[0]["status"], "PASS")
             self.assertEqual(after[1:], json.loads(first)["results"][1:])
 

@@ -1,6 +1,6 @@
 # NVT-5 | Synthetic evidence and boundaries
 
-The README reproduces the Python 3.12 run. The 22 unittest cases exercise the
+The README reproduces the Python 3.12 run. The 30 unittest cases exercise the
 installed package, including each outcome for each control, invalid and missing
 data, changed labels, cross-references, repeated runs and remediation. Documentation
 and framework interpretations require human review. This increment is untagged.
@@ -8,30 +8,38 @@ and framework interpretations require human review. This increment is untagged.
 ## Contracts and coverage
 
 - M01, M03, M09 and M13 share the explicit check registry in
-  [core.py](../../src/novatrust/core.py). [Version 1 contracts](../../src/novatrust/contracts.py)
+  [core.py](../../src/novatrust/core.py). [Version 2 contracts](../../src/novatrust/contracts.py)
   validate the synthetic [HR, account and configuration snapshot](../../src/novatrust/data/orion.json)
   and [governance catalog](../../src/novatrust/data/catalog.json). Each control
   checks one sampled subject. The access join resolves account → person → HR status.
   A01 is enabled despite P012 leaving. A02 has privilege without approval.
   Other checks interpret true as meeting the named objective. Boolean attestations
   are synthetic inputs, without source authentication or population completeness.
-- M04, M05, M08, M10 and M11 use one control ID per test across both frameworks.
+- M04, M05, M08, M10 and M11 use one control ID per test across four frameworks.
   The Markdown catalog doubles as the evidence request list. Follow CTL03 to
   SYS004, R2 and O2 for customer C001. JSON preserves all five risks and three
   sample negotiating positions. Mappings are candidate discussion points only.
-  BOOT-06 mentions five original objectives without listing them. CTL01–05
-  provisionally interpret the scenario as departure, privilege approval, storage
-  privacy, encryption and logging. Confirm the original list before release.
+  REV-03 adds ISO 27001:2022 Annex A and NIST SP 800-53 Rev. 5 references
+  alongside SOC 2 and PCI DSS. Ten tests serve 40 candidate links. Neither
+  mapping accuracy nor Moderate baseline coverage has been independently verified.
+  REV-01 restores CTL03 encryption, CTL04 storage privacy and CTL05 audit
+  logging after CTL01 departure and CTL02 privilege approval.
   CTL06 adds a second barrier against privilege misuse, CTL07 protects transfers,
   CTL08 addresses processor dependency, CTL09 tests recovery and CTL10 tests
   whether logging history remains available.
-- M12 evaluates E13 as a proposed storage state. A public proposal blocks unless
+- M12 (REV-04) reads `"proposal":{"asset":"SYS004","private":false}`
+  separately from E14. A public proposal blocks unless
   an optional top-level `"exception":{"owner":"P003","expires":"2026-12-16"}`
-  names the active storage owner and has a future exclusive expiry. Missing
-  state blocks even with an exception. An exception leaves CTL03 failed.
+  names the active storage owner and has a future exclusive expiry. A null
+  state blocks even with an exception. A missing proposal is invalid.
+  An exception leaves the observed CTL04 result unchanged.
   This simulates a decision without enforcing infrastructure changes.
 - M14 ranks E01–10 (prior) and E11–20 (current) by quality. A present value
-  earns one point for the assessment date and one for review, descending with
+  earns one point each for freshness on the assessment date, review, direct
+  collection and zero recorded modifications (REV-02). Attested or unknown
+  reliability and unknown or positive modification counts earn no points for
+  the respective factor. These are synthetic declarations without a verified
+  change log. Results sort by descending score out of four with
   ties in ID order. Missing values score zero. E20 is a missing request, so
   20 ranked slots contain 19 observations. Scores never change control outcomes.
   A missing slot, null or stale current value yields UNKNOWN. Invalid structure,
@@ -60,7 +68,7 @@ boundaries. No SAQ determination or certification.
 ## M06 | Underwriting view
 
 Defer favorable terms while R1 and R2 remain open. Privileged access and exposed
-evidence could compound loss during an incident. CTL04 encryption and CTL06 MFA
+evidence could compound loss during an incident. CTL03 encryption and CTL06 MFA
 reduce some exposure but cannot establish containment. Require approval records,
 a private storage retest and retention proof for R3. The A01 correction closes
 only one sampled gap. No SEC analysis, loss estimates or live monitoring.
@@ -81,8 +89,26 @@ python -c 'import json; from py_ocsf_models.events.findings.detection_finding im
 ```
 
 The adapter validates only the consumed projection for one unsuppressed synthetic
-S3 finding, fixed resource and timestamp. It reports independently of E13.
+S3 finding, fixed resource and timestamp. REV-06 retains this narrow scope.
+The adapter reports CTL04 independently of E14.
 No actual scan, broad export compatibility, full OCSF validation or scheduled monitoring.
+
+## PR #2 regression evidence
+
+Python 3.12.14 passed all 30 tests and `pip check`. The baseline produced
+6 PASS, 3 FAIL and 1 UNKNOWN. Remediation yielded 7 PASS, 2 FAIL and 1 UNKNOWN.
+The public proposal remained blocked in both runs.
+
+- REV-05 stages both reports together and renames the directory only after
+  both writes succeed. Use the path printed on success. There is no latest
+  alias. Invalid scenario and scanner reruns publish nothing, and the partial
+  write test verifies cleanup. Prior directories remain historical.
+- REV-07 validates the asset and asset-qualified source against the registered
+  test for every prior and current observation, plus the account where relevant.
+  Substituted assets, sources and missing bindings fail validation.
+- The v2 inputs intentionally reject v1 fixtures. Regenerate from the bundled
+  samples because v1 interchanged CTL03 and CTL04 and lacked required provenance.
+  The Prowler input version remains unchanged.
 
 ## Review status
 

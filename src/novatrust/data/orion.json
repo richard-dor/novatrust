@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "synthetic": true,
   "enterprise": "Orion Dynamics",
   "workforce": 250,
@@ -120,148 +120,212 @@
     "E01": {
       "control": "CTL01",
       "date": "2026-12-14",
-      "source": "access",
+      "source": "access.SYS002",
       "value": true,
       "reviewed": true,
-      "account": "A01"
+      "account": "A01",
+      "asset": "SYS002",
+      "reliability": "direct",
+      "modifications": 0
     },
     "E11": {
       "control": "CTL01",
       "date": "2026-12-15",
-      "source": "access",
+      "source": "access.SYS002",
       "value": true,
       "reviewed": true,
-      "account": "A01"
+      "account": "A01",
+      "asset": "SYS002",
+      "reliability": "direct",
+      "modifications": 0
     },
     "E02": {
       "control": "CTL02",
       "date": "2026-12-14",
-      "source": "access",
+      "source": "access.SYS002",
       "value": true,
       "reviewed": true,
-      "account": "A02"
+      "account": "A02",
+      "asset": "SYS002",
+      "reliability": "direct",
+      "modifications": 0
     },
     "E12": {
       "control": "CTL02",
       "date": "2026-12-15",
-      "source": "access",
+      "source": "access.SYS002",
       "value": false,
       "reviewed": false,
-      "account": "A02"
+      "account": "A02",
+      "asset": "SYS002",
+      "reliability": "direct",
+      "modifications": 1
     },
     "E03": {
       "control": "CTL03",
       "date": "2026-12-14",
-      "source": "cloud-config",
+      "source": "cloud-config.SYS004",
       "value": true,
-      "reviewed": false
+      "reviewed": true,
+      "asset": "SYS004",
+      "reliability": "direct",
+      "modifications": 0
     },
     "E13": {
       "control": "CTL03",
       "date": "2026-12-15",
-      "source": "cloud-config",
-      "value": false,
-      "reviewed": true
+      "source": "cloud-config.SYS004",
+      "value": true,
+      "reviewed": true,
+      "asset": "SYS004",
+      "reliability": "direct",
+      "modifications": 0
     },
     "E04": {
       "control": "CTL04",
       "date": "2026-12-14",
-      "source": "cloud-config",
+      "source": "cloud-config.SYS004",
       "value": true,
-      "reviewed": true
+      "reviewed": false,
+      "asset": "SYS004",
+      "reliability": "direct",
+      "modifications": 0
     },
     "E14": {
       "control": "CTL04",
       "date": "2026-12-15",
-      "source": "cloud-config",
-      "value": true,
-      "reviewed": true
+      "source": "cloud-config.SYS004",
+      "value": false,
+      "reviewed": true,
+      "asset": "SYS004",
+      "reliability": "direct",
+      "modifications": 0
     },
     "E05": {
       "control": "CTL05",
       "date": "2026-12-14",
-      "source": "cloud-config",
+      "source": "cloud-config.SYS003",
       "value": true,
-      "reviewed": true
+      "reviewed": true,
+      "asset": "SYS003",
+      "reliability": "direct",
+      "modifications": 0
     },
     "E15": {
       "control": "CTL05",
       "date": "2026-12-15",
-      "source": "cloud-config",
+      "source": "cloud-config.SYS003",
       "value": true,
-      "reviewed": false
+      "reviewed": false,
+      "asset": "SYS003",
+      "reliability": "direct",
+      "modifications": 0
     },
     "E06": {
       "control": "CTL06",
       "date": "2026-12-14",
-      "source": "access",
+      "source": "access.SYS002",
       "value": true,
       "reviewed": false,
-      "account": "A02"
+      "account": "A02",
+      "asset": "SYS002",
+      "reliability": "direct",
+      "modifications": 0
     },
     "E16": {
       "control": "CTL06",
       "date": "2026-12-15",
-      "source": "access",
+      "source": "access.SYS002",
       "value": true,
       "reviewed": true,
-      "account": "A02"
+      "account": "A02",
+      "asset": "SYS002",
+      "reliability": "direct",
+      "modifications": 0
     },
     "E07": {
       "control": "CTL07",
       "date": "2026-12-14",
-      "source": "cloud-config",
+      "source": "cloud-config.SYS001",
       "value": true,
-      "reviewed": true
+      "reviewed": true,
+      "asset": "SYS001",
+      "reliability": "direct",
+      "modifications": 0
     },
     "E17": {
       "control": "CTL07",
       "date": "2026-12-15",
-      "source": "cloud-config",
+      "source": "cloud-config.SYS001",
       "value": true,
-      "reviewed": true
+      "reviewed": true,
+      "asset": "SYS001",
+      "reliability": "direct",
+      "modifications": 0
     },
     "E08": {
       "control": "CTL08",
       "date": "2026-12-14",
-      "source": "cloud-config",
+      "source": "cloud-config.SYS005",
       "value": true,
-      "reviewed": true
+      "reviewed": true,
+      "asset": "SYS005",
+      "reliability": "attested",
+      "modifications": 1
     },
     "E18": {
       "control": "CTL08",
       "date": "2026-12-15",
-      "source": "cloud-config",
+      "source": "cloud-config.SYS005",
       "value": true,
-      "reviewed": false
+      "reviewed": false,
+      "asset": "SYS005",
+      "reliability": "attested",
+      "modifications": 1
     },
     "E09": {
       "control": "CTL09",
       "date": "2026-12-14",
-      "source": "cloud-config",
+      "source": "cloud-config.SYS001",
       "value": true,
-      "reviewed": false
+      "reviewed": false,
+      "asset": "SYS001",
+      "reliability": "attested",
+      "modifications": 0
     },
     "E19": {
       "control": "CTL09",
       "date": "2026-12-15",
-      "source": "cloud-config",
+      "source": "cloud-config.SYS001",
       "value": true,
-      "reviewed": true
+      "reviewed": true,
+      "asset": "SYS001",
+      "reliability": "attested",
+      "modifications": 0
     },
     "E10": {
       "control": "CTL10",
       "date": "2026-12-14",
-      "source": "cloud-config",
+      "source": "cloud-config.SYS003",
       "value": true,
-      "reviewed": true
+      "reviewed": true,
+      "asset": "SYS003",
+      "reliability": "direct",
+      "modifications": 0
     },
     "E20": {
       "control": "CTL10",
       "date": "2026-12-15",
-      "source": "cloud-config",
+      "source": "cloud-config.SYS003",
       "value": null,
-      "reviewed": true
+      "reviewed": true,
+      "asset": "SYS003",
+      "reliability": "direct",
+      "modifications": 0
     }
+  },
+  "proposal": {
+    "asset": "SYS004",
+    "private": false
   }
 }

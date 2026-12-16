@@ -24,8 +24,8 @@ novatrust
 novatrust --remediate --output outputs/after
 ```
 
-Inspect `outputs/results.json` and `outputs/results.md`, then compare the files under
-`outputs/after`. The second run disables A01 in memory. The installed package includes
+Each command prints a unique `Reports:` directory under its output root. Compare
+`results.json` and `results.md` in those two directories. The second run disables A01 in memory. The installed package includes
 the fixtures. Reinstall after editing the source tree.
 
 ```text
@@ -33,9 +33,9 @@ PASS=6 FAIL=3 UNKNOWN=1 CTL01=FAIL storage=BLOCK
 PASS=7 FAIL=2 UNKNOWN=1 CTL01=PASS storage=BLOCK
 ```
 
-A successful run exits 0 even with findings. Invalid inputs exit 2. Use a fresh
-output directory for each assessment since previous reports can remain after an
-error. Supply synthetic files with `--scenario PATH` and `--prowler PATH`.
+A successful run exits 0 even with findings. Invalid inputs exit 2. Use only the directory printed
+by the successful invocation. Previous runs and legacy root files are historical.
+Supply synthetic v2 scenarios and the supported scanner sample with `--scenario PATH` and `--prowler PATH`.
 See [slice evidence and boundaries](docs/engineering/nvt-5.md) for the control
 assumptions, framework mappings, scanner contract and remaining release gates.
 

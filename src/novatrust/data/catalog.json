@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "controls": {
     "CTL01": {
       "objective": "Disable departed accounts",
@@ -7,7 +7,9 @@
       "risk": "R1",
       "soc2": "CC6.2",
       "pci": "8.2",
-      "test": "enabled"
+      "test": "enabled",
+      "iso27001": "A.5.18",
+      "nist80053": "AC-2"
     },
     "CTL02": {
       "objective": "Approve privileged accounts",
@@ -15,23 +17,29 @@
       "risk": "R1",
       "soc2": "CC6.3",
       "pci": "7.2",
-      "test": "approved"
+      "test": "approved",
+      "iso27001": "A.8.2",
+      "nist80053": "AC-6"
     },
     "CTL03": {
-      "objective": "Block public evidence access",
-      "asset": "SYS004",
-      "risk": "R2",
-      "soc2": "CC6.6",
-      "pci": "1.3",
-      "test": "private"
-    },
-    "CTL04": {
       "objective": "Encrypt evidence at rest",
       "asset": "SYS004",
       "risk": "R2",
       "soc2": "CC6.1",
       "pci": "3.5",
-      "test": "encrypted"
+      "test": "encrypted",
+      "iso27001": "A.8.24",
+      "nist80053": "SC-28"
+    },
+    "CTL04": {
+      "objective": "Block public evidence access",
+      "asset": "SYS004",
+      "risk": "R2",
+      "soc2": "CC6.6",
+      "pci": "1.3",
+      "test": "private",
+      "iso27001": "A.8.3",
+      "nist80053": "AC-3"
     },
     "CTL05": {
       "objective": "Enable cloud audit logging",
@@ -39,7 +47,9 @@
       "risk": "R3",
       "soc2": "CC7.2",
       "pci": "10.2",
-      "test": "logging"
+      "test": "logging",
+      "iso27001": "A.8.15",
+      "nist80053": "AU-12"
     },
     "CTL06": {
       "objective": "Require privileged MFA",
@@ -47,7 +57,9 @@
       "risk": "R1",
       "soc2": "CC6.1",
       "pci": "8.4",
-      "test": "mfa"
+      "test": "mfa",
+      "iso27001": "A.8.5",
+      "nist80053": "IA-2"
     },
     "CTL07": {
       "objective": "Require TLS to processor",
@@ -55,7 +67,9 @@
       "risk": "R4",
       "soc2": "CC6.7",
       "pci": "4.2",
-      "test": "tls"
+      "test": "tls",
+      "iso27001": "A.8.24",
+      "nist80053": "SC-8"
     },
     "CTL08": {
       "objective": "Review processor assurance",
@@ -63,7 +77,9 @@
       "risk": "R4",
       "soc2": "CC9.2",
       "pci": "12.8",
-      "test": "reviewed"
+      "test": "reviewed",
+      "iso27001": "A.5.22",
+      "nist80053": "SA-9"
     },
     "CTL09": {
       "objective": "Test payment restoration",
@@ -71,7 +87,9 @@
       "risk": "R5",
       "soc2": "CC7.5",
       "pci": "12.10",
-      "test": "restored"
+      "test": "restored",
+      "iso27001": "A.8.13",
+      "nist80053": "CP-9"
     },
     "CTL10": {
       "objective": "Retain audit history",
@@ -79,7 +97,9 @@
       "risk": "R3",
       "soc2": "CC7.2",
       "pci": "10.5",
-      "test": "retained"
+      "test": "retained",
+      "iso27001": "A.8.15",
+      "nist80053": "AU-11"
     }
   },
   "risks": {

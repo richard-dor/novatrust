@@ -1,4 +1,4 @@
-"""Closed Draft 2020-12 contracts for the version 1 scenario."""
+"""Closed Draft 2020-12 contracts for the version 2 scenario."""
 
 import json
 from pathlib import Path
@@ -29,9 +29,18 @@ def index(pattern, item, minimum=1):
     }
 
 
-CONTROL = record(objective=TEXT, asset=TEXT, risk=TEXT, soc2=TEXT, pci=TEXT, test=TEXT)
+CONTROL = record(
+    objective=TEXT,
+    asset=TEXT,
+    risk=TEXT,
+    soc2=TEXT,
+    pci=TEXT,
+    iso27001={"type": "string", "pattern": r"^A\.[5-8]\.[0-9]+$"},
+    nist80053={"type": "string", "pattern": "^[A-Z]{2}-[0-9]+$"},
+    test=TEXT,
+)
 CATALOG = record(
-    version={"const": 1},
+    version={"const": 2},
     controls=index("CTL[0-9]{2}", CONTROL, 10),
     risks=index("R[1-5]", record(title=TEXT, obligation=TEXT), 5),
     clauses=index("O[1-3]", record(customer=TEXT, text=TEXT, position=TEXT), 3),
@@ -41,11 +50,15 @@ OBSERVATION = {
     "date": DAY,
     "value": {"type": ["boolean", "null"]},
     "reviewed": BOOL,
+    "asset": TEXT,
+    "reliability": {"enum": ["direct", "attested", "unknown"]},
+    "modifications": {"type": ["integer", "null"], "minimum": 0},
 }
 SCENARIO = record(
-    version={"const": 1},
+    version={"const": 2},
     synthetic={"const": True},
     enterprise=TEXT,
+    proposal=record(asset={"const": "SYS004"}, private={"type": ["boolean", "null"]}),
     workforce={"type": "integer", "minimum": 1},
     people=index(
         "P[0-9]{3}",
@@ -63,8 +76,8 @@ SCENARIO = record(
         "E[0-9]{2}",
         {
             "oneOf": [
-                record(**OBSERVATION, source={"const": "access"}, account=TEXT),
-                record(**OBSERVATION, source={"const": "cloud-config"}),
+                record(**OBSERVATION, source=TEXT, account=TEXT),
+                record(**OBSERVATION, source=TEXT),
             ]
         },
         0,

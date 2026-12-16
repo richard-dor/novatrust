@@ -5,12 +5,12 @@ from datetime import date
 from .contracts import CATALOG, DATA, RESULT, SCENARIO, load, reference, validate
 
 AS_OF = date(2026, 12, 15)
-# Version 1 samples one fixed subject per test. Bind slots independently of input.
+# Version 2 samples one fixed subject per test. Bind slots independently of input.
 CHECKS = {
     "enabled": ("SYS002", "A01"),
     "approved": ("SYS002", "A02"),
-    "private": ("SYS004", None),
     "encrypted": ("SYS004", None),
+    "private": ("SYS004", None),
     "logging": ("SYS003", None),
     "mfa": ("SYS002", "A02"),
     "tls": ("SYS001", None),
@@ -18,6 +18,10 @@ CHECKS = {
     "restored": ("SYS001", None),
     "retained": ("SYS003", None),
 }
+
+
+def expected_source(asset, account):
+    return ("access." if account else "cloud-config.") + asset
 
 
 def verify(data, catalog):
@@ -52,7 +56,10 @@ def verify(data, catalog):
         if not 1 <= slot <= 20 or item["control"] != f"CTL{(slot - 1) % 10 + 1:02}":
             raise ValueError("incorrect evidence slot")
         test = controls[item["control"]]["test"]
-        if item.get("account") != CHECKS[test][1]:
+        asset, account = CHECKS[test]
+        if item["source"] != expected_source(asset, account):
+            raise ValueError("incorrect evidence source")
+        if item["asset"] != asset or item.get("account") != account:
             raise ValueError("incorrect evidence subject")
         if date.fromisoformat(item["date"]) > AS_OF:
             raise ValueError("future observation")
@@ -91,7 +98,14 @@ def rank(evidence):
         item = evidence.get(key, {})
         score = 0
         if item.get("value") is not None:
-            score = int(item["date"] == AS_OF.isoformat()) + int(item["reviewed"])
+            score = sum(
+                (
+                    item["date"] == AS_OF.isoformat(),
+                    item["reviewed"],
+                    item["reliability"] == "direct",
+                    item["modifications"] == 0,
+                )
+            )
         rows.append(dict(id=key, score=score, **item))
     return sorted(rows, key=lambda row: -row["score"])
 
@@ -115,7 +129,7 @@ def evaluate(data):
                 "subject": account or asset,
                 "person": data["access"][account]["person"] if account else None,
                 "owner": data["systems"][asset]["owner"],
-                "source": "access" if account else "cloud-config",
+                "source": expected_source(asset, account),
                 "timestamp": f"{AS_OF}T23:59:59Z",
                 "evidence": key,
                 "status": status,
@@ -135,14 +149,14 @@ def evaluate(data):
         ):
             raise ValueError("invalid storage exception owner")
         expires = date.fromisoformat(exception["expires"])
-    proposal = data["evidence"].get("E13", {})
-    private = proposal.get("value") if proposal.get("date") == str(AS_OF) else None
+    proposal = data["proposal"]
     return dict(
         **catalog,
         synthetic=True,
         enterprise=data["enterprise"],
         results=results,
-        storage_change=policy(private, AS_OF, owner, expires),
+        proposal=proposal,
+        storage_change=policy(proposal["private"], AS_OF, owner, expires),
         exception=exception,
         ranking=rank(data["evidence"]),
     )
