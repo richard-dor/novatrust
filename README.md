@@ -2,6 +2,10 @@
 
 **GRC Engineering Commons · Documentation baseline v1.1 · 2026-12-15**
 
+**[Browse the public capability catalog](docs/capabilities/README.md)**
+
+Open a synthetic deliverable without installing Python. Start with the [testing workbook](docs/capabilities/samples/workbook.md), [SOC 2 readiness kit](docs/capabilities/M02.md), [access findings](docs/capabilities/samples/access.md), [evidence requests](docs/capabilities/samples/requests.md) or [risk register](docs/capabilities/samples/risks.md).
+
 > [!NOTE]
 > Public engineering baseline. The maintainer created this repository on 2026-12-15. NVT-5 implements a local synthetic slice. No deployment or release. All diagrams describe target architecture or accepted decisions, not implementation evidence.
 
