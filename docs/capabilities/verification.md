@@ -5,7 +5,10 @@
 The five kits use the repository's initial acceptance matrix as their reference.
 The alignment statements are original interpretations. The repository does
 not establish complete original GHM rubrics for these five capabilities.
-External assignment acceptance and independent review remain pending.
+[Independent review of PR #3](https://github.com/richard-dor/novatrust/pull/3)
+accepted the five integrated kits at synthetic MVP depth. The Orion context
+differs from the original 40-person SaaS scenario. Full assignment acceptance
+and release approval remain outstanding.
 
 ## Reproduce the published examples
 
