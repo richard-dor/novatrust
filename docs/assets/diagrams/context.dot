@@ -1,0 +1,21 @@
+digraph G {
+graph [rankdir=TB, bgcolor="transparent", pad="0.2", nodesep="0.32", ranksep="0.50", fontname="DejaVu Sans", labelloc=t, label="Reference enterprise — proposed operating context", fontsize=18, fontcolor="#64748B"];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, margin="0.18,0.12", color="#64748B", fontcolor="#172B4D"];
+edge [color="#64748B", fontname="DejaVu Sans", fontsize=9, fontcolor="#64748B", arrowsize=0.7];
+c [label="Customer representatives", fillcolor="#DBEAFE"];
+p [label="SYS001 Payment application", fillcolor="#EDE9FE"];
+i [label="SYS002 Workforce identity", fillcolor="#CFFAFE"];
+a [label="SYS003 AWS environment", fillcolor="#CFFAFE"];
+x [label="SYS005 External payment provider\nCandidate data flow", fillcolor="#FEE2E2"];
+s [label="SYS004 Evidence storage", fillcolor="#DCFCE7"];
+n [label="NovaTrust\nSynthetic assurance workflow", fillcolor="#EDE9FE"];
+r [label="Assurance reviewer", fillcolor="#DBEAFE"];
+c -> p [label="service"];
+i -> p [label="access"];
+p -> x [label="provisional"];
+a -> p [label="hosting assumption"];
+i -> n [label="synthetic records"];
+a -> n [label="synthetic records"];
+n -> s [label="evidence"];
+s -> r;
+}

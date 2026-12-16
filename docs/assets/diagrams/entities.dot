@@ -1,0 +1,24 @@
+digraph G {
+graph [rankdir=TB, bgcolor="transparent", pad="0.2", nodesep="0.32", ranksep="0.50", fontname="DejaVu Sans", labelloc=t, label="Conceptual information model — proposed relationships", fontsize=18, fontcolor="#64748B"];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, margin="0.18,0.12", color="#64748B", fontcolor="#172B4D"];
+edge [color="#64748B", fontname="DejaVu Sans", fontsize=9, fontcolor="#64748B", arrowsize=0.7];
+o [label="Obligation", fillcolor="#DBEAFE"];
+r [label="Risk", fillcolor="#DBEAFE"];
+c [label="Control", fillcolor="#EDE9FE"];
+t [label="Test definition", fillcolor="#EDE9FE"];
+s [label="Subject / asset / identity", fillcolor="#CFFAFE"];
+e [label="Evidence item", fillcolor="#DCFCE7"];
+v [label="Evaluation result", fillcolor="#FEF3C7"];
+f [label="Finding / remediation", fillcolor="#FEE2E2"];
+a [label="Framework mapping", fillcolor="#DBEAFE"];
+o -> r [label="context"];
+o -> c [label="mapped to"];
+r -> c [label="treated by"];
+c -> t [label="tested by"];
+a -> c [label="references"];
+s -> v [label="evaluated subject"];
+t -> v [label="produces"];
+e -> v [label="supports"];
+v -> f [label="may raise"];
+f -> v [label="reevaluation"];
+}

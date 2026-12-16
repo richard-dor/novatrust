@@ -1,0 +1,18 @@
+digraph G {
+graph [rankdir=TB, bgcolor="transparent", pad="0.2", nodesep="0.32", ranksep="0.50", fontname="DejaVu Sans", labelloc=t, label="Documentation ownership and drift control", fontsize=18, fontcolor="#64748B"];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, margin="0.18,0.12", color="#64748B", fontcolor="#172B4D"];
+edge [color="#64748B", fontname="DejaVu Sans", fontsize=9, fontcolor="#64748B", arrowsize=0.7];
+g [label="GitHub\nCanonical technical artifacts + decisions", fillcolor="#EDE9FE"];
+c [label="Confluence\nOperational agreements and summaries", fillcolor="#DBEAFE"];
+j [label="Jira\nWork state, acceptance and readiness", fillcolor="#FEF3C7"];
+t [label="ChatGPT\nExploration and design", fillcolor="#F1F5F9"];
+r [label="Maintainer\nDecision authority", fillcolor="#DBEAFE"];
+p [label="Public community\nReviewed eligible artifacts", fillcolor="#DCFCE7"];
+t -> r [label="propose"];
+r -> g [label="approved technical decisions"];
+r -> c [label="operating agreements"];
+g -> c [label="versioned references"];
+g -> j [label="evidence links"];
+j -> c [label="status references"];
+g -> p [label="authorized publication"];
+}

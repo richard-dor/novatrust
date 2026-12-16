@@ -1,0 +1,17 @@
+digraph G {
+ graph [rankdir=TB,bgcolor="transparent",pad="0.2",nodesep="0.35",ranksep="0.65",fontname="DejaVu Sans",labelloc=t,label="Future capability extension map — target design",fontsize=18,fontcolor="#64748B"];
+ node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=11,margin="0.18,0.12",color="#64748B",fontcolor="#172B4D"];
+ edge [color="#64748B",arrowsize=0.7];
+ u [label="M15–M30: requirements unreleased\nNo IDs assigned to zones",style="rounded,dashed,filled",fillcolor="#FFF7ED",color="#D97706"];
+ z1 [label="Context / obligations\nM02 M05 M07 M08",fillcolor="#DBEAFE"];
+ z2 [label="Controls / governance\nM10 M11",fillcolor="#DBEAFE"];
+ z3 [label="Ingestion / normalization\nM03 M09 M13",fillcolor="#EDE9FE"];
+ z4 [label="Evaluation / enforcement\nM01 M12",fillcolor="#EDE9FE"];
+ z5 [label="Evidence / intelligence\nM04 M06 M14",fillcolor="#CFFAFE"];
+ z6 [label="Customer outcomes\nTraceable response",fillcolor="#DCFCE7"];
+ z7 [label="Cross-cutting services\nShared contracts; no speculative platform",fillcolor="#F1F5F9"];
+ {rank=same;z1;z2;z3;} {rank=same;z4;z5;z6;}
+ u -> {z1 z2 z3 z4 z5 z6 z7} [style=dashed,color="#D97706"];
+ z1 -> z4; z2 -> z4; z3 -> z4; z4 -> z5; z5 -> z6;
+ z7 -> z5 [style=dotted,arrowhead=none];
+}

@@ -1,0 +1,18 @@
+digraph G {
+graph [rankdir=TB, bgcolor="transparent", pad="0.2", nodesep="0.32", ranksep="0.50", fontname="DejaVu Sans", labelloc=t, label="New capabilities extend the shared core", fontsize=18, fontcolor="#64748B"];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, margin="0.18,0.12", color="#64748B", fontcolor="#172B4D"];
+edge [color="#64748B", fontname="DejaVu Sans", fontsize=9, fontcolor="#64748B", arrowsize=0.7];
+a [label="M10 control catalog", fillcolor="#EDE9FE"];
+b [label="M11 framework mapping", fillcolor="#DBEAFE"];
+c [label="M12 preventive policy", fillcolor="#FEF3C7"];
+d [label="M03 identity + M09 monitoring", fillcolor="#EDE9FE"];
+e [label="M13 normalization and joins", fillcolor="#CFFAFE"];
+f [label="M04 evidence register", fillcolor="#DCFCE7"];
+g [label="M14 trust assessment", fillcolor="#DCFCE7"];
+a -> b;
+a -> c;
+d -> e [label="shared source data"];
+e -> f;
+c -> f;
+f -> g;
+}

@@ -1,0 +1,18 @@
+digraph G {
+graph [rankdir=TB, bgcolor="transparent", pad="0.2", nodesep="0.32", ranksep="0.50", fontname="DejaVu Sans", labelloc=t, label="Publication gates", fontsize=18, fontcolor="#64748B"];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, margin="0.18,0.12", color="#64748B", fontcolor="#172B4D"];
+edge [color="#64748B", fontname="DejaVu Sans", fontsize=9, fontcolor="#64748B", arrowsize=0.7];
+a [label="Original work", fillcolor="#F1F5F9"];
+b [label="Rights and attribution review", fillcolor="#DBEAFE"];
+c [label="Secret and confidentiality review", fillcolor="#DBEAFE"];
+d [label="Maintainer authorization", fillcolor="#DBEAFE"];
+e [label="Publish eligible MIT materials", fillcolor="#DCFCE7"];
+f [label="Withhold / replace / remediate", fillcolor="#FEE2E2"];
+a -> b;
+b -> c [label="clear"];
+c -> d [label="clear"];
+d -> e [label="approved"];
+b -> f [label="unresolved"];
+c -> f [label="fail"];
+d -> f [label="not approved"];
+}

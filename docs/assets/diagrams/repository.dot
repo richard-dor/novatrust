@@ -1,0 +1,22 @@
+digraph G {
+graph [rankdir=TB, bgcolor="transparent", pad="0.2", nodesep="0.32", ranksep="0.50", fontname="DejaVu Sans", labelloc=t, label="Repository and release governance", fontsize=18, fontcolor="#64748B"];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, margin="0.18,0.12", color="#64748B", fontcolor="#172B4D"];
+edge [color="#64748B", fontname="DejaVu Sans", fontsize=9, fontcolor="#64748B", arrowsize=0.7];
+a [label="Local baseline", fillcolor="#F1F5F9"];
+b [label="Feature branch", fillcolor="#EDE9FE"];
+c [label="Pull request", fillcolor="#EDE9FE"];
+d [label="CI and review", fillcolor="#FEF3C7"];
+e [label="Protected main / squash merge", fillcolor="#EDE9FE"];
+f [label="Rights, secrets, approval", fillcolor="#FEF3C7"];
+g [label="Authorized tag and publication", fillcolor="#DCFCE7"];
+h [label="Remediate / hold", fillcolor="#FEE2E2"];
+a -> b;
+b -> c;
+c -> d;
+d -> e [label="pass"];
+d -> h [label="fail"];
+e -> f;
+f -> g [label="approved"];
+f -> h [label="blocked"];
+h -> b [label="correct"];
+}
