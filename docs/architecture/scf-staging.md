@@ -43,7 +43,8 @@ control ID and tuple of release, source identifier and native string. Repeats
 remain distinct. Counts separate raw mapping objects, linked objects, unlinked
 objects and linked ID occurrences. Workbook mapping populations instead count
 controls with at least one linked ID per selected source. An exact source
-column is populated when its cached value is nonempty. Compare membership
+column is populated when its scalar value is nonempty and error-free.
+Membership does not establish exact requirement-reference equality. Compare membership
 per control as well as the two totals. No splitting, fuzzy matching, inferred
 equivalence, satisfaction, applicability or assessment result is permitted.
 
@@ -55,9 +56,17 @@ duplicate or unsafe member paths, symlinks, encryption, unsupported compression,
 DTD/entity declarations and invalid coordinates. It never follows external
 targets or runs formulas, macros or embedded objects. It reads shared, inline
 and cached scalar values without applying number formats or evaluating links.
-Missing formula caches block the run. No attempt is made to prove cache freshness.
+Missing formula caches block the run. OOXML errors retain an `error` key in
+inventory and unresolved annotations. Errors cannot match header labels.
+An error in an indexed ID, control title, description or selected mapping
+cell stops reconciliation before publication, even in a cached formula. No attempt is made to prove cache freshness.
 
-The release-specific profile supplies exact header strings. A single row per
+The release-specific profile supplies exact header strings. Ordinary roles
+are exactly `id`, `title`, `description` on the main sheet, `id` on other
+indexed sheets and `entry` on changes and errata. The adapter checks these
+sets before adding the seven fixed annotation roles and generating one
+`map:<source>` role per selected registered source. Each role must have a
+distinct label and column on its sheet. A single row per
 sheet must contain all selected labels exactly once. The reader records row,
 column and cell coordinates. It compares identifiers across five sheets, then
 checks control titles, descriptions and mapping membership. Legacy,

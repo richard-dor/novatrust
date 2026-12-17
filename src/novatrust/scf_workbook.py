@@ -6,7 +6,7 @@ import stat
 import xml.etree.ElementTree as ET
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 
-from .scf_native import RELEASE, fields, require, text
+from .scf_native import RELEASE, require, text
 
 MAIN = "SCF 2026.4"
 SHEETS = {
@@ -160,7 +160,10 @@ def read_workbook(raw):
                     content = value(cell, strings)
                     chars += len(content)
                     require(chars <= MAX_TEXT and len(content) <= 131072, "text_limit")
-                    record[coord[1]] = content
+                    # Preserve errors for private inventory without treating them as text.
+                    record[coord[1]] = (
+                        {"error": content} if cell.get("t") == "e" else content
+                    )
                 rows[number] = {col: v for col, v in record.items() if v}
             sheets[name] = rows
     return list(paths), sheets
@@ -174,8 +177,8 @@ def header(rows, signature):
     require(len(set(labels)) == len(labels), "duplicate_label")
     matches = []
     for number, row in rows.items():
-        if required <= set(row.values()):
-            inverse = {v: k for k, v in row.items()}
+        if required <= {v for v in row.values() if isinstance(v, str)}:
+            inverse = {v: k for k, v in row.items() if isinstance(v, str)}
             require(
                 all(list(row.values()).count(v) == 1 for v in labels),
                 "ambiguous_column",
@@ -187,15 +190,18 @@ def header(rows, signature):
     return matches[0]
 
 
-def reconcile(workbook, profile, tables, populations):
-    names, sheets = workbook
-    fields(profile, "release", "sheets", "mappings", "annotations")
+def signatures(profile, tables):
+    """Validate closed role namespaces before composing the main header."""
     require(
-        profile["release"] == RELEASE
+        isinstance(profile, dict)
+        and profile.keys()
+        == {"release", "release_field", "sheets", "mappings", "annotations"}
+        and profile["release"] == RELEASE
         and isinstance(profile["sheets"], dict)
         and profile["sheets"].keys() == SHEETS.keys(),
         "signature_release",
     )
+    text(profile["release_field"])
     mappings = profile["mappings"]
     annotations = profile["annotations"]
     require(
@@ -208,6 +214,29 @@ def reconcile(workbook, profile, tables, populations):
         isinstance(annotations, dict) and annotations.keys() == ANNOTATIONS,
         "annotation_columns",
     )
+    result = profile["sheets"].copy()
+    for name, table in SHEETS.items():
+        roles = {"id"} if table else {"entry"}
+        if name == MAIN:
+            roles |= {"title", "description"}
+        signature = result[name]
+        require(
+            isinstance(signature, dict) and signature.keys() == roles, "sheet_roles"
+        )
+    # Only generated mapping roles can start with map:. Annotation keys are fixed.
+    result[MAIN] = {
+        **result[MAIN],
+        **{"map:" + key: label for key, label in mappings.items()},
+        **annotations,
+    }
+    return result
+
+
+def reconcile(workbook, profile, tables, populations):
+    names, sheets = workbook
+    reviewed = signatures(profile, tables)
+    mappings = profile["mappings"]
+    annotations = profile["annotations"]
     coverage = {
         src: {"native": len(populations.get(src, ())), "workbook": 0}
         for src in mappings
@@ -236,17 +265,7 @@ def reconcile(workbook, profile, tables, populations):
         )
 
     for name, table in SHEETS.items():
-        signature = profile["sheets"][name]
-        require(isinstance(signature, dict) and signature, "signature")
-        if table:
-            fields(signature, "id")
-        if name == MAIN:
-            fields(signature, "title", "description")
-            signature = {
-                **signature,
-                **{"map:" + key: v for key, v in mappings.items()},
-                **annotations,
-            }
+        signature = reviewed[name]
         number, columns = header(sheets[name], signature)
         headers[name] = {
             "row": number,
@@ -254,6 +273,9 @@ def reconcile(workbook, profile, tables, populations):
             "labels": signature,
             "coordinates": {role: f"{col}{number}" for role, col in columns.items()},
         }
+        required_columns = [
+            col for role, col in columns.items() if role not in ANNOTATIONS
+        ]
         seen = set()
         for n, row in sheets[name].items():
             if n <= number or not row:
@@ -261,6 +283,10 @@ def reconcile(workbook, profile, tables, populations):
             if not table:
                 extra.append({"sheet": name, "row": n, "unresolved": row})
                 continue
+            require(
+                all(isinstance(row.get(col, ""), str) for col in required_columns),
+                "reconciliation_cell_error",
+            )
             key = row.get(columns["id"])
             if not key:
                 issue("missing_row_id", name, columns["id"] + str(n), None, None)

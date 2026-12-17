@@ -255,6 +255,136 @@ class Adapter(unittest.TestCase):
                 scf.run(self.args)
             self.assertFalse(self.args.output.exists())
 
+    def assert_bad_profile(self, profile, reason):
+        self.args.profile = self.root / "invalid.json"
+        self.args.profile.write_text(json.dumps(profile))
+        with self.assertRaisesRegex(Rejected, reason):
+            scf.run(self.args)
+        self.assertFalse(self.args.output.exists())
+
+    def test_reserved_roles_cannot_be_overwritten(self):
+        for role in ("map:LAB-PUB", "risk", "map:UNKNOWN"):
+            with self.subTest(role=role):
+                profile = decode((ROOT / "signatures.json").read_bytes())
+                profile["sheets"][excel.MAIN][role] = "shadow"
+                self.assert_bad_profile(profile, "sheet_roles")
+
+    def test_malformed_profile_roles(self):
+        for name, roles in (
+            (excel.MAIN, ["id"]),
+            (excel.MAIN, {"id": "Exercise key"}),
+            ("Focal Documents (FD)", {"id": "Publisher key", "extra": "Extra"}),
+            ("Change Overview", {"title": "Toy changes"}),
+            ("STRM Errata", {"entry": 123}),
+        ):
+            with self.subTest(name=name):
+                profile = decode((ROOT / "signatures.json").read_bytes())
+                profile["sheets"][name] = roles
+                self.assert_bad_profile(profile, "sheet_roles|string_required")
+        for key, value in (("mappings", []), ("annotations", None), ("unknown", {})):
+            with self.subTest(key=key):
+                profile = decode((ROOT / "signatures.json").read_bytes())
+                profile[key] = value
+                self.assert_bad_profile(
+                    profile, "mapping_columns|annotation_columns|signature_release"
+                )
+
+    def test_duplicate_profile_labels(self):
+        for label in ("Label", "Hazard"):
+            profile = decode((ROOT / "signatures.json").read_bytes())
+            profile["mappings"]["LAB-PUB"] = label
+            self.assert_bad_profile(profile, "duplicate_label")
+
+    def test_two_sources_require_distinct_columns(self):
+        profile = decode(self.args.profile.read_bytes())
+        profile["mappings"]["LAB-SECOND"] = "Toy rules"
+        self.data["authoritative_sources"].append(
+            dict(
+                self.data["authoritative_sources"][0],
+                focal_document_identifier="LAB-SECOND",
+            )
+        )
+        _, _, tables, populations = stage(self.data, "release")
+        rows = sheets()
+        rows["Focal Documents (FD)"].append(["LAB-SECOND"])
+        rows[excel.MAIN][0].append("Second rules")
+        book = excel.read_workbook(workbook(rows))
+        with self.assertRaisesRegex(Rejected, "duplicate_label"):
+            excel.reconcile(book, profile, tables, populations)
+        profile["mappings"]["LAB-SECOND"] = "Second rules"
+        report = excel.reconcile(book, profile, tables, populations)
+        columns = report["headers"][excel.MAIN]["columns"]
+        self.assertEqual(
+            (columns["map:LAB-PUB"], columns["map:LAB-SECOND"]), ("E", "M")
+        )
+
+    def test_ambiguous_mapping_header(self):
+        rows = sheets()
+        rows[excel.MAIN][0].append("Toy rules")
+        self.write_book(workbook(rows))
+        with self.assertRaisesRegex(Rejected, "ambiguous_column"):
+            scf.run(self.args)
+        self.assertFalse(self.args.output.exists())
+
+    def error_book(self, coordinate, formula="", sheet=1):
+        def change(parts):
+            path = f"xl/worksheets/sheet{sheet}.xml"
+            start = parts[path].index(f'<c r="{coordinate}"')
+            end = parts[path].index("</c>", start)
+            cell = f'<c r="{coordinate}" t="e">{formula}<v>#N/A</v>'
+            parts[path] = parts[path][:start] + cell + parts[path][end:]
+
+        self.write_book(workbook(change=change))
+
+    def assert_error_rejected(self):
+        with self.assertRaisesRegex(Rejected, "reconciliation_cell_error"):
+            scf.run(self.args)
+        self.assertFalse(self.args.output.exists())
+
+    def test_membership_does_not_assert_reference_equality(self):
+        rows = sheets()
+        rows[excel.MAIN][1][3] = "different synthetic reference"
+        self.write_book(workbook(rows))
+        self.assertEqual(scf.run(self.args)["status"], "reconciled")
+        occurrence = self.output("references.json")["occurrences"][0]
+        self.assertEqual(occurrence["reference"][-1], "00.01(a), B")
+        self.assertEqual(occurrence["review"], "unreviewed")
+
+    def test_mapping_error(self):
+        self.error_book("E5")
+        self.assert_error_rejected()
+
+    def test_cached_formula_error(self):
+        self.error_book("E5", "<f>NA()</f>")
+        self.assert_error_rejected()
+
+    def test_identifier_errors(self):
+        for sheet in range(1, 6):
+            with self.subTest(sheet=sheet):
+                self.error_book("B5", sheet=sheet)
+                self.assert_error_rejected()
+
+    def test_title_and_description_errors(self):
+        for coordinate in ("C5", "D5"):
+            with self.subTest(coordinate=coordinate):
+                self.error_book(coordinate)
+                self.assert_error_rejected()
+
+    def test_inventory_preserves_error_type(self):
+        self.error_book("E5")
+        self.args.inventory = True
+        self.assertEqual(scf.run(self.args)["status"], "inventory_only")
+        row = self.output("inventory.json")["preview"][excel.MAIN]["5"]
+        self.assertEqual(row["E"], {"error": "#N/A"})
+        self.assertFalse((self.args.output / "references.json").exists())
+
+    def test_annotation_error_remains_unresolved(self):
+        self.error_book("F5")
+        self.assertEqual(scf.run(self.args)["status"], "reconciled")
+        entries = self.output("reconciliation.json")["annotations"]
+        item = next(r for r in entries if r.get("type") == "legacy_id")
+        self.assertEqual(item["raw"], {"error": "#N/A"})
+
     def test_header_moves(self):
         rows = sheets()
         rows[excel.MAIN].insert(0, ["preface"])
