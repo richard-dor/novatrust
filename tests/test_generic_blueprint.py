@@ -256,3 +256,84 @@ class GenericBlueprint(unittest.TestCase):
         validate_generic_blueprint(orion)
         with self.assertRaisesRegex(ValueError, "approved S1 mismatch"):
             validate_blueprint(orion)
+
+    def test_reserved_slots_within_existing_populations(self):
+        orion = load(APPROVED)
+        self.assertEqual(validate_blueprint(orion)["identities"], 370)
+        self.assertEqual(validate_generic_blueprint(self.data)["identities"], 26)
+        self.data["reserved_legacy_accounts"].extend(
+            [
+                {"id": "STD", "person": "DEV", "privileged": False},
+                {"id": "ADMIN", "person": "DEV", "privileged": True},
+                {"id": "OPS", "person": "BOX", "privileged": True},
+            ]
+        )
+        self.assertEqual(validate_generic_blueprint(self.data)["identities"], 26)
+
+    def test_reserved_admin_budget(self):
+        orion = load(APPROVED)
+        orion["identity_counts"]["admin_user"] = 0
+        with self.assertRaisesRegex(ValueError, "admin_user budget"):
+            validate_generic_blueprint(orion)
+        for person in ("DEV", "BOX", "LEAD"):
+            self.data["reserved_legacy_accounts"].append(
+                {"id": "ADMIN-" + person, "person": person, "privileged": True}
+            )
+        with self.assertRaisesRegex(ValueError, "admin_user budget"):
+            validate_generic_blueprint(self.data)
+
+    def test_reserved_ordinary_budgets(self):
+        self.data["reserved_legacy_accounts"].append(
+            {"id": "STAFF", "person": "DEV", "privileged": False}
+        )
+        for kind in ("employee_user", "departed_user"):
+            with (
+                self.subTest(kind=kind),
+                self.assertRaisesRegex(ValueError, kind + " budget"),
+            ):
+                config = deepcopy(self.data)
+                config["identity_counts"][kind] = 0
+                validate_generic_blueprint(config)
+
+    def test_departed_admin_unsupported(self):
+        self.data["reserved_legacy_accounts"][0]["privileged"] = True
+        with self.assertRaisesRegex(ValueError, "departed"):
+            validate_generic_blueprint(self.data)
+
+    def test_conflicting_reserved_bindings(self):
+        for person, privileged in (("PAST", False), ("BOX", False), ("DEV", True)):
+            with self.subTest(person=person):
+                self.data["reserved_legacy_accounts"] = [
+                    {"id": key, "person": person, "privileged": privileged}
+                    for key in ("ONE", "TWO")
+                ]
+                with self.assertRaisesRegex(ValueError, "conflicting reserved"):
+                    validate_generic_blueprint(self.data)
+        self.data["reserved_legacy_accounts"][1].update(id="ONE", person="BOX")
+        with self.assertRaisesRegex(ValueError, "duplicate id"):
+            validate_generic_blueprint(self.data)
+
+    def test_scale_order_and_unit_baseline(self):
+        for factors in ((2, 3, 6), (1, 1, 6), (1, 3, 3), (1, 6, 3)):
+            with (
+                self.subTest(factors=factors),
+                self.assertRaisesRegex(ValueError, "scale"),
+            ):
+                self.data["scale_profiles"] = dict(
+                    zip(("S1", "S2", "S3"), factors, strict=True)
+                )
+                validate_generic_blueprint(self.data)
+
+    def test_invalid_scale_numbers(self):
+        for factor in (0, -1, 2.5, True, "3"):
+            self.reject({"scale_profiles.S2": factor}, ValidationError)
+        self.reject({"scale_profiles.S2": 3.0})
+
+    def test_strict_scale_factors(self):
+        orion = load(APPROVED)
+        self.assertEqual(orion["scale_profiles"], {"S1": 1, "S2": 10, "S3": 100})
+        self.assertEqual(self.data["scale_profiles"], {"S1": 1, "S2": 3, "S3": 6})
+        orion["scale_profiles"] = self.data["scale_profiles"]
+        validate_generic_blueprint(orion)
+        with self.assertRaisesRegex(ValueError, "scale_profiles"):
+            validate_blueprint(orion)

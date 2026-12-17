@@ -143,6 +143,30 @@ supplied file does not alter those bindings. A new version requires review.
   Reject a fractional aggregate dollar instead of rounding. The availability
   percentage may be fractional.
 
+### Reserved accounts and scale factors
+
+A reservation binds a unique account ID to an anchor person. The v1.2
+contract interprets the holder state and account flag together for budgeting.
+
+| Holder | `privileged` | Existing slot |
+|---|---|---|
+| Active | false | Ordinary `employee_user` |
+| Departed | false | Retained `departed_user` (Orion A01, Footlight OLD-DESK) |
+| Active | true | Separate named `admin_user` (Orion A02) |
+| Departed | true | Unsupported, rejected |
+
+Each person may reserve one ordinary slot and, while active, one separate
+named admin slot. Duplicate IDs, multiple reservations for the same person
+and class, unknown holders and class totals above budget are rejected.
+Reservations do not increase inventory totals. A privileged flag supplies
+no evidence of a role grant. The aggregate admin budget does not distinguish
+emergency capacity. This input cannot reserve emergency, shared or nonhuman
+accounts. Those require separate explicit policy.
+
+Scale factors are positive integer literals with `1 = S1 < S2 < S3`.
+Orion retains 1/10/100 under strict validation. Footlight uses 1/3/6.
+C1 validates these inputs without scaling any population.
+
 ### Reproduce the alternate profile
 
 [Footlight Ticket Desk](../../tests/fixtures/footlight.v1.json) is a

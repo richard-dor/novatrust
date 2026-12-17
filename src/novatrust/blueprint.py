@@ -119,6 +119,28 @@ def organization(config):
     return active
 
 
+def check_reserved_accounts(config):
+    """Reserve existing person-bound slots without inferring access grants."""
+    people = keyed(config["anchor_people"])
+    holders = {"employee_user": set(), "departed_user": set(), "admin_user": set()}
+    for account in keyed(config["reserved_legacy_accounts"]).values():
+        person = account["person"]
+        require(person in people, "unknown account person")
+        active = people[person]["active"]
+        if account["privileged"]:
+            require(active, "departed person cannot reserve an admin account")
+            kind = "admin_user"
+        else:
+            kind = "employee_user" if active else "departed_user"
+        require(person not in holders[kind], "conflicting reserved account bindings")
+        holders[kind].add(person)
+    for kind, reserved in holders.items():
+        require(
+            len(reserved) <= config["identity_counts"][kind],
+            f"reserved accounts exceed {kind} budget",
+        )
+
+
 def relationships(config, active):
     model = config["commercial_model"]
     systems = keyed(config["systems"])
@@ -126,9 +148,7 @@ def relationships(config, active):
     actors = keyed(config["external_actors"])
     segments = keyed(model["segments"])
     keyed(model["applicability_hypotheses"], "source")
-    people = keyed(config["anchor_people"])
-    for account in keyed(config["reserved_legacy_accounts"]).values():
-        require(account["person"] in people, "unknown account person")
+    check_reserved_accounts(config)
     for system in systems.values():
         require(system["owner"] in active, "inactive or missing system owner")
     require(systems.keys().isdisjoint(services), "ambiguous system/service scope")
@@ -221,6 +241,8 @@ def check_numbers(value, path=()):
 
 def enterprise_totals(config):
     check_numbers(config)
+    scale = config["scale_profiles"]
+    require(1 == scale["S1"] < scale["S2"] < scale["S3"], "invalid scale factors")
     active = organization(config)
     relationships(config, active)
     counts = config["identity_counts"]
