@@ -1,0 +1,20 @@
+digraph scf {
+ graph [bgcolor="white", pad=0.25, nodesep=0.4, ranksep=0.44, fontname="DejaVu Sans", labelloc=t, label="003B2  /  Restricted native staging", fontsize=18];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, margin="0.18,0.12", color="#64748B", fontcolor="#172B4D", fillcolor="#DBEAFE"];
+ edge [color="#475569",fontname="DejaVu Sans",fontsize=10,fontcolor="#334155",arrowsize=0.7];
+ toy [label="G1  •  Original fixtures\nSynthetic manifest",fillcolor="#DCFCE7"];
+ real [label="G2  •  Authorized local files only\nPinned manifest + archive hash",fillcolor="#FEF3C7"];
+ gate [label="Verify byte lengths and SHA-256\nSeparate gate labels"];
+ native [label="Native JSON 2.0.0\nKeys, joins and raw occurrences"];
+ book [label="Cached workbook values\nReviewed labels → coordinates"];
+ reconcile [label="Compare counts, controls and mapping populations"];
+ fatal [label="Fatal error\nNo published run",fillcolor="#FEE2E2"];
+ blocked [label="Blocked\nPrivate discrepancies only",fillcolor="#FEF3C7"];
+ local [label="Reconciled\nPrivate references + review report",fillcolor="#EDE9FE"];
+ toy -> gate; real -> gate;
+ gate -> native; gate -> book;
+ gate -> fatal [label="reject",style=dashed];
+ native -> reconcile; book -> reconcile;
+ reconcile -> blocked [label="unexpected drift"];
+ reconcile -> local [label="matches expectations"];
+}
