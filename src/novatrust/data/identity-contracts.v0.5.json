@@ -1,0 +1,260 @@
+{
+  "id": "NVT-003C-DATA",
+  "version": "0.5",
+  "status": "accepted",
+  "clock": "2026-12-15T00:00:00Z",
+  "seed": 20261216,
+  "datasets": [
+    {
+      "dataset": "hr.people",
+      "shape": "fictional",
+      "expected_count": 275,
+      "primary_key": "person_id",
+      "fields": [
+        "person_id",
+        "department_id",
+        "team_id",
+        "manager_person_id",
+        "employment_status",
+        "hired_at",
+        "terminated_at"
+      ],
+      "notes": "250 active + 25 departed; historical manager need not be active.",
+      "reference": null
+    },
+    {
+      "dataset": "graph.users",
+      "shape": "Graph v1.0",
+      "expected_count": 340,
+      "primary_key": "id",
+      "fields": [
+        "id",
+        "userPrincipalName",
+        "employeeId",
+        "accountEnabled",
+        "userType",
+        "department"
+      ],
+      "notes": "Explicit selected properties; employeeId nullable/omitted for nonemployee; person link via sidecar.",
+      "reference": "https://learn.microsoft.com/en-us/graph/api/resources/user?view=graph-rest-1.0"
+    },
+    {
+      "dataset": "graph.service_principals",
+      "shape": "Graph v1.0",
+      "expected_count": 30,
+      "primary_key": "id",
+      "fields": [
+        "id",
+        "appId",
+        "displayName",
+        "servicePrincipalType",
+        "accountEnabled"
+      ],
+      "notes": "20 ordinary + 10 agent-associated; no additional resource SPs without approved count change.",
+      "reference": "https://learn.microsoft.com/en-us/graph/api/resources/serviceprincipal?view=graph-rest-1.0"
+    },
+    {
+      "dataset": "graph.groups",
+      "shape": "Graph v1.0",
+      "expected_count": 59,
+      "primary_key": "id",
+      "fields": [
+        "id",
+        "displayName",
+        "securityEnabled",
+        "mailEnabled",
+        "groupTypes"
+      ],
+      "notes": "Organizational security groups only; no implicit app access.",
+      "reference": "https://learn.microsoft.com/en-us/graph/api/resources/group?view=graph-rest-1.0"
+    },
+    {
+      "dataset": "graph.group_members",
+      "shape": "Graph relationship projection",
+      "expected_count": 750,
+      "primary_key": "group_id + member_id",
+      "fields": [
+        "group_id",
+        "member_id"
+      ],
+      "notes": "Three direct memberships per active ordinary employee; wrapper keys are local, not native object fields.",
+      "reference": "https://learn.microsoft.com/en-us/graph/api/resources/group?view=graph-rest-1.0"
+    },
+    {
+      "dataset": "graph.role_eligibility",
+      "shape": "Graph v1.0",
+      "expected_count": null,
+      "primary_key": "id",
+      "fields": [
+        "id",
+        "principalId",
+        "roleDefinitionId",
+        "directoryScopeId",
+        "startDateTime",
+        "endDateTime"
+      ],
+      "notes": "Native eligibility only; derived count; no app-local roles.",
+      "reference": "https://learn.microsoft.com/en-us/graph/api/resources/unifiedroleeligibilityscheduleinstance?view=graph-rest-1.0"
+    },
+    {
+      "dataset": "graph.role_active",
+      "shape": "Graph v1.0",
+      "expected_count": null,
+      "primary_key": "id",
+      "fields": [
+        "id",
+        "principalId",
+        "roleDefinitionId",
+        "directoryScopeId",
+        "startDateTime",
+        "endDateTime"
+      ],
+      "notes": "Native active schedules distinct from eligibility; null end permitted for emergency exception.",
+      "reference": "https://learn.microsoft.com/en-us/graph/api/resources/unifiedroleassignmentscheduleinstance?view=graph-rest-1.0"
+    },
+    {
+      "dataset": "graph.app_role_assignments",
+      "shape": "Graph v1.0",
+      "expected_count": null,
+      "primary_key": "id",
+      "fields": [
+        "id",
+        "principalId",
+        "principalType",
+        "resourceId",
+        "appRoleId",
+        "createdDateTime"
+      ],
+      "notes": "Only where resource service principal and app role genuinely modeled; never synthesize external provider ACL as Graph grant.",
+      "reference": "https://learn.microsoft.com/en-us/graph/api/resources/approleassignment?view=graph-rest-1.0"
+    },
+    {
+      "dataset": "graph.oauth_grants",
+      "shape": "Graph v1.0",
+      "expected_count": null,
+      "primary_key": "id",
+      "fields": [
+        "id",
+        "clientId",
+        "resourceId",
+        "principalId",
+        "consentType",
+        "scope"
+      ],
+      "notes": "Optional; zero valid if no delegated OAuth use case. App-only not delegated consent.",
+      "reference": "https://learn.microsoft.com/en-us/graph/api/resources/oauth2permissiongrant?view=graph-rest-1.0"
+    },
+    {
+      "dataset": "itsm.requests",
+      "shape": "fictional",
+      "expected_count": null,
+      "primary_key": "request_id",
+      "fields": [
+        "request_id",
+        "requester_principal_id",
+        "role_id",
+        "resource_id",
+        "scope_id",
+        "requested_at",
+        "valid_from",
+        "valid_until"
+      ],
+      "notes": "Intent, not actual access.",
+      "reference": null
+    },
+    {
+      "dataset": "itsm.approvals",
+      "shape": "fictional",
+      "expected_count": null,
+      "primary_key": "approval_id",
+      "fields": [
+        "approval_id",
+        "request_id",
+        "approver_person_id",
+        "decision",
+        "decided_at"
+      ],
+      "notes": "Independent person-level approvals; high-impact two distinct.",
+      "reference": null
+    },
+    {
+      "dataset": "app.observed_grants",
+      "shape": "fictional app-local",
+      "expected_count": null,
+      "primary_key": "grant_id",
+      "fields": [
+        "grant_id",
+        "principal_id",
+        "system_id",
+        "role_id",
+        "scope_id",
+        "actions",
+        "observed_at",
+        "valid_from",
+        "valid_until"
+      ],
+      "notes": "39 templates; actual count derived; no production cloud grants.",
+      "reference": null
+    },
+    {
+      "dataset": "identity.bindings",
+      "shape": "local sidecar",
+      "expected_count": 370,
+      "primary_key": "principal_id",
+      "fields": [
+        "principal_id",
+        "provider_object_id",
+        "account_class",
+        "person_id",
+        "owner_person_id",
+        "agent_id",
+        "valid_from",
+        "valid_until"
+      ],
+      "notes": "Emergency accounts custody not personal identity; guests sponsor, NHIs accountable owner; 10 agents.",
+      "reference": null
+    },
+    {
+      "dataset": "policy.authorization",
+      "shape": "local policy",
+      "expected_count": 39,
+      "primary_key": "role_id",
+      "fields": [
+        "role_id",
+        "system_id",
+        "eligible_selector",
+        "actions",
+        "scope",
+        "approval_mode"
+      ],
+      "notes": "Reference accepted authorization policy, not observed state.",
+      "reference": null
+    }
+  ],
+  "envelope": {
+    "required": [
+      "schema_version",
+      "source",
+      "dataset",
+      "snapshot_id",
+      "tenant_id",
+      "synthetic",
+      "observed_at",
+      "collected_at",
+      "scope_id",
+      "coverage",
+      "record_count",
+      "payload_sha256",
+      "records"
+    ],
+    "coverage": [
+      "complete",
+      "partial",
+      "unavailable"
+    ],
+    "hash": "SHA-256 of canonical UTF-8 records array only; manifest hashes entire file"
+  },
+  "count_null": "derived, not unknown actual measurement; no hardcoded count",
+  "scope": "selected source projections, not full provider API schemas",
+  "accepted_on": "2026-12-16"
+}
