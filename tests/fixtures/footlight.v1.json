@@ -1,0 +1,119 @@
+{
+  "blueprint_version": "1.2",
+  "id": "FOOTLIGHT-BOX-OFFICE",
+  "synthetic": true,
+  "assessment_date": "2026-06-30",
+  "seed": 817,
+  "domain": "footlight.example",
+  "legacy_reference": "Retired venue support directory",
+  "enterprise": {
+    "name": "Footlight Ticket Desk",
+    "business": "Hosted box office for independent venues",
+    "headquarters": "Vermont",
+    "work_model": "Remote",
+    "payment_model": "Hosted checkout redirect",
+    "lanes": ["production", "corporate_it"],
+    "active_employees": 18,
+    "departed_people": 2,
+    "value_chain": ["Publish show", "Reserve seats", "Confirm ticket"],
+    "market": "US performing arts venues"
+  },
+  "departments": [
+    {"id": "HOUSE", "name": "Operations", "active_headcount": 15, "accountable_person": "LEAD", "team_allocations": {"Management": 1, "Booking": 8, "Software": 6}},
+    {"id": "CHECKS", "name": "Risk", "active_headcount": 2, "accountable_person": "RISK", "team_allocations": {"Review": 2}},
+    {"id": "EXAM", "name": "Internal audit", "active_headcount": 1, "accountable_person": "AUD", "team_allocations": {"Audit": 1}}
+  ],
+  "anchor_people": [
+    {"id": "LEAD", "display_label": "Director", "role": "Managing director", "manager": null, "department": "HOUSE", "active": true},
+    {"id": "DEV", "display_label": "Engineer", "role": "Engineering lead", "manager": "LEAD", "department": "HOUSE", "active": true},
+    {"id": "BOX", "display_label": "Coordinator", "role": "Release coordinator", "manager": "DEV", "department": "HOUSE", "active": true},
+    {"id": "RISK", "display_label": "Reviewer", "role": "Risk lead", "manager": "LEAD", "department": "CHECKS", "active": true},
+    {"id": "AUD", "display_label": "Auditor", "role": "Audit lead", "manager": "LEAD", "department": "EXAM", "active": true},
+    {"id": "PAST", "display_label": "Former agent", "role": "Support agent", "manager": "BOX", "department": "HOUSE", "active": false}
+  ],
+  "external_actors": [{"id": "STAGE", "role": "Theatre operator"}],
+  "systems": [
+    {"id": "SEATS", "name": "Seat reservation API", "owner": "DEV", "lane": "production"},
+    {"id": "DESK", "name": "Venue help desk", "owner": "BOX", "lane": "corporate_it"}
+  ],
+  "reserved_legacy_accounts": [{"id": "OLD-DESK", "person": "PAST", "privileged": false}],
+  "identity_counts": {
+    "employee_user": 18, "guest_user": 1, "departed_user": 2, "admin_user": 2,
+    "service_user": 1, "application_service_principal": 2, "agent_associated_principal": 0
+  },
+  "endpoint_counts": {
+    "windows_laptop": 9, "macos_laptop": 6, "ubuntu_laptop": 3,
+    "iphone": 2, "ipad": 1, "shared_spare": 1
+  },
+  "aws": {
+    "primary_region": "us-west-2",
+    "recovery_region": "us-east-2",
+    "accounts": [
+      {"id": "HOUSE-ORG", "name": "venue-admin", "ou": "root"},
+      {"id": "TICKET", "name": "ticket-host", "ou": "workloads"}
+    ]
+  },
+  "github_repositories": [{"id": "BOOKING", "name": "reservation-server"}],
+  "control_target": 20,
+  "source_target": 3,
+  "reviewed_mapped_source_minimum": 2,
+  "scale_profiles": {"S1": 1, "S2": 3, "S3": 6},
+  "status": "Fictional contract test",
+  "executive_ids": ["LEAD"],
+  "governance": {
+    "board_id": "TRUSTEES",
+    "audit_committee_id": "PANEL",
+    "board_membership": "External trustees",
+    "audit_functional_reporting": {"AUD": "PANEL"},
+    "audit_administrative_reporting": {"AUD": "LEAD"},
+    "second_line_lead": "RISK",
+    "risk_acceptance_authority": "LEAD",
+    "risk_acceptance_constraint": "Refer material venue losses to trustees",
+    "first_line_departments": ["HOUSE"],
+    "second_line_departments": ["CHECKS"],
+    "third_line_departments": ["EXAM"]
+  },
+  "anchor_team_assignments": {"LEAD": "Management", "DEV": "Software", "BOX": "Booking", "RISK": "Review", "AUD": "Audit"},
+  "commercial_model": {
+    "version": "1.0",
+    "status": "Illustrative budget",
+    "currency": "USD",
+    "period": "12 months",
+    "legal_entity": {
+      "id": "FOOTLIGHT", "type": "Cooperative", "headquarters": "Vermont",
+      "operating_markets": ["United States"], "prospective_markets": ["Canada"],
+      "incorporation_state": "Vermont", "license_status": "Unassessed"
+    },
+    "segments": [
+      {"id": "HALL", "name": "Small venues", "accounts": 200, "annual_eligible_volume_per_account_usd": 500000, "monthly_platform_fee_per_account_usd": 650, "orchestration_fee_bps": 20}
+    ],
+    "professional_services_annual_usd": 40000,
+    "eligible_average_transaction_usd": 50,
+    "peak_to_mean_rate_assumption": 9,
+    "annual_operating_costs_usd": {
+      "fully_loaded_personnel_including_sales_compensation": 1350000,
+      "cloud_and_third_party_technology": 150000,
+      "nonpayroll_sales_and_marketing": 60000,
+      "facilities_insurance_and_professional_services": 40000
+    },
+    "economics_assumptions": ["Each venue subscribes for the full year"],
+    "business_services": [
+      {"id": "ADMIT", "name": "Ticket fulfilment", "owner": "LEAD", "systems": ["SEATS", "DESK"]}
+    ],
+    "customer_actors": [
+      {"actor_id": "STAGE", "relationship": "Subscriber", "segment": "HALL", "included_in_active_accounts": true}
+    ],
+    "commitment_targets": {
+      "api_monthly_availability_percent": 99.5, "critical_service_rto_minutes": 90,
+      "critical_service_rpo_minutes": 15, "status": "Proposed"
+    },
+    "payment_boundary": {
+      "card_entry": "Hosted by processor", "orion_data": ["Booking identifier"],
+      "prohibited_intended_data": ["Card number"], "settlement": "Processor pays venue",
+      "provider_responsibilities": ["Collect payment"], "orion_responsibilities": ["Issue admission token"],
+      "technical_owner": "DEV", "business_owner": "BOX", "contract_owner": "LEAD", "oversight_owner": "RISK"
+    },
+    "ai_scope": {"internal_assistant": "Disabled", "risk_analytics": "Manual review"},
+    "applicability_hypotheses": [{"source": "Venue agreement", "basis": "Check refund obligations"}]
+  }
+}

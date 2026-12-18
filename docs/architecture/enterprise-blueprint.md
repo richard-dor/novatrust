@@ -96,11 +96,100 @@ describes the unchanged S0 results. The [release gates](../engineering/evaluatio
 remain open. S2/S3 scaling, generation, live collection, mappings and population
 evaluation are outside this increment.
 
-## Deferred extensibility — NVT-003A-REV-002
+## 003C1 · Reusable validation and Orion approval
 
-Maintainer decision (2026-12-16): retain the strict S1 validator for 003A.
-In 003C, separate generic enterprise structural/semantic invariants from
-Orion-specific approved profile enforcement before implementing reusable
-enterprise generation. Preserve the S1 hash and drift checks and S0 regression
-behavior; demonstrate generic validation with a distinct valid synthetic profile.
-The fixed synthetic assessment date is intentional (NVT-003A-REV-003).
+NVT-27 addresses NVT-003A-REV-002. The fixed assessment date remains
+intentional (NVT-003A-REV-003). The two entry points share semantic checks
+after validation against their respective closed schemas. Only the caller
+selects the policy. Neither the ID nor the version switches modes.
+
+| Purpose | Python API | CLI |
+|---|---|---|
+| Enforce Orion S1, including S0 joins and approved values | `validate_blueprint(config)` | `python -m novatrust.blueprint [PATH]` |
+| Check the supported family without granting approval | `validate_generic_blueprint(config)` | `python -m novatrust.blueprint --generic PATH` |
+| Inspect structural rules only | `BLUEPRINT` or `GENERIC_BLUEPRINT` from `novatrust.blueprint_schema` | `--schema` or `--generic --schema` |
+
+Both modes use the same exit codes and totals described above. Omitting
+the path reads packaged Orion. B1 continues to require the strict API.
+The Orion schema retains the original array sizes and schema identifier.
+Strict validation also checks exact populations and economics, S0 account
+bindings and system owners, the SHA-256 of the packaged bytes, and keyed
+comparison with the approved document. Reordering registry rows in a
+supplied file does not alter those bindings. A new version requires review.
+
+### Supported family
+
+- Blueprint 1.2 and commercial model 1.0 retain synthetic `.example` domains,
+  corporate IT and production lanes, AWS accounts, GitHub repositories,
+  specified identity and endpoint classes, nonempty registries and three
+  governance lines. IDs are unique within registries. Systems and services
+  share a scope namespace. Reserved account holders must resolve locally.
+- Active anchors consume team seats. Each department has an active lead
+  within it. All administrative chains reach a first-line executive through
+  active managers. Audit leads report functionally to a separate committee
+  and administratively to that executive. Departed anchors fit within the
+  departed budget and consume no active seats.
+- Employee and departed users match workforce budgets. Endpoint classes
+  must provide at least one laptop per active employee. Identity and endpoint
+  totals are sums of class budgets. The contract has no separate aggregate
+  targets for these inventories. Device assignments remain outside C1.
+- Commercial assumptions retain USD, processor checkout, twelve monthly
+  fees per account, basis points and the existing cost categories. The
+  inherited field names `orion_data` and `orion_responsibilities` describe
+  the enterprise side of the payment boundary for either profile.
+  Included customer actors consume existing segment accounts.
+  Counts and monetary inputs require integer literals. Sum all segment
+  volumes times their respective fee rates before dividing by 10,000.
+  Reject a fractional aggregate dollar instead of rounding. The availability
+  percentage may be fractional.
+
+### Reserved accounts and scale factors
+
+A reservation binds a unique account ID to an anchor person. The v1.2
+contract interprets the holder state and account flag together for budgeting.
+
+| Holder | `privileged` | Existing slot |
+|---|---|---|
+| Active | false | Ordinary `employee_user` |
+| Departed | false | Retained `departed_user` (Orion A01, Footlight OLD-DESK) |
+| Active | true | Separate named `admin_user` (Orion A02) |
+| Departed | true | Unsupported, rejected |
+
+Each person may reserve one ordinary slot and, while active, one separate
+named admin slot. Duplicate IDs, multiple reservations for the same person
+and class, unknown holders and class totals above budget are rejected.
+Reservations do not increase inventory totals. A privileged flag supplies
+no evidence of a role grant. The aggregate admin budget does not distinguish
+emergency capacity. This input cannot reserve emergency, shared or nonhuman
+accounts. Those require separate explicit policy.
+
+Scale factors are positive integer literals with `1 = S1 < S2 < S3`.
+Orion retains 1/10/100 under strict validation. Footlight uses 1/3/6.
+C1 validates these inputs without scaling any population.
+
+### Reproduce the alternate profile
+
+[Footlight Ticket Desk](../../tests/fixtures/footlight.v1.json) is a
+fictional venue ticketing cooperative with 18 employees across three
+departments, two departed people, 26 principals and 22 endpoints. Its 200
+venues contribute $1,560,000 in subscriptions and $200,000 in fees on
+$100 million eligible volume. Including $40,000 in services and $1.6 million
+in costs yields $200,000 surplus.
+
+```sh
+python -m novatrust.blueprint --generic tests/fixtures/footlight.v1.json
+# Expected exit 2 under the default Orion policy
+python -m novatrust.blueprint tests/fixtures/footlight.v1.json
+```
+
+```python
+from pathlib import Path
+from novatrust.blueprint import validate_generic_blueprint
+from novatrust.contracts import load
+
+totals = validate_generic_blueprint(load(Path("tests/fixtures/footlight.v1.json")))
+```
+
+The [C1 tests](../../tests/test_generic_blueprint.py) exercise both policies.
+Generic success establishes internal consistency only. No workforce,
+directory, device or provider observations are generated.
