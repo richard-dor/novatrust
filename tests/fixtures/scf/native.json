@@ -1,0 +1,26 @@
+{
+  "metadata": {"schema_version":"2.0.0","release":"2026.4","fixture":"Original NovaTrust exercise"},
+  "domains": [{"identifier":"LAB-AREA"}],
+  "authoritative_sources": [{"focal_document_identifier":"LAB-PUB","focal_document_title":null}],
+  "controls": [
+    {
+      "scf_id":"LAB-A","scf_domain_identifier":"LAB-AREA",
+      "scf_control_name":"Check the lantern","description":"Inspect the lantern before opening the shed.",
+      "control_question":"Was the lantern inspected?",
+      "mappings":[
+        {"framework":"Toy rules","focal_document_identifier":"LAB-PUB","focal_document_name":"Toy handbook","ids":["00.01(a), B","00.01(a), B"]},
+        {"framework":"Unidentified note","focal_document_identifier":null,"focal_document_name":null,"ids":null}
+      ],
+      "erl_references":["LAB-LOG"],"cmm_levels":[],"risk_ids":[],"threat_ids":[]
+    },
+    {
+      "scf_id":"LAB-B","scf_domain_identifier":"LAB-AREA",
+      "scf_control_name":"Return the key","description":"Return the shed key after closing.",
+      "control_question":"Is the key back?",
+      "mappings":[],"erl_references":[],"cmm_levels":[],"risk_ids":[],"threat_ids":[]
+    }
+  ],
+  "assessment_objectives":[{"ao_id":"LAB-CHECK","scf_id":"LAB-A","procedure":null,"expected_result":null,"rigor":null,"parameter":null,"mappings":[{"framework":"Toy rules","ids":["0007"]}]}],
+  "evidence_request_list":[{"erl_id":"LAB-LOG","scf_control_ids":["LAB-A"],"artifact":null,"description":null}],
+  "compensating_controls":[]
+}

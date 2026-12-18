@@ -1,0 +1,18 @@
+{
+  "release":"2026.4",
+  "release_field":"release",
+  "sheets":{
+    "SCF 2026.4":{"id":"Exercise key","title":"Label","description":"Instruction"},
+    "Focal Documents (FD)":{"id":"Publisher key"},
+    "SCF Domains & Principles":{"id":"Area key"},
+    "Evidence Request List 2026.4":{"id":"Request key"},
+    "Assessment Objectives 2026.4":{"id":"Check key"},
+    "Change Overview":{"entry":"Toy changes"},
+    "STRM Errata":{"entry":"Toy corrections"}
+  },
+  "mappings":{"LAB-PUB":"Toy rules"},
+  "annotations":{
+    "legacy_id":"Old key","compensating_reference":"Other measure","compensating_name":"Other label",
+    "compensating_description":"Other detail","compensating_justification":"Reason","applicability":"Fit","risk":"Hazard"
+  }
+}
