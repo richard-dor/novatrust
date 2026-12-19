@@ -103,6 +103,20 @@ codes. HR identifiers and the A01/A02 relationships remain stable.
   resource-owner approvals linked by decision ID. Two pending records carry null approval IDs and disabled principals.
   This is organizational delegation only. No OAuth consent is inferred.
 
+### REV-001-R1 direct checks
+
+Before replay, reconciliation requires exactly one permitted action per
+privileged slot. Native named roles may request activation, ADM11–13 may
+configure noncredential settings, and ADM14/15 are recovery-only. Each
+emergency binding must resolve to an enabled directory user with one custody
+edge each to active P004 and P002. P007 remains accountable.
+
+The validator derives each active non-root user's directory manager from
+HR and both ordinary account bindings. It checks workload mode and credential
+kind against the policy slot and provider class. Legacy service exceptions
+use noninteractive credentials. App-only and agent-associated principals
+use application credentials. These are classifications only.
+
 ## Policy interpretation and open gates
 
 - Existing anchors lead their teams. Otherwise teams of five or more use

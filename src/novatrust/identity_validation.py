@@ -350,7 +350,19 @@ def _reconcile(rows):
         and by_person["P012"]["id"] == bindings["A01"]["provider_object_id"],
         "reserved",
     )
-    directory_checks(rows, bindings, by_person, active, admins)
+    # Both ends must be ordinary provider objects, never HR IDs or aliases.
+    managers = keyed(rows["graph.managers"], "user_id")
+    expected_managers = {
+        by_person[p]["id"]: by_person[people[p]["manager_person_id"]]["id"]
+        for p in active
+        if p != "P001"
+    }
+    require(
+        {user: edge["manager_id"] for user, edge in managers.items()}
+        == expected_managers,
+        "directory manager relationship",
+    )
+    directory_checks(rows, bindings, by_person, active, admins, users)
     tickets = keyed(rows["itsm.requests"], "request_id")
     decisions = defaultdict(set)
     for a in rows["itsm.approvals"]:
@@ -425,7 +437,7 @@ def check(rows, seed=SEED):
     return counts
 
 
-def directory_checks(rows, bindings, ordinary, active, admins):
+def directory_checks(rows, bindings, ordinary, active, admins, users):
     au = "/administrativeUnits/" + uid("au", "AU-IT-SUPPORT")
     members = keyed(rows["local.au"], "user_id")
     require(
@@ -464,6 +476,12 @@ def directory_checks(rows, bindings, ordinary, active, admins):
             and ticket["scope_id"] == ticket["resource_id"] == scope,
             "admin authorization",
         )
+        action = (
+            "request_activation"
+            if role in ROLES
+            else "configure_noncredential_settings"
+        )
+        require(slot["actions"] == [action], "named privilege actions")
         if role in ROLES:
             r = native[b["provider_object_id"]]
             require(
@@ -473,9 +491,25 @@ def directory_checks(rows, bindings, ordinary, active, admins):
                 and r["endDateTime"] == end,
                 "directory eligibility",
             )
+    custodians = {"P004", "P002"}
+    require(
+        custodians <= active
+        and Counter(
+            (edge["principal_id"], edge["custodian_person_id"])
+            for edge in rows["local.custody"]
+        )
+        == Counter(
+            (key, person) for key in AUTH["emergency_slots"] for person in custodians
+        ),
+        "emergency custody",
+    )
     permanent = keyed(rows["graph.role_active"], "principalId")
     for key in AUTH["emergency_slots"]:
         b = bindings[key]
+        require(
+            users[b["provider_object_id"]]["accountEnabled"], "disabled emergency user"
+        )
+        require(slots[key]["actions"] == ["emergency_recovery"], "emergency actions")
         r = permanent[b["provider_object_id"]]
         slot = slots[key]
         require(
@@ -684,6 +718,17 @@ def delegation_checks(rows, bindings, workloads, requests, resources, active):
     for key, w in workloads.items():
         b = bindings[key]
         job = jobs[key]
+        # Provider user vs SP membership was checked against the binding above.
+        if w["exception_required"]:
+            expected = ("service_user", "exception", "noninteractive")
+        elif w.get("delegation_required"):
+            expected = ("agent_associated_principal", "agent", "application")
+        else:
+            expected = ("application_service_principal", "app_only", "application")
+        require(
+            (b["account_class"], job["mode"], job["credential_kind"]) == expected,
+            "workload classification",
+        )
         end = until(w["review_days"])
         partition = uid("partition", key)
         require(
