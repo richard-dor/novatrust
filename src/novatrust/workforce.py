@@ -52,7 +52,7 @@ def package(rows, seed):
         }
     files["locators.json"] = locators
     files["manifest.json"] = {
-        "version": "003C2-1",
+        "version": "003C2-2",
         "seed": seed,
         "clock": CLOCK,
         "blueprint": HANDOFF_SHA256,

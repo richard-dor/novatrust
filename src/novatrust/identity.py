@@ -35,6 +35,8 @@ FIELDS.update(
             "graph.managers": "user_id manager_id",
             "graph.owners": "service_principal_id owner_id",
             "graph.role_definitions": "id displayName",
+            "local.scopes": "scope_id scope_type system_id owner_person_id principal_id role_id actions boundary",
+            "local.agents": "agent_id sponsor_person_id principal_id tool action system_id scope_id context valid_from valid_until request_id approval_id",
             "local.privilege": "slot principal_id role scope_id high_impact state purpose actions review_at valid_from valid_until",
             "local.custody": "principal_id custodian_person_id",
             "local.au": "scope_id user_id",
@@ -124,6 +126,18 @@ def workforce(bp, seed, emit):
     return people, teams
 
 
+def employee_code(person):
+    return "E" + digest(["graph.employeeId", person])[:15]
+
+
+def business_type(role):
+    if role.startswith("AUDIT-"):
+        return "engagement"
+    if role in {"ENG-AWS-READ", "IT-IDENTITY-READ", "IT-DEVICE-READ", "SEC-POSTURE"}:
+        return "tenant_inventory"
+    return "business_partition"
+
+
 def generate(seed=SEED):
     require(type(seed) is int and 0 <= seed < 2**63, "seed")
     require(
@@ -139,6 +153,9 @@ def generate(seed=SEED):
         rows[name].append(dict(zip(FIELDS[name], args, strict=True)))
 
     people, teams = workforce(bp, seed, emit)
+    require(
+        len({employee_code(p) for p in people}) == len(people), "employeeId collision"
+    )
     active = {p for p, v in people.items() if v[3]}
 
     def ordinary(p):
@@ -156,7 +173,7 @@ def generate(seed=SEED):
                 "graph.users",
                 obj,
                 key.lower() + "@" + TENANT,
-                p if emp else None,
+                employee_code(p) if emp else None,
                 enabled and kind != "departed_user",
                 "Guest" if kind == "guest_user" else "Member",
                 people[p][0] if emp else None,
@@ -320,6 +337,17 @@ def generate(seed=SEED):
                 continue
             scope = uid("partition", [role, p])
             end = until(90)
+            emit(
+                "local.scopes",
+                scope,
+                business_type(role),
+                r["system"],
+                r["resource_owner"],
+                ordinary(p),
+                role,
+                r["actions"],
+                r["scope"],
+            )
             emit("local.eligibility", ordinary(p), role, scope, START, end)
             if selected and r["approval"] == "individual" and p != r["resource_owner"]:
                 continue
@@ -338,6 +366,17 @@ def generate(seed=SEED):
         key = f"GUEST{i + 1:02}"
         scope = uid("space", key)
         bind(key, "guest_user", owner="P013", end=until(90))
+        emit(
+            "local.scopes",
+            scope,
+            "collaboration_space",
+            "SYS015",
+            "P007",
+            key,
+            "COLLAB",
+            ["read_shared"],
+            AUTH["guest_policy"]["allowed"],
+        )
         emit("local.sponsorship", key, "P013", scope, until(90))
         request(key, "COLLAB", "SYS015", scope, until(90), ["P007"], ["read_shared"])
     systems = {s["id"]: s["owner"] for s in bp["systems"]}
@@ -357,6 +396,34 @@ def generate(seed=SEED):
         end = until(w["review_days"])
         partition = uid("partition", key)
         independent = systems[resource] != owner
+        emit(
+            "local.scopes",
+            partition,
+            "workload_partition",
+            resource,
+            systems[resource],
+            key,
+            key,
+            [w["action"]],
+            w["scope"],
+        )
+        if agent:
+            ticket = uid("request", [key, key])
+            emit(
+                "local.agents",
+                uid("agent", key),
+                owner,
+                key,
+                resource + "/" + w["action"],
+                w["action"],
+                resource,
+                partition,
+                uid("job", key),
+                START,
+                end,
+                ticket,
+                uid("decision", [ticket, systems[resource]]) if independent else None,
+            )
         bind(
             key,
             kind,

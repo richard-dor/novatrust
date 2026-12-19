@@ -63,10 +63,45 @@ UTF-8 compact sorted JSON, sorted records, SHA-256 selections and UUIDv5
 under DNS with domain and object kind prefixes ensure repeatability.
 
 Two independent runs at 2026-12-15T00:00:00Z with seed 20261216 matched
-byte for byte across 27 files. Manifest SHA-256 was
-`0ce5a2fa1ecb52f8e3fea5885375755a5dd0498876a8cbebd0da7d76219660fa`.
+byte for byte across 29 files. Manifest SHA-256 was
+`116e8b55acffd09e288c52183cad73f4d19749423f7453752cdd7089939ade30`.
 Seed 42 preserved counts and produced
-`0a390761afbbd01569970ff7a39b240adbe8855c9c8376c976e2fe9b405dbd8b`.
+`468887590cf603afb7ce11f231c6630f15faa9cb44b83d5b67082892591c00c4`.
+
+## C2 remediation and snapshot compatibility
+
+Manifest version `003C2-2` adds two closed local collections to the 0.5
+projection family. Regenerate into a new directory to verify this version.
+The accepted native registry and IAM and authorization policy bytes remain
+unchanged. The [direct reconciliation tests](../../tests/test_identity_reconciliation.py)
+disable replay. They exercise AU membership and scope, slot and role joins,
+permanent emergency exceptions, employment chronology, ownership, eligibility
+windows, and correlated substitutions. Full verification additionally
+checks deterministic replay and exact envelope and file bytes.
+
+The [Graph v1.0 user contract](https://learn.microsoft.com/en-us/graph/api/resources/user?view=graph-rest-1.0)
+checked against Microsoft's documentation source on 2026-12-19 limits
+`employeeId` to 16 characters. For ordinary and departed users the provider
+code is E plus 15 hex characters from the SHA-256 of the canonical array
+containing the domain string `graph.employeeId` and HR person ID. Generation
+rejects any collision. Validation checks all 275 codes against HR through
+the binding's person and provider object IDs. The other 65 users have null
+codes. HR identifiers and the A01/A02 relationships remain stable.
+
+- `local.scopes` joins each permitted principal-role pair to its exact
+  system, responsible owner, action set, scope type and policy boundary.
+  There are 964 business partitions, 37 tenant inventory partitions, seven
+  audit engagements, 20 guest collaboration spaces and 60 workload partitions.
+  The eligibility selector and stable scope key are checked independently
+  of observed provisioning. ITSM decisions inherit the scope and allowed
+  actions through their unique request. These are synthetic logical limits,
+  with no actual records, cloud permissions or online enforcement.
+- `local.agents` links ten agent IDs to their workload sponsor, principal,
+  system/action tool, partition, job context, validity and request. The
+  accountable human owner is the synthetic sponsor. The tool name combines
+  the approved system and read action. Eight requests have independent
+  resource-owner approvals linked by decision ID. Two pending records carry null approval IDs and disabled principals.
+  This is organizational delegation only. No OAuth consent is inferred.
 
 ## Policy interpretation and open gates
 
