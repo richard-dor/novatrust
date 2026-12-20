@@ -1,10 +1,12 @@
 # NovaTrust — Capability roadmap
 
-**Revision:** 1.1 · 2026-12-15 · Historical scope baseline. See [NVT-5 evidence](engineering/nvt-5.md) for current implementation and verification.
+**Revision:** 1.2 · 2026-12-20 · Intake reconciliation; M01–M14 release scope unchanged. See [NVT-5 evidence](engineering/nvt-5.md) for current implementation and verification.
 
 [AMD-03](decisions/BIP-AMD-03-enterprise-simulation-and-assurance-at-scale.md) introduces the [S1 configuration foundation](architecture/enterprise-blueprint.md)
 before Wave 2. The [public catalog](capabilities/README.md) records current
 delivery depth. The original GHM assignments and release gates remain separate.
+
+Historical scope diagram (December 15 baseline; excludes subsequent backlog intake):
 
 ![Scope map](assets/diagrams/capabilities.svg)
 
@@ -24,10 +26,10 @@ delivery depth. The original GHM assignments and release gates remain separate.
 | M12 | Policy-as-code | One preventive check, owner/expiry exception; blocked/valid/expired tests | Proposed initial executable | Scoped; unverified |
 | M13 | Compliance data engineering | Normalize synthetic sources and demonstrate one joined check | Proposed initial executable | Scoped; unverified |
 | M14 | Evidence trust | Spec, model and transparent ranking of 20 synthetic evidence items | Proposed initial executable | Scoped; unverified |
-| M15 | Awaiting requirement | TBD | TBD | Unknown |
-| M16 | Awaiting requirement | TBD | TBD | Unknown |
-| M17 | Awaiting requirement | TBD | TBD | Unknown |
-| M18 | Awaiting requirement | TBD | TBD | Unknown |
+| M15 | Unified audit evidence requests | Reviewed evidence reuse by scope, period, owner and freshness; measured reduction and lineage | Proposed | Backlog; not authorized for implementation |
+| M16 | Continuous monitoring and remediation | Two synthetic runs; inventory, findings, policy deadlines and verified closure | Proposed | Backlog; not authorized for implementation |
+| M17 | Grounded customer assurance responses | 50 original questions independently graded; citations, abstention and human approval | Proposed | Backlog; not authorized for implementation |
+| M18 | Evidence collection orchestration | Five recurring synthetic tasks; idempotency, logs and failure visibility | Proposed | Backlog; not authorized for implementation |
 | M19 | Awaiting requirement | TBD | TBD | Unknown |
 | M20 | Awaiting requirement | TBD | TBD | Unknown |
 | M21 | Awaiting requirement | TBD | TBD | Unknown |
@@ -44,3 +46,5 @@ delivery depth. The original GHM assignments and release gates remain separate.
 Original assignments are not all fully covered. M11–M14 initial depths are proposals retained in the current execution baseline; original targets remain in the [intake](product/GHM-11-14-intake.md). Lifecycle: unknown → scoped → designed → implemented → tested → released.
 
 See [future capability extension map](architecture/future-capability-extension-map.md) for candidate attachment zones. No module IDs are preassigned.
+
+M15–M18: [intake and proposed acceptance criteria](product/GHM-15-18-intake.md). M19–M30 remain undisclosed. Candidate attachments are not accepted architecture changes.
