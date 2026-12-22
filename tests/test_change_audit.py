@@ -66,3 +66,18 @@ class ChangeAuditTests(unittest.TestCase):
         self.evidence["PR1"]["review"]["approved"] = "yes"
         with self.assertRaises(ValidationError):
             audit(self.history, self.evidence)
+
+    def test_emergency_reviewer_cannot_authorize_via_alias(self):
+        self.history["identities"]["SECOND"] = "P002"
+        self.history["reviewers"].append("P002")
+        self.evidence["PR5"]["review"]["by"] = "SECOND"
+        row = audit(self.history, self.evidence)["rows"][4]
+        self.assertEqual((row["status"], row["reasons"]), ("FAIL", ["INELIGIBLE_REVIEW"]))
+
+    def test_do_not_truncate_late_reviews_to_deadline(self):
+        decision = self.evidence["PR5"]["review"]
+        decision["at"] = "2026-12-02T05:00:00.0000001Z"
+        with self.assertRaises(ValidationError):
+            audit(self.history, self.evidence)
+        decision["at"] = "2026-12-02T05:00:00.000001Z"
+        self.assertEqual(audit(self.history, self.evidence)["rows"][4]["status"], "FAIL")

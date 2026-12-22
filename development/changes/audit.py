@@ -8,7 +8,8 @@ from novatrust.contracts import BOOL, load, record, validate
 from novatrust.control_schema import ID, many, optional
 
 ROOT = Path(__file__).parent
-TIME = {"type": "string", "format": "date-time", "pattern": "Z$"}
+TIME = {"type": "string", "format": "date-time",
+        "pattern": r"^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?Z\Z"}
 DECISION = record(by=ID, revision=ID, at=TIME, approved=BOOL)
 PULL = record(author=ID, head=ID, merged=ID, emergency=BOOL,
               authorization=optional(DECISION), review=optional(DECISION))
@@ -85,6 +86,8 @@ def assess(change, pull, population):
             gaps.append("UNKNOWN_" + field.upper())
         elif person in involved or person not in allowed:
             failures.append("INELIGIBLE_" + field.upper())
+        if field == "authorization" and person is not None:
+            involved.add(person)
         if not decision["approved"] or decision["revision"] != pull["head"]:
             failures.append("INVALID_" + field.upper())
         at = instant(decision["at"])

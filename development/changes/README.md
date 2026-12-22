@@ -29,7 +29,10 @@ pull record. A normal change needs an eligible reviewer before integration.
 Resolve identities to people, exclude the author and integrating actor,
 and require an affirmative decision on the exact head. Emergency changes
 need separate advance authorization and a review after integration within
-24 hours, inclusive. This is an illustrative timing policy.
+24 hours, inclusive. The authorizer cannot perform that review, even
+through another login. This illustrative policy accepts UTC timestamps
+with a trailing Z and up to six fractional digits. Reject higher precision
+because truncation can move late decisions onto the deadline.
 
 Investigate direct pushes immediately. Return stale reviews for a fresh
 decision. Reconcile missing evidence before relying on the population.
