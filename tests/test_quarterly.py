@@ -3,7 +3,7 @@ import unittest
 from jsonschema import ValidationError
 
 from novatrust.contracts import DATA, load
-from novatrust.quarterly import packets
+from novatrust.quarterly import packets, recheck
 
 
 class QuarterlyTests(unittest.TestCase):
@@ -51,3 +51,30 @@ class QuarterlyTests(unittest.TestCase):
             with self.assertRaises(ValidationError):
                 self.sources["aws"]["as_of"] = day
                 packets(self.sources)
+
+    def test_same_cutoff_recheck(self):
+        changed = load(DATA / "quarterly-access.json")
+        changed["aws"]["accounts"]["A02"]["person"] = "P003"
+        changed["github"]["accounts"]["A01"]["approved"] = True
+        changed["idp"]["accounts"]["A01"]["enabled"] = False
+        changed["idp"]["accounts"]["A02"]["approved"] = False
+        observed = {(r["system"], r["account"], r["exception"]): r["state"]
+                    for r in recheck(self.sources, changed)}
+        self.assertEqual(observed, {
+            ("aws", "A02", "UNMATCHED_OWNER"): "IDENTITY_CHANGED",
+            ("github", "A01", "UNAPPROVED_ADMIN"): "CLEARED_IN_SNAPSHOT",
+            ("idp", "A01", "ENABLED_LEAVER"): "CLEARED_IN_SNAPSHOT",
+            ("idp", "A02", "APPROVAL_UNKNOWN"): "REVIEW",
+            ("idp", "A02", "UNAPPROVED_ADMIN"): "NEW",
+        })
+
+    def test_missing_reassigned_and_new_accounts(self):
+        changed = load(DATA / "quarterly-access.json")
+        accounts = changed["github"]["accounts"]
+        accounts["A03"] = accounts.pop("A01")
+        changed["idp"]["accounts"]["A01"]["person"] = "P002"
+        rows = recheck(self.sources, changed)
+        self.assertEqual([(r["system"], r["account"], r["state"]) for r in rows], [
+            ("aws", "A02", "OPEN"), ("github", "A01", "MISSING"),
+            ("github", "A03", "NEW"), ("idp", "A01", "IDENTITY_CHANGED"),
+            ("idp", "A02", "OPEN")])

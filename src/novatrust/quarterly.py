@@ -62,5 +62,35 @@ def packets(exports):
     return result
 
 
+def recheck(original, corrected):
+    """Compare two projections of the same cutoff without granting sign-off."""
+    def indexed(exports):
+        return {(p["system"], r["account"]): r for p in packets(exports) for r in p["rows"]}
+
+    before, after = indexed(original), indexed(corrected)
+    changes = []
+    for key in sorted(before.keys() | after.keys()):
+        old, new = before.get(key, {}), after.get(key, {})
+        previous = set(old.get("exceptions", []))
+        current = set(new.get("exceptions", []))
+        for issue in sorted(previous | current):
+            if not new:
+                state = "MISSING"
+            elif old and old["person"] != new["person"]:
+                state = "IDENTITY_CHANGED"
+            elif issue not in previous:
+                state = "NEW"
+            elif issue in current:
+                state = "OPEN"
+            elif current:
+                state = "REVIEW"
+            else:
+                state = "CLEARED_IN_SNAPSHOT"
+            changes.append(dict(system=key[0], account=key[1], exception=issue, state=state,
+                                prior_person=old.get("person"), current_person=new.get("person"),
+                                prior_flag=issue in previous, current_flag=issue in current))
+    return changes
+
+
 if __name__ == "__main__":
     print(json.dumps(packets(load(DATA / "quarterly-access.json")), indent=2))
