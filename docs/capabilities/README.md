@@ -26,7 +26,7 @@ M09 | [Cloud monitoring](../engineering/nvt-5.md) | Synthetic checks and narrow 
 M10 | [Control catalog](../../src/novatrust/data/catalog.json) | Ten validated controls | Tested | Pending
 M11 | [Common control framework](../../src/novatrust/data/catalog.json) | Candidate mappings for ten controls | Partially implemented | Pending
 M12 | [Policy as code](../../src/novatrust/core.py) | Storage proposal and exception decisions | Tested | Pending
-M13 | [Compliance data engineering](../../src/novatrust/core.py) | HR and access join | Tested | Pending
+M13 | [Compliance data engineering](M13.md) | Five checks on three synthetic sources | Tested | Pending
 M14 | [Evidence trust](../engineering/nvt-5.md) | Ranking of 20 slots | Tested | Pending
 M15 | — | — | Unknown | —
 M16 | — | — | Unknown | —
