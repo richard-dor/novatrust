@@ -44,19 +44,28 @@ def collect(data, folder):
     events = []
     for control, evidence in TASKS.items():
         item = data["evidence"].get(evidence)
+        name = f"{control}_{AS_OF}_{evidence}.json"
         event = dict(control=control, evidence=evidence, result=results[control]["status"])
         if not item or item["value"] is None:
             event["state"] = "MISSING"
         elif item["date"] != AS_OF.isoformat():
             event["state"] = "STALE"
         else:
-            name = f"{control}_{AS_OF}_{evidence}.json"
             payload = encode({"synthetic": True, "id": evidence, "observation": item})
             event.update(name=name, expected_sha256=hashlib.sha256(payload).hexdigest())
             try:
                 event["state"] = publish(folder, name, payload)
             except OSError:
                 event["state"] = "WRITE_ERROR"
+        if event["state"] in ("MISSING", "STALE"):
+            try:
+                (folder / name).lstat()
+            except FileNotFoundError:
+                pass
+            except OSError:
+                event["path_check"] = "UNAVAILABLE"
+            else:
+                event["retained_path"] = name
         events.append(event)
     log = {"synthetic": True, "period": AS_OF.strftime("%Y-%m"), "tasks": events}
     key = hashlib.sha256(encode(log)).hexdigest()

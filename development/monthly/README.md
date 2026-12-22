@@ -47,6 +47,12 @@ evidence. A task write error leaves other tasks visible. Identical logs
 share one file, so this is a record of distinct outcomes rather than an
 invocation counter.
 
+When a source disappears or goes stale, check the latest task state
+before using any file. A retained_path flags a pre-existing entry at
+the expected name, even a dangling link. The collector leaves it untouched
+and supplies no current digest. If the directory entry cannot be checked,
+path_check reads UNAVAILABLE. Investigate either flag before reuse.
+
 ## What I would do differently in production
 
 Authenticate source manifests, isolate writers, retain immutable per-run
