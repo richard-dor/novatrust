@@ -34,6 +34,17 @@ not change E14 or close F03. The A01 simulation changes E11 only. F01
 records a sample retest and leaves session revocation unverified.
 G01 requires evidence collection before any compliance conclusion.
 
+## Trace the simulated retest
+
+Read Observed Boolean and Retest Boolean alongside Baseline and Retest.
+Only E11 changes from true to false. The other nine rows carry the same
+observations forward at the same cutoff. No fresh export was collected.
+The [CLI regression](../../../tests/test_itgc_workpaper.py) runs both modes
+in separate temporary directories and checks both JSON reports against
+the sheet and findings log. It requires unchanged subject, source, owner
+and evidence IDs. E14 stays false and E20 stays missing. The separate
+scanner observation and preventive block must also remain unchanged.
+
 ## Verification and lessons learned
 
 Run from the repository root with dependencies installed.

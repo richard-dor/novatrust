@@ -1,4 +1,8 @@
 import csv
+import json
+import subprocess
+import sys
+import tempfile
 import unittest
 from collections import Counter
 from pathlib import Path
@@ -46,3 +50,34 @@ class WorkpaperTests(unittest.TestCase):
             ("F01", "PASS", "SAMPLE_RETEST_ONLY"), ("F02", "FAIL", "OPEN"),
             ("F03", "FAIL", "OPEN"), ("G01", "UNKNOWN", "EVIDENCE_GAP"),
         ])
+
+    def test_cli_retest_trace(self):
+        with tempfile.TemporaryDirectory() as root:
+            def run(name, *options):
+                folder = Path(root) / name
+                subprocess.run([sys.executable, "-m", "novatrust.cli", "--output", str(folder),
+                                *options], capture_output=True, check=True)
+                path, = folder.glob("run-*/results.json")
+                return json.loads(path.read_text(encoding="utf-8"))
+
+            baseline = run("baseline")
+            retest = run("retest", "--remediate")
+        self.assertEqual(baseline["scanner"], retest["scanner"])
+        self.assertEqual((baseline["storage_change"], retest["storage_change"]), ("BLOCK", "BLOCK"))
+        findings = {row["Control"]: row for row in sheet("itgc/findings.csv")}
+        for paper, old, new in zip(sheet("itgc/sampling.csv"), baseline["results"],
+                                   retest["results"], strict=True):
+            self.assertEqual((paper["Control"], paper["Evidence"], paper["Subject"]),
+                             (new["control"], new["evidence"], new["subject"]))
+            observed = {True: "true", False: "false", None: "missing"}[new["observed"]]
+            self.assertEqual(paper["Retest Boolean"], observed)
+            self.assertEqual(paper["Retest"], new["status"])
+            if old["control"] == "CTL01":
+                self.assertIs(old["observed"], True)
+                self.assertEqual(new, old | {"observed": False, "status": "PASS"})
+            else:
+                self.assertEqual(old, new)
+            if old["status"] != "PASS":
+                finding = findings[old["control"]]
+                self.assertEqual((finding["Evidence"], finding["Owner"], finding["Retest"]),
+                                 (new["evidence"], new["owner"], new["status"]))
