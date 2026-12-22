@@ -21,7 +21,7 @@ M04 | [PBC Evidence Management](M04.md) | [Requests](samples/requests.md) and st
 M05 | [Enterprise Risk Register](M05.md) | Five [risk assessments](samples/risks.md) with tested joins | Tested | Accepted synthetic MVP
 M06 | [Cyber risk memo](../engineering/nvt-5.md) | Synthetic underwriting view | Implemented | Pending
 M07 | [PCI and SOC 2 overlap](../engineering/nvt-5.md) | Provisional payment flow | Implemented | Pending
-M08 | [Contract terms](../../src/novatrust/data/catalog.json) | Three sample clauses | Implemented | Pending
+M08 | [Contract terms](M08.md) | Fifteen negotiating positions | Implemented | Pending
 M09 | [Cloud monitoring](../engineering/nvt-5.md) | Synthetic checks and narrow scanner projection | Partially implemented | Pending
 M10 | [Control catalog](../../src/novatrust/data/catalog.json) | Ten validated controls | Tested | Pending
 M11 | [Common control framework](../../src/novatrust/data/catalog.json) | Candidate mappings for ten controls | Partially implemented | Pending
