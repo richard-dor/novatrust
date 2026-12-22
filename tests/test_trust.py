@@ -38,3 +38,23 @@ class TrustTests(unittest.TestCase):
                 data = demonstration()
                 data["evidence"]["E20"][field] = value
                 queue(data)
+
+    def test_slot_presence_and_provenance(self):
+        data = load(DATA / "orion.json")
+        unknown = queue(data)[-1]
+        self.assertEqual(unknown["presence"], "NO_VALUE")
+        self.assertEqual(len(unknown["record_sha256"]), 64)
+        del data["evidence"]["E20"]
+        absent = queue(data)[-1]
+        self.assertEqual(absent["presence"], "ABSENT")
+        self.assertIsNone(absent["record_sha256"])
+        data = demonstration()
+        negative = queue(data)[-1]
+        self.assertEqual(negative["presence"], "OBSERVED")
+        item = data["evidence"]["E20"]
+        data["evidence"]["E20"] = dict(reversed(item.items()))
+        self.assertEqual(queue(data)[-1], negative)
+        data["evidence"]["E20"]["value"] = True
+        changed = queue(data)[-1]
+        self.assertEqual(changed["score"], negative["score"])
+        self.assertNotEqual(changed["record_sha256"], negative["record_sha256"])

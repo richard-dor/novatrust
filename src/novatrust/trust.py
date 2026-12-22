@@ -1,9 +1,18 @@
 """Explain synthetic evidence quality without changing the reference report."""
 
 import json
+from hashlib import sha256
 
 from .contracts import DATA, load
 from .core import evaluate, quality_gaps
+
+
+def provenance(key, item):
+    if item is None:
+        return {"presence": "ABSENT", "record_sha256": None}
+    payload = json.dumps([key, item], sort_keys=True, separators=(",", ":")).encode()
+    return {"presence": "NO_VALUE" if item["value"] is None else "OBSERVED",
+            "record_sha256": sha256(payload).hexdigest()}
 
 
 def queue(data):
@@ -12,6 +21,7 @@ def queue(data):
     return [
         {
             "id": row["id"],
+            **provenance(row["id"], data["evidence"].get(row["id"])),
             "control": row.get("control"),
             "source": row.get("source"),
             "date": row.get("date"),
