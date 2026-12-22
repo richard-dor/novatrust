@@ -125,7 +125,7 @@ def compare(module, scope, baseline, retest, today, decisions=()):
             "retest": metrics(new, len(expected)), "findings": findings}
 
 
-def report():
+def fixtures():
     hashes = json.loads((ROOT / "sha256.json").read_text(), object_pairs_hook=unique)
     if set(hashes) != set(FILES):
         raise ValueError("unexpected manifest")
@@ -133,6 +133,11 @@ def report():
     for data in (scope, first, last):
         if set(data) != {"M16", "M21"}:
             raise ValueError("missing or unexpected module")
+    return hashes, scope, first, last
+
+
+def report():
+    hashes, scope, first, last = fixtures()
     return {"synthetic": True, "sha256": hashes,
             "reviews": [compare(m, scope[m], first[m], last[m], date(2026, 12, 15))
                         for m in sorted(scope)]}

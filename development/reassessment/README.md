@@ -12,6 +12,17 @@ PYTHONPATH=src python -m development.reassessment.review
 PYTHONPATH=src python -m unittest discover -s tests -p test_reassessment.py
 ```
 
+## Reconcile the inventory
+
+Run `PYTHONPATH=src python -m development.reassessment.register` for CSV
+output from the [register](register.py). Compare the finding column with
+the JSON report IDs. Eight expected asset and rule pairs yield three open
+findings, two closed findings, two pairs passing both runs and one review.
+The archive check went from error to notchecked. It has no explicit failure
+and therefore no finding ID, but still needs evidence. A missing observation
+appears as missing even when a whole asset disappears from the retest.
+This comparison cannot detect assets omitted from the original inventory.
+
 ## Read the workpaper
 
 The [inventory](inventory.json) lists two fictional AWS compute assets
