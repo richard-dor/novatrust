@@ -54,6 +54,21 @@ closure across that module. No inferred pass or automatic risk acceptance.
 | M16 | 2 of 4 pass | 2 of 4 pass | AWS01 patch closes, AWS02 support stays open and AWS02 patch opens |
 | M21 | 1 of 4 passes | 2 of 4 pass | Audit closes, idle remains open, archive remains unknown |
 
+## Replay the synthetic XML pair
+
+Run `PYTHONPATH=src python -m development.reassessment.xccdf` from the root.
+The [adapter](xccdf.py) reads [baseline](baseline.xml) and [retest](retest.xml)
+fixtures derived from the JSON exercise. These are fictional fragments using
+the XCCDF 1.2 namespace. They provide a round-trip check only. No native
+OpenSCAP export, schema conformance or independent scan is claimed.
+
+Only the demonstrated ASCII TestResult subset is supported, up to 32 KiB
+per file. It requires a single target, profile, edition and midnight UTC
+cutoff. Unsupported structures, declarations and entity references are
+rejected. The command checks both projections against the pinned JSON
+before comparison and reports the XML hashes. See the [negative tests](../../tests/test_xccdf.py)
+and [proposed change and rollback record](remediation.md).
+
 ## M21 acceptance boundaries
 
 - AC01 and AC03 use synthetic data for both runs. Native OpenSCAP evidence
