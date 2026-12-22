@@ -22,7 +22,7 @@ M05 | [Enterprise Risk Register](M05.md) | Five [risk assessments](samples/risks
 M06 | [Cyber risk memo](../engineering/nvt-5.md) | Synthetic underwriting view | Implemented | Pending
 M07 | [PCI and SOC 2 overlap](../engineering/nvt-5.md) | Provisional payment flow | Implemented | Pending
 M08 | [Contract terms](../../src/novatrust/data/catalog.json) | Three sample clauses | Implemented | Pending
-M09 | [Cloud monitoring](../engineering/nvt-5.md) | Synthetic checks and narrow scanner projection | Partially implemented | Pending
+M09 | [Cloud monitoring](M09.md) | Ten synthetic checks and daily gaps | Partially implemented | Pending
 M10 | [Control catalog](../../src/novatrust/data/catalog.json) | Ten validated controls | Tested | Pending
 M11 | [Common control framework](../../src/novatrust/data/catalog.json) | Candidate mappings for ten controls | Partially implemented | Pending
 M12 | [Policy as code](../../src/novatrust/core.py) | Storage proposal and exception decisions | Tested | Pending
