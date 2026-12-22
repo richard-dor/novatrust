@@ -25,7 +25,7 @@ def collection(item):
 
 
 SCOPE = record(profile=LABEL, edition=LABEL, assets=collection(ASSET), rules=collection(RULE))
-DECISION = record(finding=LABEL, reviewer=ID, reason=TEXT, expires=DAY,
+DECISION = record(binding=LABEL, finding=LABEL, reviewer=ID, reason=TEXT, expires=DAY,
                   approved={"type": "boolean"})
 
 
@@ -87,6 +87,9 @@ def compare(module, scope, baseline, retest, today, decisions=()):
         if item["finding"] in approvals:
             raise ValueError("duplicate disposition")
         approvals[item["finding"]] = item
+    runs = [scan | {"records": sorted(scan["records"], key=lambda r: (r["asset"], r["rule"]))}
+            for scan in (baseline, retest)]
+    runs_digest = hashlib.sha256(json.dumps(runs, sort_keys=True).encode()).hexdigest()
     findings = []
     for asset, rule in expected:
         before = old.get((asset, rule), "UNKNOWN")
@@ -99,14 +102,20 @@ def compare(module, scope, baseline, retest, today, decisions=()):
         key = [module, asset, rule, scope["profile"], scope["edition"]]
         identity = hashlib.sha256(json.dumps(key).encode()).hexdigest()
         closed = complete and after == "PASS"
+        context = [identity, scope["assets"][asset], definition, runs_digest]
+        binding = hashlib.sha256(json.dumps(context, sort_keys=True).encode()).hexdigest()
+        decision = approvals.pop(identity, None)
+        if decision and (decision["binding"] != binding or closed):
+            raise ValueError("stale disposition")
         findings.append({
+            "binding": binding,
             "id": identity, "asset": asset, "rule": rule, "owner": owner,
             "first_seen": first.isoformat(), "severity": definition["severity"],
             "due": (first + timedelta(days=WINDOW[definition["severity"]])).isoformat(),
             "action": definition["action"], "before": before, "after": after,
             "state": "CLOSED" if closed else "OPEN",
             "closure_source": retest["id"] if closed else None,
-            "exception": disposition(approvals.pop(identity, None), owner, today),
+            "exception": disposition(decision, owner, today),
         })
     if approvals:
         raise ValueError("unmatched disposition")

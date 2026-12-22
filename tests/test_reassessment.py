@@ -79,8 +79,9 @@ class ReassessmentTests(unittest.TestCase):
             self.review()
 
     def test_exception_cannot_close_or_transfer(self):
-        key = self.review()["findings"][1]["id"]
-        decision = dict(finding=key, reviewer="P006", reason="Synthetic review exercise",
+        row = self.review()["findings"][1]
+        decision = dict(binding=row["binding"], finding=row["id"], reviewer="P006",
+                        reason="Synthetic review exercise",
                         approved=True, expires="2026-12-16")
         for edit, expected in [({}, "ACTIVE"), ({"approved": False}, "UNAPPROVED"),
                                ({"reviewer": "P003"}, "UNAPPROVED"),
@@ -97,3 +98,26 @@ class ReassessmentTests(unittest.TestCase):
             read_fixture("retest.json", "0" * 64)
         with self.assertRaisesRegex(ValueError, "unexpected fixture"):
             read_fixture("../retest.json", "0" * 64)
+
+    def test_owner_change_invalidates_previous_decision(self):
+        row = self.review()["findings"][1]
+        decision = dict(binding=row["binding"], finding=row["id"], reviewer="P006",
+                        reason="Synthetic review",
+                        approved=True, expires="2026-12-16")
+        self.scope["assets"]["LAB01"]["owner"] = "P004"
+        with self.assertRaisesRegex(ValueError, "stale disposition"):
+            self.review(decision)
+
+    def test_changed_run_rule_and_closed_decisions(self):
+        closed, residual = self.review()["findings"][:2]
+        for row in (closed, residual):
+            decision = dict(binding=row["binding"], finding=row["id"], reviewer="P006",
+                            reason="Synthetic review", approved=True, expires="2026-12-16")
+            if row is residual:
+                self.last["id"] = "NEW"
+            with self.assertRaisesRegex(ValueError, "stale disposition"):
+                self.review(decision)
+        row = self.review()["findings"][1]
+        self.scope["rules"][row["rule"]]["severity"] = "high"
+        with self.assertRaisesRegex(ValueError, "stale disposition"):
+            self.review(decision | {"binding": row["binding"]})

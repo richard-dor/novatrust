@@ -56,6 +56,11 @@ closure across that module. No inferred pass or automatic risk acceptance.
   reviewer P006 can mark an exception active, never for their own finding.
   Expiry is exclusive. A decision cannot close the finding. No real human
   approval exists.
+  Copy the finding ID and binding from an open row for this exercise.
+  The ID tracks the issue over time. The binding covers its asset record,
+  rule definition and both complete scan documents, ignoring row order.
+  Changing a run requires fresh review even for an unrelated edit. Closed
+  findings reject decisions. The binding does not authenticate the reviewer.
 - AC08 and AC09 use the table and reproduction commands above.
 
 ## What I would do differently in production
