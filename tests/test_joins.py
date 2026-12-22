@@ -58,3 +58,25 @@ class SourceJoins(unittest.TestCase):
                 report(self.data | {"idp": self.data["idp"] | edit})
         with self.assertRaises(ValidationError):
             report({"github": self.data["github"]})
+
+    def test_pinned_projection_rejects_count_preserving_reassignment(self):
+        expected = report(self.data)["source_digests"]
+        for name, edit in [("idp", {"employee": "P007"}), ("aws", {"subject": "U3"}),
+                           ("github", {"permission": "read"})]:
+            with self.subTest(name=name):
+                data = load(DATA / "source-joins.json")
+                data[name]["rows"][0].update(edit)
+                with self.assertRaisesRegex(ValueError, name):
+                    report(data, expected=expected)
+
+    def test_manifest_is_complete_and_order_independent(self):
+        expected = load(DATA / "source-joins-manifest.json")
+        for source in self.data.values():
+            source["rows"].reverse()
+        self.assertEqual(report(self.data, expected=expected)["source_digests"], expected)
+        with self.assertRaisesRegex(ValueError, "hr"):
+            report(self.data, expected=expected | {"hr": "0" * 64})
+        with self.assertRaises(ValueError):
+            report(self.data, expected={})
+        with self.assertRaises(ValueError):
+            report(self.data, expected=expected | {"extra": "0" * 64})

@@ -1,6 +1,8 @@
 """Offline human access reconciliation over three synthetic source projections."""
 
 import json
+from hashlib import sha256
+from operator import itemgetter
 from collections import Counter, defaultdict
 
 from .contracts import BOOL, DATA, load, record, validate
@@ -50,11 +52,32 @@ def outcome(value):
     return "UNKNOWN" if value is None else ("PASS" if value else "FAIL")
 
 
-def report(sources):
+def source_digests(sources, people):
+    projections = {"hr": people}
+    keys = {"idp": ("subject",), "aws": ("account", "principal"),
+            "github": ("repository", "login")}
+    for name, fields in keys.items():
+        source = sources[name]
+        projections[name] = source | {"rows": sorted(source["rows"], key=itemgetter(*fields))}
+    digests = {}
+    for name, value in projections.items():
+        raw = json.dumps([name, value], sort_keys=True, separators=(",", ":")).encode()
+        digests[name] = sha256(raw).hexdigest()
+    return digests
+
+
+def report(sources, *, expected=None):
     directory, grants = normalize(sources)
     hr = load(DATA / "orion.json")
     verify(hr, load(DATA / "catalog.json"))
     people = hr["people"]
+    digests = source_digests(sources, people)
+    if expected is not None:
+        if not isinstance(expected, dict) or expected.keys() != digests.keys():
+            raise ValueError("incomplete or unexpected source manifest")
+        for name, value in digests.items():
+            if expected[name] != value:
+                raise ValueError(f"source mismatch for {name}")
     admin_sources = defaultdict(set)
     unresolved = set()
     for (provider, _, _), (subject, admin) in grants.items():
@@ -87,9 +110,11 @@ def report(sources):
         rows.append(dict(provider=provider, asset=asset, account=account,
                          subject=subject, person=person, admin=admin, checks=checks))
     return {"synthetic": True, "as_of": AS_OF.isoformat(),
+            "source_digests": digests, "manifest_checked": expected is not None,
             "population": {name: sources[name]["count"] for name in sorted(sources)},
             "assets": len({key[:2] for key in grants}), "counts": dict(counts), "rows": rows}
 
 
 if __name__ == "__main__":
-    print(json.dumps(report(load(DATA / "source-joins.json")), indent=2))
+    manifest = load(DATA / "source-joins-manifest.json")
+    print(json.dumps(report(load(DATA / "source-joins.json"), expected=manifest), indent=2))
