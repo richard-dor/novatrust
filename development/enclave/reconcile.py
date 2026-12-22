@@ -77,9 +77,14 @@ def review(export):
     for key, name, field, candidate, operator, expected in RULES:
         resource = records.get(name)
         status, reason = evaluate(resource, field, operator, expected)
-        rows.append(dict(requirement=key, candidate=candidate, resource=name, field=field,
+        policy = dict(expected_scope=RESOURCES[name][1], expected_mode="enabled",
+                      scope=resource["scope"] if resource else None,
+                      mode=resource["mode"] if resource else None)
+        rows.append(dict(policy=policy, requirement=key, candidate=candidate, resource=name, field=field,
                          operator=operator, expected=expected, status=status, reason=reason,
                          observed=resource["settings"][field] if resource else None))
+        if field == "requireUnlock":
+            rows[-1]["lockMinutes"] = resource["settings"]["lockMinutes"] if resource else None
     payload = json.dumps(export, sort_keys=True, separators=(",", ":")).encode()
     return {"synthetic": True, "date": export["date"], "tenant": export["tenant"],
             "projection_sha256": sha256(payload).hexdigest(), "rows": rows}

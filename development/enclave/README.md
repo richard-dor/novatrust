@@ -22,6 +22,10 @@ A digest alone cannot authenticate the source. Resource identity and type
 must match. A disabled policy, reporting mode or changed assignment fails
 the declared configuration. Missing resources and null settings leave
 evidence gaps. The design assumes a single effective policy per resource.
+Each row includes the expected and observed scope and enforcement mode.
+For A4, read lockMinutes alongside requireUnlock. An unlock prompt cannot
+protect an unattended device if the automatic lock is disabled. Missing
+resources leave both observed policy fields null.
 
 ## Fictional SSP excerpt and evidence map
 

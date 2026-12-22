@@ -51,3 +51,22 @@ class EnclaveTests(unittest.TestCase):
         self.data["resources"][1]["settings"]["lockMinutes"] = True
         with self.assertRaises(ValidationError):
             review(self.data)
+
+    def test_evidence_explains_matching_value_with_wrong_assignment(self):
+        self.data["resources"][0].update(scope="subset", mode="reportOnly")
+        row = review(self.data)["rows"][0]
+        self.assertEqual(row["expected"], row["observed"])
+        self.assertEqual(row["status"], "FAIL")
+        self.assertEqual(row["policy"], {"expected_scope": "staff", "scope": "subset",
+                                         "expected_mode": "enabled", "mode": "reportOnly"})
+
+    def test_missing_and_disabled_policy_context(self):
+        self.data["resources"][1]["settings"]["lockMinutes"] = 0
+        self.data["resources"].pop()
+        rows = review(self.data)["rows"]
+        self.assertTrue(rows[3]["observed"])
+        self.assertEqual(rows[3]["lockMinutes"], 0)
+        self.assertEqual(rows[3]["status"], "FAIL")
+        self.assertIsNone(rows[4]["policy"]["scope"])
+        self.assertIsNone(rows[4]["policy"]["mode"])
+        self.assertEqual(rows[4]["status"], "UNKNOWN")
