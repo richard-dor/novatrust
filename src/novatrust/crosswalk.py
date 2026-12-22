@@ -9,6 +9,28 @@ from .core import AS_OF, evaluate
 FRAMEWORKS = ("soc2", "iso27001", "nist80053", "pci")
 
 
+def collection_status(targets, matrix):
+    samples = {row["control"]: row for row in matrix}
+    counts = {"all": 0, "some": 0, "none": 0}
+    gaps = []
+    for (framework, ref), controls in sorted(targets.items()):
+        current, outstanding = [], []
+        for key in controls:
+            row = samples[key]
+            if row["receipt"] == "received":
+                current.append(key)
+            else:
+                outstanding.append({"control": key, "sample": row["sample"],
+                                    "receipt": row["receipt"]})
+        if outstanding:
+            counts["some" if current else "none"] += 1
+            gaps.append({"framework": framework, "reference": ref,
+                         "current_controls": current, "outstanding": outstanding})
+        else:
+            counts["all"] += 1
+    return counts, gaps
+
+
 def crosswalk(data):
     report = evaluate(data)
     targets = defaultdict(list)
@@ -32,6 +54,7 @@ def crosswalk(data):
             "sample": result["evidence"], "receipt": result["receipt"],
             "local_result": result["status"],
         })
+    receipts, gaps = collection_status(targets, matrix)
     repeated = [
         {"framework": framework, "reference": ref, "controls": controls}
         for (framework, ref), controls in sorted(targets.items()) if len(controls) > 1
@@ -43,6 +66,7 @@ def crosswalk(data):
         "distinct_controls": len(report["controls"]),
         "candidate_links": sum(map(len, targets.values())),
         "distinct_targets": len(targets),
+        "target_receipts": receipts, "collection_gaps": gaps,
         "current_observations": len(current),
         "reviewed_links": 0, "verified_reuse": 0,
         "repeated_targets": repeated, "matrix": matrix,

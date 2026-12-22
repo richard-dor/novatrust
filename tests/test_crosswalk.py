@@ -40,3 +40,22 @@ class CrosswalkTests(unittest.TestCase):
         with patch("novatrust.core.load", return_value=catalog):
             with self.assertRaisesRegex(ValueError, "candidate reference"):
                 crosswalk(self.data)
+
+    def test_receipts_per_target_are_not_compliance_results(self):
+        result = crosswalk(self.data)
+        self.assertEqual(result["target_receipts"], {"all": 32, "some": 2, "none": 2})
+        self.assertEqual(len(result["collection_gaps"]), 4)
+        for gap in result["collection_gaps"]:
+            self.assertEqual(gap["outstanding"], [
+                {"control": "CTL10", "sample": "E20", "receipt": "missing"}])
+        self.assertEqual([g["current_controls"] for g in result["collection_gaps"]
+                          if g["current_controls"]], [["CTL05"], ["CTL05"]])
+        self.assertEqual(result["verified_reuse"], 0)
+
+    def test_shared_target_loses_last_current_observation(self):
+        self.data["evidence"]["E15"]["date"] = "2026-12-14"
+        result = crosswalk(self.data)
+        self.assertEqual(result["target_receipts"], {"all": 30, "some": 0, "none": 6})
+        pair = next(g for g in result["collection_gaps"] if g["reference"] == "CC7.2")
+        self.assertEqual(pair["current_controls"], [])
+        self.assertEqual([r["receipt"] for r in pair["outstanding"]], ["stale", "missing"])
