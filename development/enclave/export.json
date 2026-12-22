@@ -1,0 +1,10 @@
+{
+  "synthetic": true,
+  "tenant": "EXAMPLE",
+  "date": "2026-12-15",
+  "resources": [
+    {"id":"CA01","type":"ConditionalAccess","scope":"staff","mode":"enabled","settings":{"requireCompliantDevice":true,"blockLegacyClients":true}},
+    {"id":"MD01","type":"Intune","scope":"managed","mode":"enabled","settings":{"lockMinutes":30,"requireUnlock":true}},
+    {"id":"AU01","type":"Audit","scope":"tenant","mode":"enabled","settings":{"retentionDays":180,"recordActor":true,"alertOnFailure":null,"restrictDeletion":false}}
+  ]
+}
