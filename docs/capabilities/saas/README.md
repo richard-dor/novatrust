@@ -40,7 +40,8 @@ Suppliers | CTL08 | CC9.2 | Operations | Review hosting and email assurance befo
 Recovery | CTL09 | CC7.5 | Platform | Restore an isolated roster quarterly and reconcile counts within four hours | Restore timeline and reconciliation
 Retention | CTL10 | CC7.2 | Security | Keep audit events for 180 days and verify the oldest retrievable day monthly | Lifecycle configuration and dated query
 
-Use the [30-day tracker](tracker.csv) and [kickoff slides](kickoff.md).
+Use the [30-day tracker](tracker.csv) and [kickoff slides](kickoff.md) with
+[speaker notes](notes.md).
 Control IDs reuse the [reference register](../samples/requests.md) as
 design prompts. Orion observations cannot substantiate Shift Orchard.
 
