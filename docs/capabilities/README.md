@@ -19,7 +19,7 @@ M02 | [SOC 2 Readiness Kit](M02.md) | Scope, baseline policies, briefing and [re
 M03 | [Access Review Automation](M03.md) | Two accounts and [retest](samples/access.md) | Tested | Accepted synthetic MVP
 M04 | [PBC Evidence Management](M04.md) | [Requests](samples/requests.md) and stale evidence drill | Tested | Accepted synthetic MVP
 M05 | [Enterprise Risk Register](M05.md) | Five [risk assessments](samples/risks.md) with tested joins | Tested | Accepted synthetic MVP
-M06 | [Cyber risk memo](../engineering/nvt-5.md) | Synthetic underwriting view | Implemented | Pending
+M06 | [Cyber risk memo](M06.md) | Fictional loss scenarios and disclosure rubric | Implemented | Pending
 M07 | [PCI and SOC 2 overlap](../engineering/nvt-5.md) | Provisional payment flow | Implemented | Pending
 M08 | [Contract terms](../../src/novatrust/data/catalog.json) | Three sample clauses | Implemented | Pending
 M09 | [Cloud monitoring](../engineering/nvt-5.md) | Synthetic checks and narrow scanner projection | Partially implemented | Pending
