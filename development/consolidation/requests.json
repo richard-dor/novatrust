@@ -1,0 +1,11 @@
+[
+  {"id":"S1","audit":"SOC2","owner":"P007","scope":"SYS002","period":"2026-11","hours":24,"control":"CTL01","artifact":"EXIT_LOG","audience":"INTERNAL"},
+  {"id":"I1","audit":"ISO","owner":"P007","scope":"SYS002","period":"2026-11","hours":24,"control":"CTL01","artifact":"EXIT_LOG","audience":"INTERNAL"},
+  {"id":"H1","audit":"HIPAA","owner":"P007","scope":"SYS002","period":"2026-11","hours":24,"control":"CTL01","artifact":"EXIT_LOG","audience":"RESTRICTED"},
+  {"id":"S2","audit":"SOC2","owner":"P003","scope":"SYS004","period":"2026-11","hours":12,"control":"CTL03","artifact":"KEY_SETTINGS","audience":"INTERNAL"},
+  {"id":"I2","audit":"ISO","owner":"P003","scope":"SYS004","period":"2026-11","hours":12,"control":"CTL03","artifact":"KEY_SETTINGS","audience":"INTERNAL"},
+  {"id":"H2","audit":"HIPAA","owner":"P003","scope":"SYS004","period":"2026-11","hours":12,"control":"CTL03","artifact":"KEY_SETTINGS","audience":"INTERNAL"},
+  {"id":"S3","audit":"SOC2","owner":"P002","scope":"SYS003","period":"2026-11","hours":24,"control":"CTL05","artifact":"DELIVERY_LOG","audience":"INTERNAL"},
+  {"id":"I3","audit":"ISO","owner":"P002","scope":"SYS003","period":"2026-11","hours":24,"control":"CTL05","artifact":"DELIVERY_LOG","audience":"INTERNAL"},
+  {"id":"H3","audit":"HIPAA","owner":"P002","scope":"SYS003","period":"2026-11","hours":4,"control":"CTL05","artifact":"DELIVERY_LOG","audience":"INTERNAL"}
+]

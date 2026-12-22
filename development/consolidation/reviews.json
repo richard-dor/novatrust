@@ -1,0 +1,25 @@
+[
+  {
+    "ids": [
+      "S1",
+      "I1"
+    ],
+    "digest": "580fa6dd019a6a55a61fd2612541216669c3d17ffe35833531e1f94c8e32c969",
+    "reviewer": "P006",
+    "reason": "Same directory exit population and cutoff.",
+    "split": []
+  },
+  {
+    "ids": [
+      "S2",
+      "I2",
+      "H2"
+    ],
+    "digest": "330f3c815fb94f1efd5496432de5e42e4b4da2923fcce4f9befcd970a8a41881",
+    "reviewer": "P006",
+    "reason": "Separate H2 because its reviewer needs a dedicated sample.",
+    "split": [
+      "H2"
+    ]
+  }
+]
