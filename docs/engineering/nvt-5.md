@@ -57,6 +57,8 @@ snapshot cannot establish operating effectiveness over a period.
 
 ## M07 | Provisional payment flow
 
+[Online-store scoping exercise and evidence comparison](../capabilities/M07.md)
+
 Assume the customer browser follows a SYS001 redirect to SYS005, submits card
 details there and returns a token to SYS001 on SYS003. Confirm redirects, script
 ownership, callbacks, logs and backups before excluding any component. Include
