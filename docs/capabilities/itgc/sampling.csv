@@ -1,0 +1,11 @@
+Control,Evidence,Subject,Selection rationale,Pass condition,Expected Boolean,Observed Boolean,Baseline,Retest
+CTL01,E11,A01,Departed employee with residual access risk,Account is disabled for this departed employee,false,true,FAIL,PASS
+CTL02,E12,A02,Privileged grant exposes administrative functions,Approval authorized before grant,true,false,FAIL,FAIL
+CTL03,E13,SYS004,Archive contains assurance records,Encryption enabled at rest,true,true,PASS,PASS
+CTL04,E14,SYS004,Anonymous readers could bypass identity controls,Effective policy denies public reads,true,false,FAIL,FAIL
+CTL05,E15,SYS003,Cloud activity requires an investigation trail,Audit event capture enabled,true,true,PASS,PASS
+CTL06,E16,A02,Administrative access increases consequences of impersonation,Second factor required for sign-in,true,true,PASS,PASS
+CTL07,E17,SYS001,Payment handoff crosses a trust boundary,Transport encryption enforced to processor,true,true,PASS,PASS
+CTL08,E18,SYS005,External processing creates supplier dependency,Processor assessment completed,true,true,PASS,PASS
+CTL09,E19,SYS001,Payments require recoverable transaction state,Restore drill succeeded,true,true,PASS,PASS
+CTL10,E20,SYS003,Historical investigations depend on retained events,Oldest retrievable event meets agreed window,true,missing,UNKNOWN,UNKNOWN
