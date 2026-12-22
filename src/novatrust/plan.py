@@ -19,6 +19,7 @@ DECISION = record(
     approved=BOOL,
     rule={"enum": list(RULES.values())},
     digest={"type": "string"},
+    issued=DAY,
     expires=DAY,
 )
 
@@ -37,12 +38,16 @@ def assess(plan, today, decision=None):
     grants = {}
     if decision is not None:
         validate(DECISION, decision)
+        issued = date.fromisoformat(decision["issued"])
+        expires = date.fromisoformat(decision["expires"])
+        if expires <= issued:
+            raise ValueError("invalid decision interval")
         data = load(DATA / "orion.json")
         owner = data["systems"][plan["asset"]]["owner"]
-        if (decision["rule"] == "CTL04" and decision["approved"]
+        if (decision["rule"] == "CTL04" and decision["approved"] and issued <= today
                 and decision["digest"] == digest
                 and decision["owner"] == owner and data["people"][owner]["active"]):
-            grants[decision["rule"]] = (owner, date.fromisoformat(decision["expires"]))
+            grants[decision["rule"]] = (owner, expires)
     outcomes = {
         rule: policy(plan[field], today, *grants.get(rule, ()))
         for field, rule in RULES.items()

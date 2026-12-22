@@ -55,3 +55,15 @@ class PlanTests(unittest.TestCase):
         del self.plan["encrypted"]
         with self.assertRaises(ValidationError):
             assess(self.plan, AS_OF)
+
+    def test_exception_cannot_apply_before_issue(self):
+        prior = date(2026, 12, 14)
+        self.assertEqual(assess(self.plan, prior, self.approval)["decision"], "BLOCK")
+
+    def test_empty_reversed_and_missing_interval(self):
+        for issued in ("2026-12-16", "2026-12-17"):
+            with self.subTest(issued=issued), self.assertRaisesRegex(ValueError, "interval"):
+                assess(self.plan, AS_OF, self.approval | {"issued": issued})
+        del self.approval["issued"]
+        with self.assertRaises(ValidationError):
+            assess(self.plan, AS_OF, self.approval)
