@@ -43,3 +43,19 @@ class QuestionnaireTests(unittest.TestCase):
         labels[0]["id"] = 2
         with self.assertRaises(ValueError):
             score(rows, review)
+
+    def test_rehashed_substitutions_are_not_current_drafts(self):
+        original = run()["rows"]
+        labels = [dict(id=i, grade="correct") for i in range(1, 51)]
+        for index, edit in [
+            (0, {"citation": "knowledge.json#EXIT", "excerpt": original[2]["excerpt"]}),
+            (0, {"excerpt": "Unverified statement"}),
+            (0, {"question": "A different question?"}),
+            (0, {"id": True}),
+            (40, {"citation": original[0]["citation"]}),
+        ]:
+            with self.subTest(index=index, edit=edit):
+                rows = original.copy()
+                rows[index] = rows[index] | edit
+                with self.assertRaisesRegex(ValueError, "current questionnaire"):
+                    score(rows, dict(batch=batch_id(rows), labels=labels))

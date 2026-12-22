@@ -33,7 +33,10 @@ Keep actual grading outside the public repository.
 
 The [scorer](grade.py) accepts the rows from run() and a review object
 with batch equal to batch_id(rows) and labels containing id and grade.
-It rejects stale batches and incomplete or repeated IDs. A hash detects
+It regenerates the batch from this checkout before scoring. Swapping in
+a real excerpt from a different topic and recomputing the submitted hash
+still fails. To reproduce a historical review, use its original revision.
+The scorer rejects incomplete or repeated IDs. A hash detects
 batch drift but cannot authenticate a reviewer. Accuracy remains unknown
 until the full set is independently graded. Scoring grants no approval.
 
