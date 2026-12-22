@@ -56,3 +56,30 @@ class MonitoringTests(unittest.TestCase):
         item["sha256"] = digest(item["report"])
         with self.assertRaisesRegex(ValueError, "coverage"):
             history(END, [item])
+
+    def test_rehashed_changes_cannot_supply_history(self):
+        for field in ("checks", "observed", "facts_sha256", "scanner_sha256"):
+            item = assess(self.facts, self.scanner)
+            body = item["report"]
+            if field == "checks":
+                body[field][0]["result"] = "PASS"
+            elif field == "observed":
+                body[field] = "2026-12-14T12:00:00+00:00"
+            else:
+                body[field] = "0" * 64
+            item["sha256"] = digest(body)
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "source"):
+                history(END, [item])
+
+    def test_independent_source_selection(self):
+        alternate = self.facts | {"tls_required": False}
+        item = assess(alternate, self.scanner)
+        sources = [(alternate, self.scanner)]
+        with self.assertRaisesRegex(ValueError, "source"):
+            history(END, [item])
+        with self.assertRaisesRegex(ValueError, "source"):
+            history(END, [item], sources=[])
+        with self.assertRaisesRegex(ValueError, "ambiguous"):
+            history(END, [item], sources=sources + [(self.facts, self.scanner)])
+        self.assertEqual(history(END, [item], sources=sources)[END.isoformat()], item["sha256"])
+        self.assertTrue(all(v is None for v in history(END, [], sources=sources).values()))

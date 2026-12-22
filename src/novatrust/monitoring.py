@@ -69,11 +69,20 @@ def assess(facts, scanner):
     return {"report": body, "sha256": digest(body)}
 
 
-def history(end, reports):
+def history(end, reports, *, sources=None):
     """Reconcile the expected UTC days for a single asset against report digests."""
     days = {(end - timedelta(days=i)).isoformat(): None for i in reversed(range(14))}
     expected = {name: pair[0] for name, pair in RULES.items()}
     expected["CTL04"] = load(DATA / "catalog.json")["controls"]["CTL04"]["soc2"]
+    if sources is None:
+        sources = [(load(DATA / "monitoring.json"), load(DATA / "prowler-synthetic.json"))]
+    replay = {}
+    for facts, scanner in sources:
+        snapshot = assess(facts, scanner)
+        day = datetime.fromisoformat(snapshot["report"]["observed"]).date().isoformat()
+        if day in replay:
+            raise ValueError("ambiguous source day")
+        replay[day] = snapshot
     for item in reports:
         validate(record(report=REPORT, sha256=HASH), item)
         body = item["report"]
@@ -87,6 +96,8 @@ def history(end, reports):
         day = instant.date().isoformat()
         if day not in days or days[day] is not None:
             raise ValueError("duplicate or out-of-window day")
+        if replay.get(day) != item:
+            raise ValueError("report does not match source replay")
         days[day] = item["sha256"]
     return days
 
