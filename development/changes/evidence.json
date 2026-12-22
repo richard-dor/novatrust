@@ -1,0 +1,14 @@
+{
+  "PR1":{"author":"DEV","head":"H1","merged":"V1","emergency":false,"authorization":null,
+         "review":{"by":"QA","revision":"H1","at":"2026-12-01T00:40:00Z","approved":true}},
+  "PR2":{"author":"DEV","head":"H2","merged":"V2","emergency":false,"authorization":null,
+         "review":{"by":"ALT","revision":"H2","at":"2026-12-01T01:40:00Z","approved":true}},
+  "PR4":{"author":"DEV","head":"H4","merged":"V4","emergency":false,"authorization":null,
+         "review":{"by":"QA","revision":"OLD","at":"2026-12-01T03:40:00Z","approved":true}},
+  "PR5":{"author":"DEV","head":"H5","merged":"V5","emergency":true,
+         "authorization":{"by":"LEAD","revision":"H5","at":"2026-12-01T04:50:00Z","approved":true},
+         "review":{"by":"QA","revision":"H5","at":"2026-12-02T05:00:00Z","approved":true}},
+  "PR6":{"author":"DEV","head":"H6","merged":"V6","emergency":true,
+         "authorization":{"by":"LEAD","revision":"H6","at":"2026-12-01T05:50:00Z","approved":true},
+         "review":{"by":"QA","revision":"H6","at":"2026-12-02T06:01:00Z","approved":true}}
+}
