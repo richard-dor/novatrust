@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 from jsonschema import ValidationError
 
@@ -39,3 +40,25 @@ class ConsolidationTests(unittest.TestCase):
                      {"hours": 0}, {"period": "2026-13"}):
             with self.subTest(edit=edit), self.assertRaises((ValidationError, ValueError)):
                 consolidate([self.rows[0] | edit, self.rows[1]], [])
+
+    def test_relevant_reference_changes_require_review(self):
+        def changed(path):
+            data = load(path)
+            if path.name == filename:
+                data[section][key][field] = value
+            return data
+
+        for filename, section, key, field, value in [
+            ("catalog.json", "controls", "CTL01", "objective", "Different population"),
+            ("orion.json", "systems", "SYS002", "name", "Replacement directory"),
+            ("orion.json", "people", "P006", "active", False),
+            ("orion.json", "people", "P006", "role", "Observer"),
+        ]:
+            with self.subTest(field=field), patch("development.consolidation.worklist.load", changed):
+                with self.assertRaises(ValueError):
+                    consolidate(self.rows, self.reviews)
+
+    def test_review_history_is_a_snapshot(self):
+        result = consolidate(self.rows, self.reviews)
+        self.reviews[1]["split"].clear()
+        self.assertEqual(result["review_trail"][1]["split"], ["H2"])

@@ -1,6 +1,7 @@
 """Draft collection groups for fictional audits. No evidence is sent."""
 
 import json
+from copy import deepcopy
 from hashlib import sha256
 from pathlib import Path
 
@@ -19,8 +20,13 @@ REVIEW = record(ids=many(ID, 2), digest={"type": "string"}, reviewer=ID,
 
 
 def fingerprint(rows):
+    return _digest(rows, load(DATA / "catalog.json")["controls"], load(DATA / "orion.json")["systems"])
+
+
+def _digest(rows, controls, systems):
     ordered = sorted(rows, key=lambda row: row["id"])
-    return sha256(json.dumps(ordered, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    context = [(row, controls[row["control"]], systems[row["scope"]]) for row in ordered]
+    return sha256(json.dumps(context, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
 def consolidate(requests, reviews):
@@ -30,7 +36,11 @@ def consolidate(requests, reviews):
     if len(by_id) != len(requests):
         raise ValueError("duplicate request ID")
     controls = load(DATA / "catalog.json")["controls"]
-    systems = load(DATA / "orion.json")["systems"]
+    enterprise = load(DATA / "orion.json")
+    systems = enterprise["systems"]
+    reviewer = enterprise["people"].get("P006", {})
+    if reviews and (reviewer.get("active") is not True or reviewer.get("role") != "Assurance Lead"):
+        raise ValueError("review authority unavailable")
     for row in requests:
         if (controls.get(row["control"], {}).get("asset") != row["scope"]
                 or systems.get(row["scope"], {}).get("owner") != row["owner"]):
@@ -43,7 +53,7 @@ def consolidate(requests, reviews):
             raise ValueError("invalid review membership")
         reviewed.update(ids)
         rows = [by_id[key] for key in sorted(ids)]
-        if review["reviewer"] != "P006" or fingerprint(rows) != review["digest"]:
+        if review["reviewer"] != "P006" or _digest(rows, controls, systems) != review["digest"]:
             raise ValueError("unauthorized or stale review")
         for row in rows:
             if row["owner"] == review["reviewer"]:
@@ -57,7 +67,7 @@ def consolidate(requests, reviews):
         ask = asks.setdefault(group, {**fields, "origins": []})
         ask["origins"].append({"id": key, "audit": row["audit"]})
     return {"synthetic": True, "before": len(requests), "after": len(asks),
-            "actual_human_reviews": 0, "review_trail": reviews, "asks": list(asks.values())}
+            "actual_human_reviews": 0, "review_trail": deepcopy(reviews), "asks": list(asks.values())}
 
 
 if __name__ == "__main__":

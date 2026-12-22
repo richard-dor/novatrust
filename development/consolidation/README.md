@@ -15,7 +15,10 @@ PYTHONPATH=src python -m unittest discover -s tests -p test_consolidation.py
 The [planner](worklist.py) checks owners against the reference systems and
 controls. Each proposed ask retains every originating request ID and audit.
 An explicit [fictional review](reviews.json) binds a set of request records
-by digest. Changes require reconsideration. Only identical internal asks
+by digest along with their control definitions and system records. Changes
+to those references require reconsideration. The exercise requires P006
+to remain an active assurance lead. A copied decision trail preserves the
+original split if a caller later edits its inputs. Only identical internal asks
 within one reviewed group may share collection. Owner, asset, control,
 artifact, period, maximum age in hours and audience must agree. Restricted
 asks always stay separate. Each audit still assesses its evidence separately.
