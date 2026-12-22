@@ -1,6 +1,6 @@
 # NovaTrust — Capability roadmap
 
-**Revision:** 1.2 · 2026-12-20 · Intake reconciliation; M01–M14 release scope unchanged. See [NVT-5 evidence](engineering/nvt-5.md) for current implementation and verification.
+**Revision:** 1.3 · 2026-12-22 · M01–M14 remain the initial release scope. See [NVT-5 evidence](engineering/nvt-5.md) for current implementation and verification.
 
 [AMD-03](decisions/BIP-AMD-03-enterprise-simulation-and-assurance-at-scale.md) introduces the [S1 configuration foundation](architecture/enterprise-blueprint.md)
 before Wave 2. The [public catalog](capabilities/README.md) records current
@@ -26,13 +26,13 @@ Historical scope diagram (December 15 baseline; excludes subsequent backlog inta
 | M12 | Policy-as-code | One preventive check, owner/expiry exception; blocked/valid/expired tests | Proposed initial executable | Scoped; unverified |
 | M13 | Compliance data engineering | Normalize synthetic sources and demonstrate one joined check | Proposed initial executable | Scoped; unverified |
 | M14 | Evidence trust | Spec, model and transparent ranking of 20 synthetic evidence items | Proposed initial executable | Scoped; unverified |
-| M15 | Unified audit evidence requests | Reviewed evidence reuse by scope, period, owner and freshness; measured reduction and lineage | Proposed | Backlog; not authorized for implementation |
-| M16 | Continuous monitoring and remediation | Two synthetic runs; inventory, findings, policy deadlines and verified closure | Proposed | Backlog; not authorized for implementation |
-| M17 | Grounded customer assurance responses | 50 original questions independently graded; citations, abstention and human approval | Proposed | Backlog; not authorized for implementation |
-| M18 | Evidence collection orchestration | Five recurring synthetic tasks; idempotency, logs and failure visibility | Proposed | Backlog; not authorized for implementation |
-| M19 | Continuous change management assurance | Complete population, independent approval, direct pushes, emergency review, audit evidence and seeded oracle | Proposed | Backlog; not authorized for implementation |
-| M20 | Awaiting requirement | TBD | TBD | Unknown |
-| M21 | Awaiting requirement | TBD | TBD | Unknown |
+| M15 | Unified audit evidence requests | Reviewed evidence reuse by scope, period, owner and freshness; measured reduction and lineage | Extended development | Scoped |
+| M16 | Continuous monitoring and remediation | Two synthetic runs; inventory, findings, policy deadlines and verified closure | Extended development | Scoped |
+| M17 | Grounded customer assurance responses | 50 original questions independently graded; citations, abstention and human approval | Extended development | Scoped |
+| M18 | Evidence collection orchestration | Five recurring synthetic tasks; idempotency, logs and failure visibility | Extended development | Scoped |
+| M19 | Continuous change management assurance | Complete population, independent approval, direct pushes, emergency review, audit evidence and seeded oracle | Extended development | Scoped |
+| M20 | SSP and enclave configuration reconciliation | Eight access and audit commitments, observed settings and proposed revision | Extended development | Scoped |
+| M21 | Configuration reassessment and remediation tracking | Comparable baseline and retest, residual work and evidence-backed closure | Extended development | Scoped |
 | M22 | Awaiting requirement | TBD | TBD | Unknown |
 | M23 | Awaiting requirement | TBD | TBD | Unknown |
 | M24 | Awaiting requirement | TBD | TBD | Unknown |
@@ -45,6 +45,6 @@ Historical scope diagram (December 15 baseline; excludes subsequent backlog inta
 
 Original assignments are not all fully covered. M11–M14 initial depths are proposals retained in the current execution baseline; original targets remain in the [intake](product/GHM-11-14-intake.md). Lifecycle: unknown → scoped → designed → implemented → tested → released.
 
-See [future capability extension map](architecture/future-capability-extension-map.md) for candidate attachment zones. No module IDs are preassigned.
+See [future capability extension map](architecture/future-capability-extension-map.md) for candidate attachment zones. M22–M30 remain undisclosed.
 
-M15–M19: [intake and proposed acceptance criteria](product/GHM-15-19-intake.md). M20–M30 remain undisclosed. Candidate attachments are not accepted architecture changes.
+See the [M15–M19 intake](product/GHM-15-19-intake.md) and [M20–M21 intake](product/GHM-20-21-intake.md). Candidate dependencies require separate architecture review.

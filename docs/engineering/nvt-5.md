@@ -116,4 +116,4 @@ Original generic examples only. Installed runtime dependency metadata reports MI
 except typing_extensions (PSF-2.0). No scanner code is bundled. Targeted Git history
 and staged checks cover common key patterns only. Main reported unprotected at
 inspection. Maintainer review of branding, licensing, branch settings, secret
-protection and release authorization remains open. Preserve M15–M30 as unknown.
+protection and release authorization remains open. At that milestone M15–M30 were unknown. See the [current roadmap](../roadmap.md).

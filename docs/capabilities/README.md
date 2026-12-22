@@ -10,7 +10,8 @@ exists. **Implemented** means the stated artifact is available. **Tested** adds
 repeatable checks for the stated depth. **Accepted** requires a recorded
 maintainer decision. [Wave 1 review](https://github.com/richard-dor/novatrust/pull/3)
 accepted M01–M05 at synthetic MVP depth. M06–M14 remain pending. Unknown IDs have
-no assigned requirement. A passing test does not confer GHM acceptance.
+no assigned requirement. M15–M21 are scoped for extended development only.
+The initial release remains M01–M14. Proposals and passing tests alone do not establish acceptance.
 
 ID | Capability | Available depth | Delivery | Acceptance
 ---|---|---|---|---
@@ -28,13 +29,13 @@ M11 | [Common control framework](../../src/novatrust/data/catalog.json) | Candid
 M12 | [Policy as code](../../src/novatrust/core.py) | Storage proposal and exception decisions | Tested | Pending
 M13 | [Compliance data engineering](../../src/novatrust/core.py) | HR and access join | Tested | Pending
 M14 | [Evidence trust](../engineering/nvt-5.md) | Ranking of 20 slots | Tested | Pending
-M15 | — | — | Unknown | —
-M16 | — | — | Unknown | —
-M17 | — | — | Unknown | —
-M18 | — | — | Unknown | —
-M19 | — | — | Unknown | —
-M20 | — | — | Unknown | —
-M21 | — | — | Unknown | —
+M15 | [Unified audit evidence requests](../product/GHM-15-19-intake.md) | Extended development | Scoped | Pending
+M16 | [Continuous monitoring and remediation](../product/GHM-15-19-intake.md) | Extended development | Scoped | Pending
+M17 | [Grounded customer assurance responses](../product/GHM-15-19-intake.md) | Extended development | Scoped | Pending
+M18 | [Evidence collection orchestration](../product/GHM-15-19-intake.md) | Extended development | Scoped | Pending
+M19 | [Continuous change management assurance](../product/GHM-15-19-intake.md) | Extended development | Scoped | Pending
+M20 | [SSP and enclave configuration reconciliation](../product/GHM-20-21-intake.md) | Extended development | Scoped | Pending
+M21 | [Configuration reassessment and remediation tracking](../product/GHM-20-21-intake.md) | Extended development | Scoped | Pending
 M22 | — | — | Unknown | —
 M23 | — | — | Unknown | —
 M24 | — | — | Unknown | —
