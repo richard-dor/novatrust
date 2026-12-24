@@ -54,3 +54,26 @@ class Contracts(unittest.TestCase):
                          ("FCI", "unsure"), ("7019", "7099")]:
             with self.assertRaises(ValueError):
                 register.register(self.sample.replace(old, new))
+
+    def test_prescription_is_independent_of_presence_and_order(self):
+        text = self.sample.replace("specified CMMC", "unspecified CMMC")
+        row = register.register(text)[3]
+        self.assertFalse(row["expected"])
+        self.assertTrue(row["downstream_trigger"])
+        self.assertEqual(row["decision"], "review unexpected term")
+        missing = self.sample.replace("DFARS 252.204-7019 (NOV 2023)", "none")
+        offer = next(r for r in register.register(missing) if r["clause"] == "252.204-7019")
+        self.assertEqual(offer["source"], "OR-26-S")
+        self.assertEqual(offer["decision"], "review omission")
+        self.assertFalse(offer["downstream_trigger"])
+
+    def test_cots_only(self):
+        lines = self.sample.replace("mixed", "COTS-only").splitlines()
+        for index in (1, 2):
+            lines[index] = lines[index].split(" includes ")[0] + " includes none."
+        text = "\n".join(lines)
+        with self.assertRaises(ValueError):
+            register.register(text)
+        rows = register.register(text.replace("services", "COTS"))
+        self.assertFalse(any(r["expected"] or r["present"] for r in rows))
+        self.assertEqual({r["decision"] for r in rows}, {"no flow"})

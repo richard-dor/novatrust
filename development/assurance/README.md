@@ -60,3 +60,14 @@ identifiers, edition dates and original analysis appear here.
 
 No legal conclusion, score or submission is produced. Weighted deductions
 and corrective-action links await a verified assessment methodology.
+
+### Compare prime scope and downstream facts
+
+For the fictional 2026 procurement without a waiver, change the first line
+to use an unspecified CMMC level. The 7021 term now requires review even
+where the supplier handles covered information. A COTS-only procurement
+excludes all four prescriptions and cannot contain a service order in this
+exercise. Use `includes none.` to record an instrument without listed terms.
+The register preserves its ID even for omissions. Read the duty as the
+rule description. Check expected, present and decision before applying it.
+A downstream trigger alone cannot resolve an unexpected or missing term.

@@ -24,10 +24,19 @@ def parse(pattern, line):
 
 
 def register(text):
-    solicitation, award, *orders = text.splitlines()
+    scope, solicitation, award, *orders = text.splitlines()
+    procurement, level = parse(
+        r"Procurement (mixed|COTS-only) with (specified|unspecified) CMMC level\.", scope)
+    mixed = procurement == "mixed"
+    applicable = {"7012": mixed, "7019": mixed, "7020": mixed,
+                  "7021": mixed and level == "specified"}
+    sources = {}
     documents = {}
     for kind, line in [("Solicitation", solicitation), ("Award", award)]:
         contract, terms = parse(kind + r" ([A-Z0-9-]+) includes (.+)\.", line)
+        sources[kind] = contract
+        if terms == "none":
+            continue
         for term in terms.split(", "):
             code, edition = parse(CLAUSE, term)
             if code not in RULES or RULES[code][0] != edition or code in documents:
@@ -35,7 +44,7 @@ def register(text):
             if (code == "7019") != (kind == "Solicitation"):
                 raise ValueError("wrong document stage")
             documents[code] = contract
-    if len(set(documents.values())) != 2 or len(orders) != 3:
+    if len(set(sources.values())) != 2 or len(orders) != 3:
         raise ValueError("expected two source documents and three orders")
     output, ids, suppliers = [], set(), set()
     for line in orders:
@@ -45,16 +54,26 @@ def register(text):
         ids.add(order)
         suppliers.add(supplier.casefold())
         services = product == "services"
+        if not mixed and services:
+            raise ValueError("service order conflicts with COTS-only scope")
         triggers = {"7012": data == "CDI" or support == "critical",
                     "7019": False, "7020": services,
                     "7021": services and data != "public"}
         for code, (edition, prescription, paragraph, duty) in RULES.items():
-            output.append(dict(order=order, supplier=supplier, source=documents.get(code),
+            stage = "Solicitation" if code == "7019" else "Award"
+            present = code in documents
+            if present != applicable[code]:
+                decision = "review unexpected term" if present else "review omission"
+            elif present and triggers[code]:
+                decision = "flow"
+            else:
+                decision = "no flow"
+            output.append(dict(order=order, supplier=supplier, source=sources[stage],
+                               stage=stage, procurement=procurement, cmmc_level=level,
                                clause="252.204-" + code, edition=edition,
                                prescription=prescription, paragraph=paragraph,
-                               expected=True, present=code in documents,
-                               decision="review omission" if code not in documents else
-                               "flow" if triggers[code] else "no flow",
+                               expected=applicable[code], present=present,
+                               downstream_trigger=triggers[code], decision=decision,
                                prime_duty=duty, facts=[product, data, support]))
     return output
 
