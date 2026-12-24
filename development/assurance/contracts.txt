@@ -1,0 +1,5 @@
+Solicitation OR-26-S includes DFARS 252.204-7019 (NOV 2023).
+Award OR-26-A includes DFARS 252.204-7012 (MAY 2024), DFARS 252.204-7020 (NOV 2023), DFARS 252.204-7021 (NOV 2025).
+Order PO-01 with Cedar for services involves CDI and ordinary support.
+Order PO-02 with Birch for services involves FCI and ordinary support.
+Order PO-03 with Maple for COTS involves public and ordinary support.

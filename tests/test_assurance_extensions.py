@@ -1,0 +1,56 @@
+import json
+import unittest
+from hashlib import sha256
+
+from jsonschema import ValidationError
+
+from development.assurance import register, ssp
+
+
+class Plan(unittest.TestCase):
+    def test_readable_plan(self):
+        self.assertEqual(sha256((ssp.HERE / "moderate.txt").read_bytes()).hexdigest(),
+                         "3470e8d0fd729ac0248a724a24cd67c11b72a6c21b52fbf7fd7a402ddcc2ce6d")
+        doc = json.loads(json.dumps(ssp.build()))
+        lines = ssp.render(doc).splitlines()[4:]
+        controls = doc["system-security-plan"]["control-implementation"]["implemented-requirements"]
+        self.assertEqual(len({c["control-id"] for c in controls}), 15)
+        for line, control in zip(lines, controls, strict=True):
+            binding, = control["by-components"]
+            self.assertEqual(line.split(" | "), [control["control-id"], binding["remarks"],
+                                                binding["description"]])
+
+    def test_invalid_plan(self):
+        for field, value in [("control-id", "ac-6"), ("control-id", "xx-99"),
+                             ("uuid", ssp.uid("CTL02")), ("description", " "),
+                             ("component-uuid", ssp.uid("missing")), ("remarks", "CTL01 / E99")]:
+            with self.subTest(field=field), self.assertRaises((ValidationError, ValueError)):
+                doc = ssp.build()
+                row = doc["system-security-plan"]["control-implementation"]["implemented-requirements"][0]
+                target = row if field in row else row["by-components"][0]
+                target[field] = value
+                ssp.render(doc)
+        doc = ssp.build()
+        del doc["system-security-plan"]["metadata"]
+        with self.assertRaises(ValidationError):
+            ssp.render(doc)
+
+
+class Contracts(unittest.TestCase):
+    sample = register.SAMPLE.read_text()
+
+    def test_orders(self):
+        rows = register.register(self.sample)
+        self.assertEqual(len(rows), 12)
+        self.assertEqual([(r["supplier"], r["clause"][-4:]) for r in rows if r["decision"] == "flow"],
+                         [("Cedar", "7012"), ("Cedar", "7020"), ("Cedar", "7021"),
+                          ("Birch", "7020"), ("Birch", "7021")])
+        self.assertEqual(register.register(self.sample.replace("public and ordinary", "public and critical"))[8]["decision"], "flow")
+
+    def test_omission_and_invalid_terms(self):
+        rows = register.register(self.sample.replace(", DFARS 252.204-7021 (NOV 2025)", ""))
+        self.assertEqual([r["decision"] for r in rows[3::4]], ["review omission"] * 3)
+        for old, new in [("PO-02", "PO-01"), ("Birch", "Cedar"), ("2024", "2020"),
+                         ("FCI", "unsure"), ("7019", "7099")]:
+            with self.assertRaises(ValueError):
+                register.register(self.sample.replace(old, new))
