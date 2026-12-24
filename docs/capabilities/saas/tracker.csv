@@ -1,0 +1,31 @@
+Day,Control,Owner,Deliverable,Status
+1,CTL01,Operations,Exit scope and design walkthrough,Planned
+2,CTL02,Engineering,Privilege scope and design walkthrough,Planned
+3,CTL03,Platform,Encryption scope and design walkthrough,Planned
+4,CTL04,Platform,Sharing scope and design walkthrough,Planned
+5,CTL05,Security,Logging scope and design walkthrough,Planned
+6,CTL06,Operations,Authentication scope and design walkthrough,Planned
+7,CTL07,Engineering,Transport scope and design walkthrough,Planned
+8,CTL08,Operations,Suppliers scope and design walkthrough,Planned
+9,CTL09,Platform,Recovery scope and design walkthrough,Planned
+10,CTL10,Security,Retention scope and design walkthrough,Planned
+11,CTL01,Operations,Departure list and timed revocations,Planned
+12,CTL02,Engineering,Grant tickets and role history,Planned
+13,CTL03,Platform,Key associations and store list,Planned
+14,CTL04,Platform,Access export and denial test,Planned
+15,CTL05,Security,Delivery checks and incident log,Planned
+16,CTL06,Operations,Enrollment list and denied login,Planned
+17,CTL07,Engineering,Listener export and protocol test,Planned
+18,CTL08,Operations,Supplier assessment and obligation list,Planned
+19,CTL09,Platform,Restore timeline and reconciliation,Planned
+20,CTL10,Security,Lifecycle configuration and dated query,Planned
+21,CTL01,Assurance lead,Exit independent sample review and gap decision,Planned
+22,CTL02,Assurance lead,Privilege independent sample review and gap decision,Planned
+23,CTL03,Assurance lead,Encryption independent sample review and gap decision,Planned
+24,CTL04,Assurance lead,Sharing independent sample review and gap decision,Planned
+25,CTL05,Assurance lead,Logging independent sample review and gap decision,Planned
+26,CTL06,Assurance lead,Authentication independent sample review and gap decision,Planned
+27,CTL07,Assurance lead,Transport independent sample review and gap decision,Planned
+28,CTL08,Assurance lead,Suppliers independent sample review and gap decision,Planned
+29,CTL09,Assurance lead,Recovery independent sample review and gap decision,Planned
+30,CTL10,Assurance lead,Retention independent sample review and gap decision,Planned
