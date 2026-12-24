@@ -10,7 +10,7 @@ exists. **Implemented** means the stated artifact is available. **Tested** adds
 repeatable checks for the stated depth. **Accepted** requires a recorded
 maintainer decision. [Wave 1 review](https://github.com/richard-dor/novatrust/pull/3)
 accepted M01–M05 at synthetic MVP depth. M06–M14 remain pending. Unknown IDs have
-no assigned requirement. M15–M21 are scoped for extended development only.
+no assigned requirement. M15–M23 are scoped for extended development only.
 The initial release remains M01–M14. Proposals and passing tests alone do not establish acceptance.
 
 ID | Capability | Available depth | Delivery | Acceptance
@@ -36,8 +36,8 @@ M18 | [Evidence collection orchestration](../product/GHM-15-19-intake.md) | Exte
 M19 | [Continuous change management assurance](../product/GHM-15-19-intake.md) | Extended development | Scoped | Pending
 M20 | [SSP and enclave configuration reconciliation](../product/GHM-20-21-intake.md) | Extended development | Scoped | Pending
 M21 | [Configuration reassessment and remediation tracking](../product/GHM-20-21-intake.md) | Extended development | Scoped | Pending
-M22 | — | — | Unknown | —
-M23 | — | — | Unknown | —
+M22 | [Machine-readable system security plan](../product/GHM-22-23-intake.md) | Extended development | Scoped | Pending
+M23 | [Defense subcontract assurance](../product/GHM-22-23-intake.md) | Extended development | Scoped | Pending
 M24 | — | — | Unknown | —
 M25 | — | — | Unknown | —
 M26 | — | — | Unknown | —

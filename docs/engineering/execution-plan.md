@@ -31,7 +31,7 @@ flowchart TD
 Outcome-based release under BIP-AMD-01. Track actual effort and blockers. Required gates must pass or be expressly amended.
 
 ## Execution workflow
-Team-managed Kanban: To Do → In Progress → In Review → Done. Blocked flag rather than a separate status; proposed operating rule: one engineering item in progress (not enforced). Done requires evidence and applicable acceptance criteria. Use existing statuses if already configured; do not recreate board or duplicate issues. M11–M14 are included in v0.1.0. Track M15–M21 separately from release work. Keep unknown M22–M30 on the roadmap only.
+Team-managed Kanban: To Do → In Progress → In Review → Done. Blocked flag rather than a separate status; proposed operating rule: one engineering item in progress (not enforced). Done requires evidence and applicable acceptance criteria. Use existing statuses if already configured; do not recreate board or duplicate issues. M11–M14 are included in v0.1.0. Track M15–M23 separately from release work. Keep unknown M24–M30 on the roadmap only.
 
 ## Publication boundary
 Community coordination remains in the operational knowledge base; no automatic posting. Public artifacts require verified evidence and approval.

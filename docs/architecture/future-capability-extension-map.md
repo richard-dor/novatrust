@@ -6,7 +6,7 @@
 
 [Editable source](../assets/diagrams/future-capability-zones.dot).
 
-The diagram records the December 15 baseline. The [current roadmap](../roadmap.md) scopes M15–M21 for extended development and reserves M22–M30 for future intake. Dashed edges indicate candidate attachment, not established module dependencies or implemented extension APIs. A new requirement may span multiple zones; no numbered ranges are reserved for any zone.
+The diagram records the December 15 baseline. The [current roadmap](../roadmap.md) scopes M15–M23 for extended development and reserves M24–M30 for future intake. Dashed edges indicate candidate attachment, not established module dependencies or implemented extension APIs. A new requirement may span multiple zones; no numbered ranges are reserved for any zone.
 
 | Candidate zone | Current anchors | Contract to refine only when justified |
 |---|---|---|

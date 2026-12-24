@@ -12,4 +12,4 @@ A module documents its ID, purpose, input schema/version, output schema/version,
 
 ## Extensibility
 
-See [future capability extension map](future-capability-extension-map.md). M15–M21 are scoped for extended development. M22–M30 remain unassigned. The candidate attachment zones are not implementation contracts.
+See [future capability extension map](future-capability-extension-map.md). M15–M23 are scoped for extended development. M24–M30 remain unassigned. The candidate attachment zones are not implementation contracts.
