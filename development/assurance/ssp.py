@@ -6,7 +6,8 @@ from pathlib import Path
 from uuid import NAMESPACE_URL, uuid5
 
 from jsonschema import Draft7Validator
-from novatrust.contracts import DATA
+from novatrust.contracts import DATA, load, reference
+from novatrust.core import verify
 
 HERE = Path(__file__).parent
 PROFILE = ("https://raw.githubusercontent.com/18farchive/fedramp-automation/"
@@ -21,12 +22,14 @@ def uid(name):
 
 
 def rows():
-    catalog = json.loads((DATA / "catalog.json").read_text())["controls"]
-    evidence = json.loads((DATA / "orion.json").read_text())["evidence"]
-    for key, control in catalog.items():
+    catalog = load(DATA / "catalog.json")
+    scenario = load(DATA / "orion.json")
+    verify(scenario, catalog)
+    for key, control in catalog["controls"].items():
         slot = "E" + key[-2:]
-        if evidence[slot]["control"] != key:
-            raise ValueError("unresolved evidence")
+        reference(slot, scenario["evidence"])
+        if not control["objective"].strip():
+            raise ValueError("empty control objective")
         yield control["nist80053"].lower(), key, slot, control["objective"] + " on " + control["asset"] + "."
     yield "ac-11", "A3", "MD01", "Lock managed payment terminals after 15 idle minutes."
     yield "au-9", "L4", "AU01", "Restrict log deletion to the audit custodian."

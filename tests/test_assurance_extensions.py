@@ -1,5 +1,8 @@
 import json
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 from hashlib import sha256
 
 from jsonschema import ValidationError
@@ -8,6 +11,29 @@ from development.assurance import register, ssp
 
 
 class Plan(unittest.TestCase):
+    def test_invalid_source_records(self):
+        catalog = (ssp.DATA / "catalog.json").read_text()
+        scenario = (ssp.DATA / "orion.json").read_text()
+        with TemporaryDirectory() as folder, patch.object(ssp, "DATA", Path(folder)):
+            for defect in ("subject", "asset", "missing", "duplicate", "blank"):
+                data = json.loads(scenario)
+                controls = json.loads(catalog)
+                if defect == "subject":
+                    data["evidence"]["E01"]["account"] = "A02"
+                elif defect == "asset":
+                    controls["controls"]["CTL01"]["asset"] = "SYS999"
+                elif defect == "missing":
+                    del data["evidence"]["E01"]
+                elif defect == "blank":
+                    controls["controls"]["CTL01"]["objective"] = " "
+                raw = json.dumps(controls)
+                if defect == "duplicate":
+                    raw = '{"version": 2, ' + raw[1:]
+                (ssp.DATA / "catalog.json").write_text(raw)
+                (ssp.DATA / "orion.json").write_text(json.dumps(data))
+                with self.subTest(defect=defect), self.assertRaises((ValidationError, ValueError)):
+                    ssp.render(ssp.build())
+
     def test_readable_plan(self):
         self.assertEqual(sha256((ssp.HERE / "moderate.txt").read_bytes()).hexdigest(),
                          "3470e8d0fd729ac0248a724a24cd67c11b72a6c21b52fbf7fd7a402ddcc2ce6d")
