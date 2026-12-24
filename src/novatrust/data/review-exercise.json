@@ -1,0 +1,11 @@
+[
+  {
+    "control": "CTL02",
+    "owner": "P007",
+    "authority": "P001",
+    "issued": "2026-12-15",
+    "expires": "2026-12-16",
+    "reason": "Fictional one-day review interval while grant records are reconciled.",
+    "evidence_digest": "3b4d6deca569da2474e6dc8930c55c5b7f73432fad1d5f725b42f0c905c1b730"
+  }
+]

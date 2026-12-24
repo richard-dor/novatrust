@@ -10,7 +10,8 @@ exists. **Implemented** means the stated artifact is available. **Tested** adds
 repeatable checks for the stated depth. **Accepted** requires a recorded
 maintainer decision. [Wave 1 review](https://github.com/richard-dor/novatrust/pull/3)
 accepted M01–M05 at synthetic MVP depth. M06–M14 remain pending. Unknown IDs have
-no assigned requirement. A passing test does not confer GHM acceptance.
+no assigned requirement. M15–M21 are scoped for extended development only.
+The initial release remains M01–M14. Proposals and passing tests alone do not establish acceptance.
 
 ID | Capability | Available depth | Delivery | Acceptance
 ---|---|---|---|---
@@ -19,22 +20,22 @@ M02 | [SOC 2 Readiness Kit](M02.md) | Scope, baseline policies, briefing and [re
 M03 | [Access Review Automation](M03.md) | Two accounts and [retest](samples/access.md) | Tested | Accepted synthetic MVP
 M04 | [PBC Evidence Management](M04.md) | [Requests](samples/requests.md) and stale evidence drill | Tested | Accepted synthetic MVP
 M05 | [Enterprise Risk Register](M05.md) | Five [risk assessments](samples/risks.md) with tested joins | Tested | Accepted synthetic MVP
-M06 | [Cyber risk memo](../engineering/nvt-5.md) | Synthetic underwriting view | Implemented | Pending
+M06 | [Cyber risk memo](M06.md) | Fictional loss scenarios and disclosure rubric | Implemented | Pending
 M07 | [PCI and SOC 2 overlap](../engineering/nvt-5.md) | Provisional payment flow | Implemented | Pending
-M08 | [Contract terms](../../src/novatrust/data/catalog.json) | Three sample clauses | Implemented | Pending
-M09 | [Cloud monitoring](../engineering/nvt-5.md) | Synthetic checks and narrow scanner projection | Partially implemented | Pending
-M10 | [Control catalog](../../src/novatrust/data/catalog.json) | Ten validated controls | Tested | Pending
-M11 | [Common control framework](../../src/novatrust/data/catalog.json) | Candidate mappings for ten controls | Partially implemented | Pending
-M12 | [Policy as code](../../src/novatrust/core.py) | Storage proposal and exception decisions | Tested | Pending
-M13 | [Compliance data engineering](../../src/novatrust/core.py) | HR and access join | Tested | Pending
-M14 | [Evidence trust](../engineering/nvt-5.md) | Ranking of 20 slots | Tested | Pending
-M15 | — | — | Unknown | —
-M16 | — | — | Unknown | —
-M17 | — | — | Unknown | —
-M18 | — | — | Unknown | —
-M19 | — | — | Unknown | —
-M20 | — | — | Unknown | —
-M21 | — | — | Unknown | —
+M08 | [Contract terms](M08.md) | Fifteen negotiating positions | Implemented | Pending
+M09 | [Cloud monitoring](M09.md) | Ten synthetic checks and daily gaps | Partially implemented | Pending
+M10 | [Control catalog](M10.md) | Ten reference checks and 25 draft archive objectives | Tested | Pending
+M11 | [Common control framework](M11.md) | Ten controls and 40 candidate links | Partially implemented | Pending
+M12 | [Policy as code](M12.md) | Three storage rules and a bounded exception | Tested | Pending
+M13 | [Compliance data engineering](M13.md) | Five checks on three synthetic sources | Tested | Pending
+M14 | [Evidence trust](M14.md) | Reference slots and 20-observation supplement | Tested | Pending
+M15 | [Unified audit evidence requests](../product/GHM-15-19-intake.md) | Extended development | Scoped | Pending
+M16 | [Continuous monitoring and remediation](../product/GHM-15-19-intake.md) | Extended development | Scoped | Pending
+M17 | [Grounded customer assurance responses](../product/GHM-15-19-intake.md) | Extended development | Scoped | Pending
+M18 | [Evidence collection orchestration](../product/GHM-15-19-intake.md) | Extended development | Scoped | Pending
+M19 | [Continuous change management assurance](../product/GHM-15-19-intake.md) | Extended development | Scoped | Pending
+M20 | [SSP and enclave configuration reconciliation](../product/GHM-20-21-intake.md) | Extended development | Scoped | Pending
+M21 | [Configuration reassessment and remediation tracking](../product/GHM-20-21-intake.md) | Extended development | Scoped | Pending
 M22 | — | — | Unknown | —
 M23 | — | — | Unknown | —
 M24 | — | — | Unknown | —

@@ -138,7 +138,22 @@ class Wave(unittest.TestCase):
         self.assertEqual(
             re.findall(r"^M(\d\d) \|", catalog, re.MULTILINE), [f"{i:02}" for i in range(1, 31)]
         )
-        for i in range(15, 31):
+        roadmap = (ROOT / "docs/roadmap.md").read_text()
+        self.assertIn("The initial release remains M01–M14.", catalog)
+        for i in range(15, 22):
+            intake = "15-19" if i < 20 else "20-21"
+            entries = [r for r in roadmap.splitlines() if r.startswith(f"| M{i} |")]
+            self.assertEqual(len(entries), 1)
+            self.assertTrue(entries[0].endswith("| Extended development | Scoped |"))
+            name = entries[0].split(" | ")[1]
+            self.assertNotEqual(name, "Awaiting requirement")
+            self.assertIn(
+                f"M{i} | [{name}](../product/GHM-{intake}-intake.md)"
+                " | Extended development | Scoped | Pending", catalog.splitlines()
+            )
+        for i in range(22, 31):
+            self.assertIn(f"| M{i} | Awaiting requirement | TBD | TBD | Unknown |",
+                          roadmap.splitlines())
             self.assertIn(f"M{i} | — | — | Unknown | —", catalog)
 
     def test_relative_links(self):
