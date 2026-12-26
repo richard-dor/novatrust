@@ -13,7 +13,7 @@ RULES = {
 }
 CLAUSE = r"DFARS 252\.204-(70[0-9]{2}) \(([A-Z]{3} [0-9]{4})\)"
 ORDER = (r"Order (PO-[0-9]{2}) with ([A-Za-z]+) for (services|COTS) involves "
-         r"(CDI|CUI|FCI|public) and (ordinary|critical) support\.")
+         r"(CDI|CUI|FCI|public|uncertain) and (ordinary|critical) support\.")
 
 
 def parse(pattern, line):
@@ -23,7 +23,19 @@ def parse(pattern, line):
     return match.groups()
 
 
-def register(text):
+VARIANT = "MAY 2024 DEVIATION 2024-O0013 REV 1"
+
+
+def register(text, *, year=2026, waiver=False, exception=False, authority_current=True,
+             assessment_months=None, window=36, cmmc_current=None):
+    """Exercise the pre-November 2028 phase only. Missing award facts require review."""
+    if type(window) is not int or not 1 <= window <= 36:
+        raise ValueError("invalid assessment window")
+    if assessment_months is not None and (type(assessment_months) is not int or assessment_months < 0):
+        raise ValueError("invalid assessment age")
+    unresolved = (year != 2026 or waiver is not False or exception is not False
+                  or authority_current is not True)
+
     scope, solicitation, award, *orders = text.splitlines()
     procurement, level = parse(
         r"Procurement (mixed|COTS-only) with (specified|unspecified) CMMC level\.", scope)
@@ -38,12 +50,16 @@ def register(text):
         if terms == "none":
             continue
         for term in terms.split(", "):
-            code, edition = parse(CLAUSE, term)
-            if code not in RULES or RULES[code][0] != edition or code in documents:
+            if term == f"DFARS 252.204-7012 ({VARIANT})":
+                code, edition = "7012", VARIANT
+            else:
+                code, edition = parse(CLAUSE, term)
+            if (code not in RULES or (RULES[code][0] != edition and edition != VARIANT)
+                    or (kind, code) in documents):
                 raise ValueError("unknown, repeated or unsupported clause")
-            if (code == "7019") != (kind == "Solicitation"):
+            if code == "7019" and kind != "Solicitation":
                 raise ValueError("wrong document stage")
-            documents[code] = contract
+            documents[kind, code] = edition
     if len(set(sources.values())) != 2 or len(orders) != 3:
         raise ValueError("expected two source documents and three orders")
     output, ids, suppliers = [], set(), set()
@@ -61,16 +77,41 @@ def register(text):
                     "7021": services and data != "public"}
         for code, (edition, prescription, paragraph, duty) in RULES.items():
             stage = "Solicitation" if code == "7019" else "Award"
-            present = code in documents
+            present = (stage, code) in documents
+            solicitation_version = documents.get(("Solicitation", code))
+            award_version = documents.get(("Award", code))
+            revision = None
+            if code == "7012" and solicitation_version == award_version == VARIANT and not unresolved:
+                revision = "Rev 2"
+            condition = "not triggered"
+            if code == "7020" and services and data in ("CDI", "uncertain"):
+                condition = ("review coverage" if data == "uncertain" else
+                             "verify assessment" if assessment_months is None else
+                             "expired" if assessment_months > window else "within window")
+            if code == "7021" and triggers[code] and applicable[code]:
+                condition = "verify level and status" if cmmc_current is not True else "status asserted"
+
             if present != applicable[code]:
                 decision = "review unexpected term" if present else "review omission"
             elif present and triggers[code]:
                 decision = "flow"
             else:
                 decision = "no flow"
-            output.append(dict(order=order, supplier=supplier, source=sources[stage],
+            if unresolved or (data == "uncertain" and code in ("7012", "7021")):
+                decision = "review scope"
+            output.append(dict(solicitation=sources["Solicitation"], award=sources["Award"],
+                               solicitation_version=solicitation_version, award_version=award_version,
+                               solicitation_check=("review omission" if applicable[code] and not solicitation_version
+                                                   else "unexpected" if not applicable[code] and solicitation_version
+                                                   else "as expected"),
+                               revision=revision, preaward=condition,
+                               review_required=(unresolved or (code == "7012" and mixed and not revision)
+                                                or bool(solicitation_version) != applicable[code]
+                                                or condition not in ("not triggered", "within window")
+                                                or decision.startswith("review")),
+                               order=order, supplier=supplier, source=sources[stage],
                                stage=stage, procurement=procurement, cmmc_level=level,
-                               clause="252.204-" + code, edition=edition,
+                               clause="252.204-" + code, edition=documents.get((stage, code)),
                                prescription=prescription, paragraph=paragraph,
                                expected=applicable[code], present=present,
                                downstream_trigger=triggers[code], decision=decision,

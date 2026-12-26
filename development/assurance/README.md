@@ -58,8 +58,14 @@ identifiers, edition dates and original analysis appear here.
   controlled unclassified information, including the fictional CDI here.
   Carry the substance except (e)(1) and check the appropriate status first.
 
-No legal conclusion, score or submission is produced. Weighted deductions
-and corrective-action links await a verified assessment methodology.
+The register is an extract. Its downstream decision is distinct from each
+instrument check and pre-award condition. Missing solicitation terms require
+review even if the award contains them. A plain month does not identify a
+deviation. Only matching explicitly marked 7012 terms in both instruments
+select the [2024-O0013 Rev 1](https://www.acq.osd.mil/dpap/policy/policyvault/USA001074-24-DPC.pdf)
+exercise variant. Treat unknown waiver, exception or intervening authority
+as unresolved. The modeled phase is 2026 only. CMMC status is unverified.
+For 7021 carry (f) and omit (e)(1).
 
 ### Compare prime scope and downstream facts
 
@@ -71,3 +77,31 @@ exercise. Use `includes none.` to record an instrument without listed terms.
 The register preserves its ID even for omissions. Read the duty as the
 rule description. Check expected, present and decision before applying it.
 A downstream trigger alone cannot resolve an unexpected or missing term.
+
+### Rev 2 calculation exercise
+
+Run `python -m development.assurance.score`. The example is separate from
+the unconfirmed contract variant above. It assumes a documented Cedar
+system plan and 110 synthetic observations. Three deductions total nine.
+The hand cases use a supplied review of the [DoD methodology v1.2.1,
+24 June 2020](https://www.acq.osd.mil/asda/dpc/cp/cyber/docs/safeguarding/NIST-SP-800-171-Assessment-Methodology-Version-1.2.1-6.24.2020.pdf),
+scoring section and Annex A. Only five deduction weights are supported.
+Unknowns, conflicting observations, unsupported deductions including an
+unevidenced 3.12.2 plan, and unresolved temporary deficiencies or enduring
+exceptions block a final number. A plan alone earns no points.
+
+Corrective action identifiers follow the M16 key convention using a distinct
+Cedar profile. The proposed owner and 30-day window are fictional. No live
+work item, assessment submission or CMMC determination is created.
+
+### Separate Class C comparison
+
+Download the [3 December 2026 CR26.v33 rules](https://github.com/FedRAMP/rules/blob/43e916b3ad2c2a82b1bc682df894ec10de25f195/fedramp-consolidated-rules.json)
+as raw JSON. Run `python -m development.assurance.comparison rules.json`.
+The byte digest is pinned in comparison.py. The rules index is separate
+from the historical OSCAL profile. The report retains base IDs, enhancement
+IDs, class-specific force and parameter IDs. E01–E10 are reference slots.
+E11–E20 are evaluated slots for the same ten controls. The five supplemental
+resource references do not have corresponding assessment slots. A match
+does not verify parameter values, implementation adequacy or applicability.
+Human assessment is pending.

@@ -103,3 +103,44 @@ class Contracts(unittest.TestCase):
         rows = register.register(text.replace("services", "COTS"))
         self.assertFalse(any(r["expected"] or r["present"] for r in rows))
         self.assertEqual({r["decision"] for r in rows}, {"no flow"})
+
+    def test_extracts_require_separate_instrument_checks(self):
+        first = register.register(self.sample)[0]
+        self.assertEqual(first["solicitation_check"], "review omission")
+        self.assertIsNone(first["revision"])
+        marked = f"DFARS 252.204-7012 ({register.VARIANT})"
+        both = self.sample.replace("DFARS 252.204-7012 (MAY 2024)", marked).replace(
+            "DFARS 252.204-7019", marked + ", DFARS 252.204-7019")
+        self.assertEqual(register.register(both)[0]["revision"], "Rev 2")
+        for change in (dict(year=2029), dict(waiver=None), dict(exception=True),
+                       dict(authority_current=False)):
+            row = register.register(both, **change)[0]
+            self.assertIsNone(row["revision"])
+            self.assertEqual(row["decision"], "review scope")
+
+    def test_award_conditions(self):
+        self.assertEqual(register.register(self.sample, assessment_months=18)[2]["preaward"],
+                         "within window")
+        shorter = register.register(self.sample, assessment_months=18, window=12)
+        self.assertEqual(shorter[2]["preaward"], "expired")
+        self.assertEqual(shorter[2]["decision"], "flow")
+        self.assertEqual(shorter[3]["preaward"], "verify level and status")
+        self.assertEqual(register.register(self.sample.replace("CDI", "uncertain"))[0]["decision"],
+                         "review scope")
+
+
+class ClassComparison(unittest.TestCase):
+    def test_base_normalization(self):
+        from development.assurance.comparison import normalize
+
+        self.assertEqual(normalize("ac-2"), "AC-02")
+        self.assertEqual(normalize("au-12"), "AU-12")
+        for value in ("ac-2.1", "ac-02-01", "ac-0", "ac-2 "):
+            with self.assertRaisesRegex(ValueError, "base control"):
+                normalize(value)
+
+    def test_changed_snapshot(self):
+        from development.assurance.comparison import compare
+
+        with self.assertRaisesRegex(ValueError, "rules changed"):
+            compare(register.SAMPLE)
