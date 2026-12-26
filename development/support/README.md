@@ -36,3 +36,19 @@ assessment when the supplier, policy corpus or delivery channel changes.
 The five missing records illustrate why a named owner cannot establish
 operating effectiveness. The negative tests show that a changed mapping
 or asserted approval cannot be carried into this fixed workpaper.
+
+## Inspect the internal controls
+
+Run these commands from the checkout root with the project installed.
+
+```sh
+python -m development.support.catalog > support-controls.json
+python -m novatrust.control_catalog --input support-controls.json --export-summary
+```
+
+The five manual procedures use the same control and evidence IDs as the
+workpaper. The 24-hour freshness limit is an exercise assumption for a
+dated export. P006 is the proposed applicability reviewer. The catalog
+models a fictional internal proposal only. Its five mappings remain
+candidates, with zero reviewed mappings and no assessment results.
+External standards references stay in the separate workpaper.

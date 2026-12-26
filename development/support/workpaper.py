@@ -56,7 +56,7 @@ REVIEWS = (
 )
 
 
-def render(records=REVIEWS, *, classification=CLASS, as_of=AS_OF, inventory=None):
+def resolve_inventory(inventory=None):
     config = load(APPROVED) if inventory is None else inventory
     validate_blueprint(config)
     systems = keyed(config["systems"])
@@ -66,6 +66,11 @@ def render(records=REVIEWS, *, classification=CLASS, as_of=AS_OF, inventory=None
     boundary = config["commercial_model"]["ai_scope"]["internal_assistant"]
     if service["owner"] != "P015" or not owner["P015"]["active"]:
         raise ValueError("reconcile support ownership")
+    return config, service, owner, repo, boundary
+
+
+def render(records=REVIEWS, *, classification=CLASS, as_of=AS_OF, inventory=None):
+    config, service, owner, repo, boundary = resolve_inventory(inventory)
     if classification != CLASS or as_of != AS_OF:
         raise ValueError("classification needs new legal review")
     if tuple(r.number for r in records) != tuple(r.number for r in REVIEWS):

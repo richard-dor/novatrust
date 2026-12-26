@@ -40,3 +40,34 @@ class SupportAssurance(unittest.TestCase):
             render(classification="Automatically exempt")
         with self.assertRaisesRegex(ValueError, "legal review"):
             render(as_of=date(2027, 1, 1))
+
+
+class SupportCatalog(unittest.TestCase):
+    def test_catalog_matches_workpaper(self):
+        from development.support.catalog import catalog
+        from novatrust.control_catalog import validate_catalog
+
+        data = catalog()
+        summary = validate_catalog(data, export=True)
+        self.assertEqual(summary["objective_ids"], 5)
+        self.assertEqual(summary["reviewed_mappings"], 0)
+        report = render()
+        self.assertEqual(len({p["steps"][1] for p in data["procedures"]}), 5)
+        for row, objective, procedure in zip(REVIEWS, data["objectives"], data["procedures"], strict=True):
+            self.assertIn(objective["id"], report)
+            self.assertEqual(objective["statement"], row.control)
+            self.assertEqual(objective["owner"], "P015")
+            self.assertEqual(procedure["subject"], "SYS008")
+            self.assertEqual(procedure["implementation"], objective["id"] + "-IMP@1")
+            self.assertEqual(procedure["evidence_contract"],
+                             f"SYS008-DRAFT-E{row.number:02} {row.evidence}")
+            self.assertEqual(procedure["mode"], "manual")
+
+    def test_wrong_procedure_subject(self):
+        from development.support.catalog import catalog
+        from novatrust.control_catalog import Invalid, validate_catalog
+
+        data = catalog()
+        data["procedures"][0]["subject"] = "SYS001"
+        with self.assertRaisesRegex(Invalid, "subject_mismatch"):
+            validate_catalog(data, export=True)
