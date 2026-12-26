@@ -140,8 +140,8 @@ class Wave(unittest.TestCase):
         )
         roadmap = (ROOT / "docs/roadmap.md").read_text()
         self.assertIn("The initial release remains M01–M14.", catalog)
-        for i in range(15, 24):
-            intake = "15-19" if i < 20 else "20-21" if i < 22 else "22-23"
+        for i in range(15, 25):
+            intake = "15-19" if i < 20 else "20-21" if i < 22 else "22-23" if i < 24 else "24"
             entries = [r for r in roadmap.splitlines() if r.startswith(f"| M{i} |")]
             self.assertEqual(len(entries), 1)
             self.assertTrue(entries[0].endswith("| Extended development | Scoped |"))
@@ -151,7 +151,7 @@ class Wave(unittest.TestCase):
                 f"M{i} | [{name}](../product/GHM-{intake}-intake.md)"
                 " | Extended development | Scoped | Pending", catalog.splitlines()
             )
-        for i in range(24, 31):
+        for i in range(25, 31):
             self.assertIn(f"| M{i} | Awaiting requirement | TBD | TBD | Unknown |",
                           roadmap.splitlines())
             self.assertIn(f"M{i} | — | — | Unknown | —", catalog)

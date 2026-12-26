@@ -65,7 +65,7 @@ assumptions, framework mappings, scanner contract and remaining release gates.
 | [Capability roadmap](docs/roadmap.md) | All thirty IDs; known vs unknown, initial depth |
 | [System context](docs/architecture/system-context.md) | Actors and systems |
 | [Logical architecture](docs/architecture/logical-architecture.md) | Module relationships |
-| [Future capability extension map](docs/architecture/future-capability-extension-map.md) | Candidate zones for M15–M23 and undisclosed M24–M30 |
+| [Future capability extension map](docs/architecture/future-capability-extension-map.md) | Candidate zones for M15–M24 and undisclosed M25–M30 |
 | [Data architecture](docs/architecture/data-architecture.md) | Evidence model and flow |
 | [Security boundaries](docs/architecture/security-and-trust-boundaries.md) | Defensive design and tests |
 | [Scenario](docs/scenario/orion-dynamics.md) | Synthetic enterprise |
