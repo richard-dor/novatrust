@@ -51,7 +51,7 @@ relying on any exception.
 
 ## Lessons learned
 
-V01 and V02 receive different scores but both block expansion. A ranking
+V01 and V02 both score 20 and both block expansion. A ranking
 alone cannot express either prerequisite. Recompute all ten scores and
 check the decision window from the repository root with
 `python -m unittest discover -s tests -p test_valuation.py`.

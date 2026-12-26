@@ -34,6 +34,29 @@ class ReviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "match failure"):
             queue(self.data, AS_OF, [self.decision])
 
+    def test_context_change_requires_fresh_review(self):
+        for group, key, field, value in (
+            ("systems", "SYS002", "name", "Replacement"),
+            ("people", "P001", "email", "changed@orion.example"),
+        ):
+            with self.subTest(field=field):
+                data = deepcopy(self.data)
+                data[group][key][field] = value
+                with self.assertRaisesRegex(ValueError, "match failure"):
+                    queue(data, AS_OF, [self.decision])
+
+    def test_role_loss_blocks_even_recomputed_digest(self):
+        self.data["people"]["P001"]["role"] = "Analyst"
+        row = next(r for r in queue(self.data, AS_OF)["items"] if r["control"] == "CTL02")
+        self.decision["evidence_digest"] = row["evidence_digest"]
+        with self.assertRaisesRegex(ValueError, "invalid authority"):
+            queue(self.data, AS_OF, [self.decision])
+
+    def test_unrelated_system_does_not_reopen(self):
+        self.data["systems"]["SYS004"]["name"] = "Separate storage"
+        result = queue(self.data, AS_OF, [self.decision])
+        self.assertEqual(result["items"][1]["state"], "TEMPORARY_EXCEPTION")
+
     def test_cannot_waive_unknown_or_pass(self):
         missing = queue(self.data, AS_OF)["items"][-1]
         for key in ("CTL10", "CTL03", "CTL99"):

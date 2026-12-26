@@ -9,6 +9,7 @@ from .contracts import DATA, DAY, load, record, validate
 from .control_schema import ID, TEXT, many
 from .core import AS_OF, evaluate
 
+AUTHORITY = "P001"
 DECISION = record(
     control=ID, owner=ID, authority=ID, reason=TEXT, issued=DAY, expires=DAY,
     evidence_digest={"type": "string", "pattern": "^[0-9a-f]{64}$", "maxLength": 64},
@@ -20,6 +21,8 @@ def binding(data, report, result):
     control = report["controls"][result["control"]]
     payload = {
         "enterprise": data["enterprise"], "version": report["version"],
+        "system": data["systems"][control["asset"]],
+        "authority": {"id": AUTHORITY, "record": data["people"].get(AUTHORITY)},
         "control": control, "result": result,
         "observation": data["evidence"].get(result["evidence"]),
         "person": data["people"].get(result["person"]),
@@ -52,7 +55,9 @@ def queue(data, today, decisions=None):
         decision = pending.pop(key, None)
         if decision:
             authority = decision["authority"]
-            if (authority != "P001" or not data["people"].get(authority, {}).get("active")
+            person = data["people"].get(authority, {})
+            if (authority != AUTHORITY or not person.get("active")
+                    or person.get("role") != "CEO and risk authority"
                     or authority in (result["owner"], result["person"])
                     or decision["owner"] != result["owner"]):
                 raise ValueError("invalid authority or owner")

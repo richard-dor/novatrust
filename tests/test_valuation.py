@@ -20,6 +20,8 @@ class ValuationTests(unittest.TestCase):
             self.assertEqual(int(score), int(likelihood) * int(impact))
             if int(score) >= 16:
                 critical.append(key)
+        self.assertEqual([int(row[4]) for row in rows[:2]], [20, 20])
+        self.assertIn("V01 and V02 both score 20", BRIEF.read_text())
         self.assertEqual(critical, ["V01", "V02"])
 
     def test_bounded_decision(self):

@@ -21,7 +21,11 @@ PYTHONPATH=src python -m unittest discover -s tests -p test_review.py
 The [decision fixture](../../src/novatrust/data/review-exercise.json)
 identifies P001 as the fictional risk authority and P007 as the owner.
 It applies only to the CTL02 failure. Its digest binds the control,
-evaluated result, observation and applicable account and person records.
+evaluated result, observation, relevant system, applicable account and
+person records, and the designated authority ID and full authority record.
+Even a rename or contact change requires fresh review. P001 must still be
+active and hold the risk authority role. Historical digests without these
+bindings cannot authorize a current exception.
 Changing E11 leaves the E12 decision intact. Changing E12 invalidates it.
 The inclusive start and exclusive expiry use calendar dates.
 
