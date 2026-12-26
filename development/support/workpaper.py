@@ -6,7 +6,8 @@ from datetime import date
 from novatrust.blueprint import APPROVED, keyed, validate_blueprint
 from novatrust.contracts import load
 
-AS_OF = date(2026, 12, 26)
+AS_OF = date(2026, 12, 25)
+LEGAL_REVIEW = date(2026, 12, 26)
 SYSTEM = "SYS008"
 USE = "SYS008-DRAFT"
 EDITION = "ISO/IEC 42001:2023"
@@ -105,7 +106,7 @@ def render(records=REVIEWS, *, classification=CLASS, as_of=AS_OF, inventory=None
         "Assume Orion deploys a third-party system. Provider and model version are unverified.",
         "Inputs are a redacted ticket and approved policy extracts. No training reuse or tool execution.",
         "Design stage only. Reassess provider duties on rebranding, modification or change of purpose.",
-        "", "## EU screen · review required", "",
+        "", f"## EU screen · {LEGAL_REVIEW} · review required", "",
         *(f"- [{label}]({url})" for label, url in sources),
         "",
         "Assume EU staff use under Articles 2–3. Confirm placement date, provider and deployer roles,",

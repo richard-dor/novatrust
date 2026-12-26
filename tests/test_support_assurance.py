@@ -48,6 +48,8 @@ class SupportCatalog(unittest.TestCase):
         from novatrust.control_catalog import validate_catalog
 
         data = catalog()
+        self.assertEqual(data["sources"][0]["retrieved"], "2026-12-25")
+        self.assertTrue(all(r["effective"] == "2026-12-25" for r in data["implementations"]))
         summary = validate_catalog(data, export=True)
         self.assertEqual(summary["objective_ids"], 5)
         self.assertEqual(summary["reviewed_mappings"], 0)
@@ -68,6 +70,8 @@ class SupportCatalog(unittest.TestCase):
         from novatrust.control_catalog import Invalid, validate_catalog
 
         data = catalog()
+        self.assertEqual(data["sources"][0]["retrieved"], "2026-12-25")
+        self.assertTrue(all(r["effective"] == "2026-12-25" for r in data["implementations"]))
         data["procedures"][0]["subject"] = "SYS001"
         with self.assertRaisesRegex(Invalid, "subject_mismatch"):
             validate_catalog(data, export=True)
@@ -82,6 +86,7 @@ class LegalScreen(unittest.TestCase):
                          "2 August 2028", "2 December 2026", "Placement is unknown"):
             self.assertIn(expected, text)
         self.assertNotIn("2 August 2027", text)
+        self.assertIn("EU screen · 2026-12-26", text)
         with self.assertRaisesRegex(ValueError, "legal review"):
             render(dates=DATES[:-1] + (("Annex I", "2 August 2027"),))
         with self.assertRaisesRegex(ValueError, "legal review"):
