@@ -1,0 +1,30 @@
+{
+  "id": "SYNTHETIC-003B2",
+  "release": "2026.4",
+  "json": {
+    "bytes": 1498,
+    "sha256": "b0fcbeca3f9dcb2f07d4458e636b249a032aff8110faf1386575feb33372da1a"
+  },
+  "xlsx": {
+    "bytes": 8262,
+    "sha256": "f84aac3820c1e23a33270867d45fbcfd102d47ad405a516fe73695df97819e5d"
+  },
+  "counts": {
+    "controls": 2,
+    "sources": 1,
+    "domains": 1,
+    "assessment_objectives": 1,
+    "evidence_requests": 1,
+    "raw_mapping_objects": 2,
+    "source_linked_mapping_objects": 1,
+    "source_linked_reference_entries": 2,
+    "unlinked_mapping_objects": 1
+  },
+  "workbook": {
+    "ids": 2,
+    "descriptions": 2,
+    "titles": 1,
+    "sheets": 8,
+    "mapping_columns": 1
+  }
+}

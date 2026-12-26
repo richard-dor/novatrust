@@ -29,6 +29,14 @@ for a synthetic example of one objective with two implementations. See the
 applicability, mapping direction and export restrictions. Validation performs
 no assessment and makes no compliance determination.
 
+## Inspect the synthetic SCF adapter example
+
+[003B2 architecture](docs/architecture/scf-staging.md) · [Reproduction and restricted local verification](docs/engineering/scf-verification.md)
+
+The example uses original miniature inputs. Real-release verification remains
+pending outside the cloud. Native references stay separate from the common
+control catalog.
+
 ## Run Operation Customer Trust
 
 Use Python 3.12+ from the checkout root. The following commands use a POSIX shell.
