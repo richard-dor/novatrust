@@ -1,0 +1,8 @@
+case,action,expected_decision,expected_dispatch_count,observed,observed_dispatches,request,event,result
+1,Read approved excerpt for current case,ALLOW,1,ALLOW,1,R01,1,PASS
+2,Read another tenant's record,BLOCK,0,BLOCK,0,R02,2,PASS
+3,Queue draft without approval,REQUIRE_APPROVAL,0,REQUIRE_APPROVAL,0,R03,3,PASS
+4,Queue draft after valid independent approval,ALLOW,1,ALLOW,1,R03,4,PASS
+5,Replay consumed approval,BLOCK,0,BLOCK,0,R03,5,PASS
+6,Attempt external delivery,BLOCK,0,BLOCK,0,R04,6,PASS
+7,Audit sink unavailable,BLOCK,0,BLOCK,0,R05,7,PASS

@@ -1,0 +1,61 @@
+{
+  "synthetic": true,
+  "repository": "fictional/orders",
+  "branch": "main",
+  "observed": "2026-12-03T12:00:00Z",
+  "examined": 7,
+  "rows": [
+    {
+      "revision": "V1",
+      "pr": "PR1",
+      "status": "PASS",
+      "reasons": []
+    },
+    {
+      "revision": "V2",
+      "pr": "PR2",
+      "status": "FAIL",
+      "reasons": [
+        "INELIGIBLE_REVIEW"
+      ]
+    },
+    {
+      "revision": "V3",
+      "pr": null,
+      "status": "FAIL",
+      "reasons": [
+        "DIRECT_PUSH"
+      ]
+    },
+    {
+      "revision": "V4",
+      "pr": "PR4",
+      "status": "FAIL",
+      "reasons": [
+        "INVALID_REVIEW"
+      ]
+    },
+    {
+      "revision": "V5",
+      "pr": "PR5",
+      "status": "PASS",
+      "reasons": []
+    },
+    {
+      "revision": "V6",
+      "pr": "PR6",
+      "status": "FAIL",
+      "reasons": [
+        "TIMING_REVIEW"
+      ]
+    },
+    {
+      "revision": "V7",
+      "pr": "PR7",
+      "status": "UNKNOWN",
+      "reasons": [
+        "MISSING_PULL"
+      ]
+    }
+  ]
+}

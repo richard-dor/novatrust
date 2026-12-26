@@ -1,0 +1,72 @@
+[
+  {
+    "request": "SYS008-DRAFT-E01",
+    "control": "SYS008-DRAFT-C01",
+    "evidence": "Named approval trail",
+    "result": "UNKNOWN",
+    "decision": "pending",
+    "iso_edition": "ISO/IEC 42001:2023",
+    "reference": "A.3.2",
+    "licensed_review": "pending",
+    "exclusions": "unreviewed",
+    "framework": "NIST AI 100-1 (2023)",
+    "function": "GOVERN",
+    "mapping": "candidate"
+  },
+  {
+    "request": "SYS008-DRAFT-E02",
+    "control": "SYS008-DRAFT-C02",
+    "evidence": "Language and accessibility impact review",
+    "result": "UNKNOWN",
+    "decision": "pending",
+    "iso_edition": "ISO/IEC 42001:2023",
+    "reference": "A.5.4",
+    "licensed_review": "pending",
+    "exclusions": "unreviewed",
+    "framework": "NIST AI 100-1 (2023)",
+    "function": "MAP",
+    "mapping": "candidate"
+  },
+  {
+    "request": "SYS008-DRAFT-E03",
+    "control": "SYS008-DRAFT-C03",
+    "evidence": "Versioned replay results by language",
+    "result": "UNKNOWN",
+    "decision": "pending",
+    "iso_edition": "ISO/IEC 42001:2023",
+    "reference": "A.6.2.4",
+    "licensed_review": "pending",
+    "exclusions": "unreviewed",
+    "framework": "NIST AI 100-1 (2023)",
+    "function": "MEASURE",
+    "mapping": "candidate"
+  },
+  {
+    "request": "SYS008-DRAFT-E04",
+    "control": "SYS008-DRAFT-C04",
+    "evidence": "Tenant isolation and redaction test",
+    "result": "UNKNOWN",
+    "decision": "pending",
+    "iso_edition": "ISO/IEC 42001:2023",
+    "reference": "A.7.2",
+    "licensed_review": "pending",
+    "exclusions": "unreviewed",
+    "framework": "NIST AI 100-1 (2023)",
+    "function": "MANAGE",
+    "mapping": "candidate"
+  },
+  {
+    "request": "SYS008-DRAFT-E05",
+    "control": "SYS008-DRAFT-C05",
+    "evidence": "Aggregate complaint trend review",
+    "result": "UNKNOWN",
+    "decision": "pending",
+    "iso_edition": "ISO/IEC 42001:2023",
+    "reference": "A.5.5",
+    "licensed_review": "pending",
+    "exclusions": "unreviewed",
+    "framework": "NIST AI 100-1 (2023)",
+    "function": "MAP",
+    "mapping": "candidate"
+  }
+]

@@ -1,0 +1,60 @@
+<svg width="514pt" height="131pt"
+ viewBox="0.00 0.00 514.44 131.44" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18.72 112.72)">
+<polygon fill="#f5f8fc" stroke="transparent" points="-18.72,18.72 -18.72,-112.72 495.72,-112.72 495.72,18.72 -18.72,18.72"/>
+
+<g id="node1" class="node">
+
+<path fill="#dceafa" stroke="#dceafa" stroke-width="1.2" d="M137,-94C137,-94 12,-94 12,-94 6,-94 0,-88 0,-82 0,-82 0,-69 0,-69 0,-63 6,-57 12,-57 12,-57 137,-57 137,-57 143,-57 149,-63 149,-69 149,-69 149,-82 149,-82 149,-88 143,-94 137,-94"/>
+<text text-anchor="middle" x="74.5" y="-71.8" font-family="DejaVu Sans" font-size="14.00" fill="#153752">System inventory</text>
+</g>
+
+<g id="node3" class="node">
+
+<path fill="#123556" stroke="#123556" stroke-width="1.2" d="M302,-65C302,-65 198,-65 198,-65 192,-65 186,-59 186,-53 186,-53 186,-40 186,-40 186,-34 192,-28 198,-28 198,-28 302,-28 302,-28 308,-28 314,-34 314,-40 314,-40 314,-53 314,-53 314,-59 308,-65 302,-65"/>
+<text text-anchor="middle" x="250" y="-42.8" font-family="DejaVu Sans" font-size="14.00" fill="#ffffff">15&#45;control SSP</text>
+</g>
+
+<g id="edge1" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M149.08,-63.2C158.77,-61.58 168.69,-59.92 178.33,-58.31"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="179.03,-60.86 186,-57.03 178.17,-55.68 179.03,-60.86"/>
+</g>
+
+<g id="node2" class="node">
+
+<path fill="#dceafa" stroke="#dceafa" stroke-width="1.2" d="M119.5,-37C119.5,-37 29.5,-37 29.5,-37 23.5,-37 17.5,-31 17.5,-25 17.5,-25 17.5,-12 17.5,-12 17.5,-6 23.5,0 29.5,0 29.5,0 119.5,0 119.5,0 125.5,0 131.5,-6 131.5,-12 131.5,-12 131.5,-25 131.5,-25 131.5,-31 125.5,-37 119.5,-37"/>
+<text text-anchor="middle" x="74.5" y="-14.8" font-family="DejaVu Sans" font-size="14.00" fill="#153752">Rev 4 profile</text>
+</g>
+
+<g id="edge2" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M131.83,-27.59C146.63,-29.98 162.77,-32.58 178.22,-35.08"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="177.92,-37.69 185.74,-36.29 178.75,-32.5 177.92,-37.69"/>
+</g>
+
+<g id="node4" class="node">
+
+<path fill="#d3f3eb" stroke="#d3f3eb" stroke-width="1.2" d="M449,-94C449,-94 379,-94 379,-94 373,-94 367,-88 367,-82 367,-82 367,-69 367,-69 367,-63 373,-57 379,-57 379,-57 449,-57 449,-57 455,-57 461,-63 461,-69 461,-69 461,-82 461,-82 461,-88 455,-94 449,-94"/>
+<text text-anchor="middle" x="414" y="-71.8" font-family="DejaVu Sans" font-size="14.00" fill="#07564a">Validation</text>
+</g>
+
+<g id="edge3" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M314.1,-57.8C329.08,-60.48 344.92,-63.31 359.42,-65.91"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="359.03,-68.51 366.88,-67.24 359.96,-63.34 359.03,-68.51"/>
+</g>
+
+<g id="node5" class="node">
+
+<path fill="#ffeac6" stroke="#ffeac6" stroke-width="1.2" d="M465,-37C465,-37 363,-37 363,-37 357,-37 351,-31 351,-25 351,-25 351,-12 351,-12 351,-6 357,0 363,0 363,0 465,0 465,0 471,0 477,-6 477,-12 477,-12 477,-25 477,-25 477,-31 471,-37 465,-37"/>
+<text text-anchor="middle" x="414" y="-14.8" font-family="DejaVu Sans" font-size="14.00" fill="#753f04">Text rendering</text>
+</g>
+
+<g id="edge4" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M314.1,-35.59C323.73,-33.93 333.71,-32.2 343.47,-30.52"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="343.93,-33.1 350.87,-29.24 343.04,-27.93 343.93,-33.1"/>
+</g>
+</g>
+</svg>
