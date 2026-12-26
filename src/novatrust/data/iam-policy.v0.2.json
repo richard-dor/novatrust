@@ -1,0 +1,149 @@
+{
+  "version": "0.2",
+  "status": "accepted",
+  "authority": "003A v1.2; NVT-27",
+  "counts": {
+    "employee_user": 250,
+    "guest_user": 20,
+    "departed_user": 25,
+    "named_admin_user": 13,
+    "emergency_admin_user": 2,
+    "service_user": 30,
+    "application_service_principal": 20,
+    "agent_associated_principal": 10
+  },
+  "named_admin_slots": [
+    {
+      "slot": "ADM01",
+      "anchor_person": "P007",
+      "department": "IT",
+      "team": "IT Operations Manager",
+      "role_template": "User Administrator",
+      "scope_template": "tenant"
+    },
+    {
+      "slot": "ADM02",
+      "anchor_person": null,
+      "department": "IT",
+      "team": "Identity and SaaS Administrator",
+      "role_template": "Privileged Role Administrator",
+      "scope_template": "tenant"
+    },
+    {
+      "slot": "ADM03",
+      "anchor_person": null,
+      "department": "IT",
+      "team": "Endpoint Management Engineer",
+      "role_template": "Intune Administrator",
+      "scope_template": "tenant"
+    },
+    {
+      "slot": "ADM04",
+      "anchor_person": null,
+      "department": "IT",
+      "team": "IT Systems Engineer",
+      "role_template": "Exchange Administrator",
+      "scope_template": "tenant"
+    },
+    {
+      "slot": "ADM05",
+      "anchor_person": null,
+      "department": "IT",
+      "team": "IT Support Specialists",
+      "role_template": "Helpdesk Administrator",
+      "scope_template": "AU-IT-SUPPORT"
+    },
+    {
+      "slot": "ADM06",
+      "anchor_person": null,
+      "department": "IT",
+      "team": "IT Support Specialists",
+      "role_template": "Helpdesk Administrator",
+      "scope_template": "AU-IT-SUPPORT"
+    },
+    {
+      "slot": "ADM07",
+      "anchor_person": "P004",
+      "department": "SEC",
+      "team": "CISO",
+      "role_template": "Security Administrator",
+      "scope_template": "tenant"
+    },
+    {
+      "slot": "ADM08",
+      "anchor_person": "P005",
+      "department": "SEC",
+      "team": "Security staff",
+      "role_template": "Security Administrator",
+      "scope_template": "tenant"
+    },
+    {
+      "slot": "ADM09",
+      "anchor_person": null,
+      "department": "SEC",
+      "team": "Security staff",
+      "role_template": "Conditional Access Administrator",
+      "scope_template": "tenant"
+    },
+    {
+      "slot": "ADM10",
+      "anchor_person": null,
+      "department": "SEC",
+      "team": "Security staff",
+      "role_template": "Privileged Role Administrator",
+      "scope_template": "tenant"
+    },
+    {
+      "slot": "ADM11",
+      "anchor_person": "P002",
+      "department": "PROD",
+      "team": "Architecture & CTO Office",
+      "role_template": "app configuration operator",
+      "scope_template": "APP-ARCH"
+    },
+    {
+      "slot": "ADM12",
+      "anchor_person": "P003",
+      "department": "PROD",
+      "team": "AI & Automation",
+      "role_template": "app configuration operator",
+      "scope_template": "APP-AI"
+    },
+    {
+      "slot": "ADM13",
+      "anchor_person": null,
+      "department": "PROD",
+      "team": "Platform Engineering, SRE & DevOps",
+      "role_template": "app configuration operator",
+      "scope_template": "APP-PLATFORM"
+    }
+  ],
+  "emergency_slots": [
+    "ADM14",
+    "ADM15"
+  ],
+  "group_policy": {
+    "all_active": 1,
+    "department": 12,
+    "team": null,
+    "ordinary_group_nesting": false,
+    "role_assignable_groups": 0,
+    "app_access_groups": null
+  },
+  "policy": {
+    "privilege_eligibility_days": 90,
+    "activation_max_minutes": 60,
+    "high_impact_activation_max_minutes": 30,
+    "guest_max_days": 90,
+    "service_user_review_days": 30,
+    "workload_review_days": 90,
+    "leaver_disable_deadline_minutes": 60,
+    "review_privileged_days": 30,
+    "review_standard_days": 90,
+    "emergency_test_days": 90,
+    "clock": "2026-12-15T00:00:00Z",
+    "agent_principal_type": "Application"
+  },
+  "note": "Synthetic policy proposal, not vendor defaults. Null counts deliberately derived or pending. No live grants.",
+  "accepted_on": "2026-12-16"
+}
