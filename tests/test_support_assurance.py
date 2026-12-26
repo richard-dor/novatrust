@@ -71,3 +71,26 @@ class SupportCatalog(unittest.TestCase):
         data["procedures"][0]["subject"] = "SYS001"
         with self.assertRaisesRegex(Invalid, "subject_mismatch"):
             validate_catalog(data, export=True)
+
+
+class LegalScreen(unittest.TestCase):
+    def test_amendment_and_placement(self):
+        from development.support.workpaper import DATES, SOURCES
+
+        text = render()
+        for expected in ("2026/1744", "02024R1689-20260727", "2 December 2027",
+                         "2 August 2028", "2 December 2026", "Placement is unknown"):
+            self.assertIn(expected, text)
+        self.assertNotIn("2 August 2027", text)
+        with self.assertRaisesRegex(ValueError, "legal review"):
+            render(dates=DATES[:-1] + (("Annex I", "2 August 2027"),))
+        with self.assertRaisesRegex(ValueError, "legal review"):
+            render(sources=SOURCES[:1])
+
+    def test_proposed_tenant_boundary(self):
+        from development.support.workpaper import check_context
+
+        check_context("A", "A")
+        for left, right in (("A", "B"), (None, None), ("", ""), ("A", None)):
+            with self.assertRaisesRegex(ValueError, "tenant"):
+                check_context(left, right)

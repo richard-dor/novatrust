@@ -6,12 +6,32 @@ from datetime import date
 from novatrust.blueprint import APPROVED, keyed, validate_blueprint
 from novatrust.contracts import load
 
-AS_OF = date(2026, 12, 25)
+AS_OF = date(2026, 12, 26)
 SYSTEM = "SYS008"
 USE = "SYS008-DRAFT"
 EDITION = "ISO/IEC 42001:2023"
 RMF = "NIST AI 100-1 (2023)"
 LAW = "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng"
+SOURCES = (
+    ("Original Regulation 2024/1689 (historical)", LAW),
+    ("Amending Regulation 2026/1744", "https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng"),
+    ("Consolidation 27 July 2026 (navigation)",
+     "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R1689-20260727"),
+)
+DATES = (
+    ("General application", "2 August 2026"),
+    ("Article 50(2) transition for qualifying earlier generative systems", "2 December 2026"),
+    ("Annex III, Article 6(2)", "2 December 2027"),
+    ("Annex I, Article 6(1)", "2 August 2028"),
+)
+
+
+def check_context(ticket_tenant, source_tenant):
+    """Exercise a proposed case boundary without processing customer data."""
+    if not isinstance(ticket_tenant, str) or not ticket_tenant.strip() or ticket_tenant != source_tenant:
+        raise ValueError("unverified or cross-tenant context")
+
+
 CLASS = "Internal drafting only. No high-risk use identified under the stated assumptions."
 
 
@@ -69,9 +89,10 @@ def resolve_inventory(inventory=None):
     return config, service, owner, repo, boundary
 
 
-def render(records=REVIEWS, *, classification=CLASS, as_of=AS_OF, inventory=None):
+def render(records=REVIEWS, *, classification=CLASS, as_of=AS_OF, inventory=None,
+           sources=SOURCES, dates=DATES):
     config, service, owner, repo, boundary = resolve_inventory(inventory)
-    if classification != CLASS or as_of != AS_OF:
+    if classification != CLASS or as_of != AS_OF or sources != SOURCES or dates != DATES:
         raise ValueError("classification needs new legal review")
     if tuple(r.number for r in records) != tuple(r.number for r in REVIEWS):
         raise ValueError("missing, duplicated or reordered review")
@@ -84,17 +105,24 @@ def render(records=REVIEWS, *, classification=CLASS, as_of=AS_OF, inventory=None
         "Assume Orion deploys a third-party system. Provider and model version are unverified.",
         "Inputs are a redacted ticket and approved policy extracts. No training reuse or tool execution.",
         "Design stage only. Reassess provider duties on rebranding, modification or change of purpose.",
-        "", "## Legal screen · original act, pending counsel", "",
-        f"[Regulation (EU) 2024/1689]({LAW}), Official Journal 12 July 2024.",
-        "Assume EU deployment under Article 2 and an AI system under Article 3.",
-        "No manipulation, sensitive biometric processing, social scoring or exploitation is intended (Article 5).",
-        "No regulated product safety function or Annex III decision on employment, credit or essential access (Article 6).",
+        "", "## EU screen · review required", "",
+        *(f"- [{label}]({url})" for label, url in sources),
+        "",
+        "Assume EU staff use under Articles 2–3. Confirm placement date, provider and deployer roles,",
+        "model version, retention and processing location before use. No operating evidence is available.",
+        "Check AI literacy measures for support staff and the amended allocation of duties (Article 4).",
+        "Screen for manipulation, exploitation, social scoring and biometric uses under Article 5.",
+        "None is intended. Escalate any change in purpose, profiling or direct customer interaction.",
+        "No regulated safety function, employment screening, credit evaluation or eligibility decision is intended.",
         classification,
-        "The agent interacts with AI. Check provider notice to staff at first interaction and whether use is obvious.",
-        "Review synthetic text marking separately. Customers receive human-reviewed private replies, not public-interest publications.",
-        "Direct customer chat, profiling or autonomous eligibility decisions require a fresh screen before use.",
-        "Original Article 113 schedule — literacy and prohibitions from 2 February 2025, Article 50 and general application",
-        "from 2 August 2026, Article 6(1) and related obligations from 2 August 2027. Verify amendments before reliance.",
+        "Article 50(1) — check whether the provider must inform staff at first interaction or AI use is obvious.",
+        "Article 50(2) — separately check the provider's machine-readable marking duties and exceptions.",
+        "Human editing of private replies alone does not settle provider duties. Recheck public-interest publication.",
+        "Articles 111 and 113 — check transition eligibility for systems placed on the market or put into",
+        "service before 2 August 2026. Placement is unknown. Do not assume an exemption.",
+        "Amended schedule below. The two Annex dates concern Chapter III sections 1–3 except Article 6(5).",
+        *(f"- {event} — {day}" for event, day in dates),
+        "Timing does not establish high-risk status. Counsel must verify subsequent changes before reliance.",
         "", f"## Selected {EDITION} Annex A gaps", "",
     ]
     impacts, mappings = [], []

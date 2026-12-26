@@ -22,7 +22,7 @@ The five candidate ISO/IEC 42001:2023 references use original examples.
 [ISO edition record](https://www.iso.org/standard/81230.html). A licensed
 reviewer must verify numbering, relevance and excluded controls. The
 references do not cover the full annex. Directional NIST mappings do not
-establish equivalence. The legal screen cites the original EU text. Verify
+establish equivalence. The screen distinguishes the original act from its amendment. Verify
 the consolidated law, dates, provider contract and actual use with counsel.
 
 ## Before use
@@ -52,3 +52,8 @@ dated export. P006 is the proposed applicability reviewer. The catalog
 models a fictional internal proposal only. Its five mappings remain
 candidates, with zero reviewed mappings and no assessment results.
 External standards references stay in the separate workpaper.
+
+The 26 December 2026 exercise uses a supplied review of the EU acts linked
+in the rendered screen. The original timetable is historical. Legal review
+is pending. The tenant comparison tests a proposed precondition only.
+It cannot verify isolation in any deployed retrieval service.
