@@ -1,0 +1,50 @@
+Who reviews administrator access?
+How frequently are administrator permissions reviewed?
+When are departing staff accounts disabled?
+How often is the departure list reconciled?
+Must administrators use a second factor?
+Is MFA required for interactive administrator sign-in?
+How often are backups taken?
+For how long are backup copies retained?
+What is the recovery target?
+How frequently do you test restoration?
+What minimum TLS version protects customer traffic?
+Is customer traffic encrypted in transit?
+Is encryption at rest used for production databases?
+How are production databases protected on disk?
+How long do you keep administrative logs?
+What is the audit log retention period?
+How quickly is missing log delivery investigated?
+Who responds to a log delivery failure?
+How often is supplier assurance reviewed?
+Is vendor assurance checked before onboarding?
+Who must approve production changes?
+Do ordinary releases require change approval?
+How often is a tabletop exercise held?
+Who runs incident exercises?
+When do staff receive security awareness training?
+Does security training recur annually?
+When do you delete active customer records?
+Can a hold delay customer deletion?
+How long does support access last?
+Does a support session require a case number?
+How frequently do you rotate encryption keys?
+Who owns key rotation?
+When do tenant boundary tests run?
+Is tenant isolation tested before release?
+What is the critical patch target?
+How soon should critical updates be applied?
+Who reviews evidence exports?
+Are exported evidence files checked for sensitive fields?
+Where is the primary database hosted?
+Which country hosts the main database?
+Which insurance carrier covers the company?
+Is the service certified for healthcare processing?
+What is the maximum liability for a breach?
+Can customers bring their own hardware modules?
+Do you guarantee uninterrupted availability?
+Which audit firm issued your latest opinion?
+What penetration testing provider do you use?
+Are biometric templates collected?
+How quickly are customers notified of a breach?
+What annual uptime percentage is guaranteed?
