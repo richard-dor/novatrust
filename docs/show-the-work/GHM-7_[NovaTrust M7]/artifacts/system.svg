@@ -1,0 +1,66 @@
+<svg width="886pt" height="99pt"
+ viewBox="0.00 0.00 886.44 99.44" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18.72 80.72)">
+<polygon fill="#f5f8fc" stroke="transparent" points="-18.72,18.72 -18.72,-80.72 867.72,-80.72 867.72,18.72 -18.72,18.72"/>
+
+<g id="node1" class="node">
+
+<path fill="#dceafa" stroke="#dceafa" stroke-width="1.2" d="M116,-62C116,-62 12,-62 12,-62 6,-62 0,-56 0,-50 0,-50 0,-37 0,-37 0,-31 6,-25 12,-25 12,-25 116,-25 116,-25 122,-25 128,-31 128,-37 128,-37 128,-50 128,-50 128,-56 122,-62 116,-62"/>
+<text text-anchor="middle" x="64" y="-39.8" font-family="DejaVu Sans" font-size="14.00" fill="#153752">Buyer browser</text>
+</g>
+
+<g id="node2" class="node">
+
+<path fill="#dceafa" stroke="#dceafa" stroke-width="1.2" d="M670,-62C670,-62 536,-62 536,-62 530,-62 524,-56 524,-50 524,-50 524,-37 524,-37 524,-31 530,-25 536,-25 536,-25 670,-25 670,-25 676,-25 682,-31 682,-37 682,-37 682,-50 682,-50 682,-56 676,-62 670,-62"/>
+<text text-anchor="middle" x="603" y="-39.8" font-family="DejaVu Sans" font-size="14.00" fill="#153752">Merchant checkout</text>
+</g>
+
+<g id="edge1" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M128.21,-45.68C140.41,-46.02 153.1,-46.32 165,-46.5 308.1,-48.65 343.9,-48.37 487,-46.5 496.47,-46.38 506.37,-46.2 516.23,-45.98"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="516.31,-48.61 523.75,-45.82 516.19,-43.36 516.31,-48.61"/>
+</g>
+
+<g id="node3" class="node">
+
+<path fill="#123556" stroke="#123556" stroke-width="1.2" d="M291,-37C291,-37 177,-37 177,-37 171,-37 165,-31 165,-25 165,-25 165,-12 165,-12 165,-6 171,0 177,0 177,0 291,0 291,0 297,0 303,-6 303,-12 303,-12 303,-25 303,-25 303,-31 297,-37 291,-37"/>
+<text text-anchor="middle" x="234" y="-14.8" font-family="DejaVu Sans" font-size="14.00" fill="#ffffff">Hosted provider</text>
+</g>
+
+<g id="edge2" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M128.03,-34.12C137.61,-32.7 147.57,-31.21 157.37,-29.75"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="157.8,-32.34 164.83,-28.64 157.03,-27.15 157.8,-32.34"/>
+</g>
+
+<g id="node5" class="node">
+
+<path fill="#ffeac6" stroke="#ffeac6" stroke-width="1.2" d="M837,-62C837,-62 731,-62 731,-62 725,-62 719,-56 719,-50 719,-50 719,-37 719,-37 719,-31 725,-25 731,-25 731,-25 837,-25 837,-25 843,-25 849,-31 849,-37 849,-37 849,-50 849,-50 849,-56 843,-62 837,-62"/>
+<text text-anchor="middle" x="784" y="-39.8" font-family="DejaVu Sans" font-size="14.00" fill="#753f04">Audit evidence</text>
+</g>
+
+<g id="edge5" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M682.25,-43.5C691.9,-43.5 701.73,-43.5 711.27,-43.5"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="711.36,-46.13 718.86,-43.5 711.36,-40.88 711.36,-46.13"/>
+</g>
+
+<g id="node4" class="node">
+
+<path fill="#d3f3eb" stroke="#d3f3eb" stroke-width="1.2" d="M475,-37C475,-37 352,-37 352,-37 346,-37 340,-31 340,-25 340,-25 340,-12 340,-12 340,-6 346,0 352,0 352,0 475,0 475,0 481,0 487,-6 487,-12 487,-12 487,-25 487,-25 487,-31 481,-37 475,-37"/>
+<text text-anchor="middle" x="413.5" y="-14.8" font-family="DejaVu Sans" font-size="14.00" fill="#07564a">Payment callback</text>
+</g>
+
+<g id="edge3" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M303.12,-18.5C312.61,-18.5 322.43,-18.5 332.12,-18.5"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="332.35,-21.13 339.85,-18.5 332.35,-15.88 332.35,-21.13"/>
+</g>
+
+<g id="edge4" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M487.26,-28.2C496.68,-29.46 506.4,-30.75 516.01,-32.04"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="515.91,-34.67 523.69,-33.06 516.6,-29.47 515.91,-34.67"/>
+</g>
+</g>
+</svg>

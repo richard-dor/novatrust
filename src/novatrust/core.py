@@ -91,6 +91,21 @@ def policy(private, today, owner=None, expires=None):
     return "BLOCK"
 
 
+def quality_gaps(row):
+    if row.get("value") is None:
+        return ["missing"]
+    return [
+        label
+        for label, present in (
+            ("stale", row["date"] != AS_OF.isoformat()),
+            ("unreviewed", not row["reviewed"]),
+            ("indirect or unknown source", row["reliability"] != "direct"),
+            ("modified or unknown history", row["modifications"] != 0),
+        )
+        if present
+    ]
+
+
 def rank(evidence):
     rows = []
     for i in range(1, 21):
@@ -98,14 +113,7 @@ def rank(evidence):
         item = evidence.get(key, {})
         score = 0
         if item.get("value") is not None:
-            score = sum(
-                (
-                    item["date"] == AS_OF.isoformat(),
-                    item["reviewed"],
-                    item["reliability"] == "direct",
-                    item["modifications"] == 0,
-                )
-            )
+            score = 4 - len(quality_gaps(item))
         rows.append(dict(id=key, score=score, **item))
     return sorted(rows, key=lambda row: -row["score"])
 

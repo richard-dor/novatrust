@@ -1,0 +1,108 @@
+{
+  "synthetic": true,
+  "as_of": "2026-12-15",
+  "source_digests": {
+    "hr": "fcb8981f567a5e4043f61fc1381372273dc6c19c438f2a832783b7029146626e",
+    "idp": "d7c175e38ba91fe053964a676cbbe57f94ebcaeedcfe42086d4f979e1256420a",
+    "aws": "cd91037f150643afc98f3e157349e0ad11dad7725855238d717eee7ae2a06803",
+    "github": "d08041b51e50f1e8510a8cfaab69286c2d8ab69ce8eb51a7dcae717a14d04f19"
+  },
+  "manifest_checked": true,
+  "population": {
+    "aws": 3,
+    "github": 3,
+    "idp": 4
+  },
+  "assets": 4,
+  "counts": {
+    "PASS": 16,
+    "FAIL": 5,
+    "UNKNOWN": 3
+  },
+  "rows": [
+    {
+      "provider": "aws",
+      "asset": "APP",
+      "account": "A1",
+      "subject": "U4",
+      "person": "P005",
+      "admin": true,
+      "checks": {
+        "owner_resolves": "PASS",
+        "employed": "PASS",
+        "directory_enabled": "PASS",
+        "admin_mfa": "PASS",
+        "separate_admins": "FAIL"
+      }
+    },
+    {
+      "provider": "aws",
+      "asset": "APP",
+      "account": "A2",
+      "subject": "U3",
+      "person": "P007",
+      "admin": false,
+      "checks": {
+        "owner_resolves": "PASS",
+        "employed": "PASS",
+        "directory_enabled": "PASS"
+      }
+    },
+    {
+      "provider": "aws",
+      "asset": "REPORTS",
+      "account": "A3",
+      "subject": "U9",
+      "person": null,
+      "admin": false,
+      "checks": {
+        "owner_resolves": "FAIL",
+        "employed": "UNKNOWN",
+        "directory_enabled": "UNKNOWN"
+      }
+    },
+    {
+      "provider": "github",
+      "asset": "APP",
+      "account": "A1",
+      "subject": "U1",
+      "person": "P005",
+      "admin": true,
+      "checks": {
+        "owner_resolves": "PASS",
+        "employed": "PASS",
+        "directory_enabled": "PASS",
+        "admin_mfa": "PASS",
+        "separate_admins": "FAIL"
+      }
+    },
+    {
+      "provider": "github",
+      "asset": "APP",
+      "account": "A2",
+      "subject": "U2",
+      "person": "P012",
+      "admin": false,
+      "checks": {
+        "owner_resolves": "PASS",
+        "employed": "FAIL",
+        "directory_enabled": "FAIL"
+      }
+    },
+    {
+      "provider": "github",
+      "asset": "DOCS",
+      "account": "A3",
+      "subject": "U3",
+      "person": "P007",
+      "admin": true,
+      "checks": {
+        "owner_resolves": "PASS",
+        "employed": "PASS",
+        "directory_enabled": "PASS",
+        "admin_mfa": "UNKNOWN",
+        "separate_admins": "PASS"
+      }
+    }
+  ]
+}

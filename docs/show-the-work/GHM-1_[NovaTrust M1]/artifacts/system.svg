@@ -1,0 +1,60 @@
+<svg width="476pt" height="131pt"
+ viewBox="0.00 0.00 476.44 131.44" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18.72 112.72)">
+<polygon fill="#f5f8fc" stroke="transparent" points="-18.72,18.72 -18.72,-112.72 457.72,-112.72 457.72,18.72 -18.72,18.72"/>
+
+<g id="node1" class="node">
+
+<path fill="#dceafa" stroke="#dceafa" stroke-width="1.2" d="M128,-94C128,-94 21,-94 21,-94 15,-94 9,-88 9,-82 9,-82 9,-69 9,-69 9,-63 15,-57 21,-57 21,-57 128,-57 128,-57 134,-57 140,-63 140,-69 140,-69 140,-82 140,-82 140,-88 134,-94 128,-94"/>
+<text text-anchor="middle" x="74.5" y="-71.8" font-family="DejaVu Sans" font-size="14.00" fill="#153752">Control catalog</text>
+</g>
+
+<g id="node3" class="node">
+
+<path fill="#123556" stroke="#123556" stroke-width="1.2" d="M272,-65C272,-65 198,-65 198,-65 192,-65 186,-59 186,-53 186,-53 186,-40 186,-40 186,-34 192,-28 198,-28 198,-28 272,-28 272,-28 278,-28 284,-34 284,-40 284,-40 284,-53 284,-53 284,-59 278,-65 272,-65"/>
+<text text-anchor="middle" x="235" y="-42.8" font-family="DejaVu Sans" font-size="14.00" fill="#ffffff">ITGC tests</text>
+</g>
+
+<g id="edge1" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M140.43,-63.62C153.03,-61.32 166.13,-58.92 178.4,-56.67"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="179.01,-59.23 185.92,-55.3 178.07,-54.06 179.01,-59.23"/>
+</g>
+
+<g id="node2" class="node">
+
+<path fill="#dceafa" stroke="#dceafa" stroke-width="1.2" d="M137,-37C137,-37 12,-37 12,-37 6,-37 0,-31 0,-25 0,-25 0,-12 0,-12 0,-6 6,0 12,0 12,0 137,0 137,0 143,0 149,-6 149,-12 149,-12 149,-25 149,-25 149,-31 143,-37 137,-37"/>
+<text text-anchor="middle" x="74.5" y="-14.8" font-family="DejaVu Sans" font-size="14.00" fill="#153752">Evidence receipts</text>
+</g>
+
+<g id="edge2" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M149.18,-31.52C159.01,-33.25 168.94,-35.01 178.39,-36.68"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="178,-39.27 185.85,-37.99 178.92,-34.1 178,-39.27"/>
+</g>
+
+<g id="node4" class="node">
+
+<path fill="#d3f3eb" stroke="#d3f3eb" stroke-width="1.2" d="M423,-94C423,-94 337,-94 337,-94 331,-94 325,-88 325,-82 325,-82 325,-69 325,-69 325,-63 331,-57 337,-57 337,-57 423,-57 423,-57 429,-57 435,-63 435,-69 435,-69 435,-82 435,-82 435,-88 429,-94 423,-94"/>
+<text text-anchor="middle" x="380" y="-71.8" font-family="DejaVu Sans" font-size="14.00" fill="#07564a">Findings log</text>
+</g>
+
+<g id="edge3" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M284.01,-56.24C294.69,-58.4 306.16,-60.73 317.3,-62.99"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="317.08,-65.62 324.95,-64.54 318.12,-60.48 317.08,-65.62"/>
+</g>
+
+<g id="node5" class="node">
+
+<path fill="#ffeac6" stroke="#ffeac6" stroke-width="1.2" d="M427,-37C427,-37 333,-37 333,-37 327,-37 321,-31 321,-25 321,-25 321,-12 321,-12 321,-6 327,0 333,0 333,0 427,0 427,0 433,0 439,-6 439,-12 439,-12 439,-25 439,-25 439,-31 433,-37 427,-37"/>
+<text text-anchor="middle" x="380" y="-14.8" font-family="DejaVu Sans" font-size="14.00" fill="#753f04">Retest queue</text>
+</g>
+
+<g id="edge4" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M284.01,-37.1C293.45,-35.25 303.51,-33.28 313.41,-31.34"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="314.09,-33.89 320.94,-29.87 313.08,-28.73 314.09,-33.89"/>
+</g>
+</g>
+</svg>
