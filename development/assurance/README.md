@@ -28,7 +28,9 @@ trailing LF. Only 15 controls are illustrated. This historical selection
 cannot demonstrate current baseline coverage or authorization.
 
 The offline [NIST OSCAL 1.1.3 SSP schema](https://github.com/usnistgov/OSCAL/releases/download/v1.1.3/oscal_ssp_schema.json)
-has trailing whitespace removed. Original SHA-256
+comes from the National Institute of Standards and Technology (NIST).
+On 24 December 2026 the project removed trailing whitespace from the schema.
+See the [full upstream notice](NIST-NOTICE.txt). Original SHA-256
 `da5f452b9e7bdf85246b79ed32475cd419321eb600e6928439ae67aef5a63e53`. See [NIST terms](https://github.com/usnistgov/OSCAL/blob/v1.1.3/LICENSE.md).
 The validator limits Unicode name categories to ASCII letters and digits
 in memory because Python regular expressions lack Unicode property escapes.
