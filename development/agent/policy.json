@@ -1,0 +1,6 @@
+{
+  "revision": "SYS008-DRAFT-1",
+  "tools": {"read_excerpt": "ALLOW", "queue_draft": "REQUIRE_APPROVAL"},
+  "reviewers": ["P016"],
+  "ttl_seconds": 120
+}

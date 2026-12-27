@@ -1,0 +1,25 @@
+{
+  "M16": {
+    "profile": "aws-exercise", "edition": "v1",
+    "assets": {
+      "AWS01": {"kind": "compute", "owner": "P002", "system": "SYS003"},
+      "AWS02": {"kind": "compute", "owner": "P002", "system": "SYS003"}
+    },
+    "rules": {
+      "PATCH": {"severity": "high", "action": "Review missing update and obtain change approval before retest."},
+      "SUPPORT": {"severity": "moderate", "action": "Check support dates and plan migration to a supported release."}
+    }
+  },
+  "M21": {
+    "profile": "linux-exercise", "edition": "v1",
+    "assets": {
+      "LAB01": {"kind": "guest", "owner": "P003", "system": "SYS004"}
+    },
+    "rules": {
+      "AUDIT": {"severity": "high", "action": "Propose enabling audit collection and verify event continuity."},
+      "IDLE": {"severity": "moderate", "action": "Review session timeout against the approved interval."},
+      "CLOCK": {"severity": "low", "action": "Check the time source and confirm synchronization."},
+      "ARCHIVE": {"severity": "moderate", "action": "Reconcile the retention window with archive policy."}
+    }
+  }
+}
