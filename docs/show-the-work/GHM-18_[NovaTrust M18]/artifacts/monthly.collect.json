@@ -1,0 +1,90 @@
+[
+  {
+    "synthetic": true,
+    "period": "2026-12",
+    "tasks": [
+      {
+        "control": "CTL01",
+        "evidence": "E11",
+        "result": "FAIL",
+        "name": "CTL01_2026-12-15_E11.json",
+        "expected_sha256": "434cf1a98672449ea5645e8a230fc14674656f4296ffb235a86370b967fa4f48",
+        "state": "FILED"
+      },
+      {
+        "control": "CTL03",
+        "evidence": "E13",
+        "result": "PASS",
+        "name": "CTL03_2026-12-15_E13.json",
+        "expected_sha256": "6a479eb8abcb51e7f6fab6abbc1193cc5efe003bf9fe2202f273dc01c24ee35a",
+        "state": "FILED"
+      },
+      {
+        "control": "CTL05",
+        "evidence": "E15",
+        "result": "PASS",
+        "name": "CTL05_2026-12-15_E15.json",
+        "expected_sha256": "67085793f7c017901a8c0959c4b9764586f0ed9b591e9691b440968c293dc5b4",
+        "state": "FILED"
+      },
+      {
+        "control": "CTL09",
+        "evidence": "E19",
+        "result": "PASS",
+        "name": "CTL09_2026-12-15_E19.json",
+        "expected_sha256": "3d5f1fd67cf25a21b395b9fa0040da2ffab8b09cad45faa7aca9b6f04ee3000b",
+        "state": "FILED"
+      },
+      {
+        "control": "CTL10",
+        "evidence": "E20",
+        "result": "UNKNOWN",
+        "state": "MISSING"
+      }
+    ]
+  },
+  {
+    "synthetic": true,
+    "period": "2026-12",
+    "tasks": [
+      {
+        "control": "CTL01",
+        "evidence": "E11",
+        "result": "FAIL",
+        "name": "CTL01_2026-12-15_E11.json",
+        "expected_sha256": "434cf1a98672449ea5645e8a230fc14674656f4296ffb235a86370b967fa4f48",
+        "state": "UNCHANGED"
+      },
+      {
+        "control": "CTL03",
+        "evidence": "E13",
+        "result": "PASS",
+        "name": "CTL03_2026-12-15_E13.json",
+        "expected_sha256": "6a479eb8abcb51e7f6fab6abbc1193cc5efe003bf9fe2202f273dc01c24ee35a",
+        "state": "UNCHANGED"
+      },
+      {
+        "control": "CTL05",
+        "evidence": "E15",
+        "result": "PASS",
+        "name": "CTL05_2026-12-15_E15.json",
+        "expected_sha256": "67085793f7c017901a8c0959c4b9764586f0ed9b591e9691b440968c293dc5b4",
+        "state": "UNCHANGED"
+      },
+      {
+        "control": "CTL09",
+        "evidence": "E19",
+        "result": "PASS",
+        "name": "CTL09_2026-12-15_E19.json",
+        "expected_sha256": "3d5f1fd67cf25a21b395b9fa0040da2ffab8b09cad45faa7aca9b6f04ee3000b",
+        "state": "UNCHANGED"
+      },
+      {
+        "control": "CTL10",
+        "evidence": "E20",
+        "result": "UNKNOWN",
+        "state": "MISSING"
+      }
+    ]
+  }
+]

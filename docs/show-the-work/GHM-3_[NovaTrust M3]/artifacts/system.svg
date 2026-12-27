@@ -1,0 +1,60 @@
+<svg width="544pt" height="131pt"
+ viewBox="0.00 0.00 544.44 131.44" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18.72 112.72)">
+<polygon fill="#f5f8fc" stroke="transparent" points="-18.72,18.72 -18.72,-112.72 525.72,-112.72 525.72,18.72 -18.72,18.72"/>
+
+<g id="node1" class="node">
+
+<path fill="#dceafa" stroke="#dceafa" stroke-width="1.2" d="M107.5,-94C107.5,-94 39.5,-94 39.5,-94 33.5,-94 27.5,-88 27.5,-82 27.5,-82 27.5,-69 27.5,-69 27.5,-63 33.5,-57 39.5,-57 39.5,-57 107.5,-57 107.5,-57 113.5,-57 119.5,-63 119.5,-69 119.5,-69 119.5,-82 119.5,-82 119.5,-88 113.5,-94 107.5,-94"/>
+<text text-anchor="middle" x="73.5" y="-71.8" font-family="DejaVu Sans" font-size="14.00" fill="#153752">HR roster</text>
+</g>
+
+<g id="node3" class="node">
+
+<path fill="#123556" stroke="#123556" stroke-width="1.2" d="M317,-65C317,-65 196,-65 196,-65 190,-65 184,-59 184,-53 184,-53 184,-40 184,-40 184,-34 190,-28 196,-28 196,-28 317,-28 317,-28 323,-28 329,-34 329,-40 329,-40 329,-53 329,-53 329,-59 323,-65 317,-65"/>
+<text text-anchor="middle" x="256.5" y="-42.8" font-family="DejaVu Sans" font-size="14.00" fill="#ffffff">Person + system</text>
+</g>
+
+<g id="edge1" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M119.71,-68.26C136.81,-65.52 156.82,-62.31 176.14,-59.22"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="176.8,-61.77 183.79,-57.99 175.97,-56.58 176.8,-61.77"/>
+</g>
+
+<g id="node2" class="node">
+
+<path fill="#dceafa" stroke="#dceafa" stroke-width="1.2" d="M135,-37C135,-37 12,-37 12,-37 6,-37 0,-31 0,-25 0,-25 0,-12 0,-12 0,-6 6,0 12,0 12,0 135,0 135,0 141,0 147,-6 147,-12 147,-12 147,-25 147,-25 147,-31 141,-37 135,-37"/>
+<text text-anchor="middle" x="73.5" y="-14.8" font-family="DejaVu Sans" font-size="14.00" fill="#153752">Directory exports</text>
+</g>
+
+<g id="edge2" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M147.08,-29.73C156.62,-31.2 166.44,-32.72 176.1,-34.22"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="175.98,-36.85 183.79,-35.41 176.78,-31.67 175.98,-36.85"/>
+</g>
+
+<g id="node4" class="node">
+
+<path fill="#d3f3eb" stroke="#d3f3eb" stroke-width="1.2" d="M495,-94C495,-94 378,-94 378,-94 372,-94 366,-88 366,-82 366,-82 366,-69 366,-69 366,-63 372,-57 378,-57 378,-57 495,-57 495,-57 501,-57 507,-63 507,-69 507,-69 507,-82 507,-82 507,-88 501,-94 495,-94"/>
+<text text-anchor="middle" x="436.5" y="-71.8" font-family="DejaVu Sans" font-size="14.00" fill="#07564a">Exception report</text>
+</g>
+
+<g id="edge3" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M329.13,-58.17C338.66,-59.72 348.46,-61.32 358.08,-62.89"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="357.93,-65.52 365.75,-64.14 358.77,-60.34 357.93,-65.52"/>
+</g>
+
+<g id="node5" class="node">
+
+<path fill="#ffeac6" stroke="#ffeac6" stroke-width="1.2" d="M489,-37C489,-37 384,-37 384,-37 378,-37 372,-31 372,-25 372,-25 372,-12 372,-12 372,-6 378,0 384,0 384,0 489,0 489,0 495,0 501,-6 501,-12 501,-12 501,-25 501,-25 501,-31 495,-37 489,-37"/>
+<text text-anchor="middle" x="436.5" y="-14.8" font-family="DejaVu Sans" font-size="14.00" fill="#753f04">Owner sign&#45;off</text>
+</g>
+
+<g id="edge4" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M329.13,-35.23C340.7,-33.41 352.68,-31.53 364.24,-29.71"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="364.77,-32.28 371.77,-28.53 363.95,-27.1 364.77,-32.28"/>
+</g>
+</g>
+</svg>
