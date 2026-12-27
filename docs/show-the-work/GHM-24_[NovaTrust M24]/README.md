@@ -27,6 +27,7 @@ I linked the SYS008 staff drafting use case to five control proposals, impact as
 **How to check it.** The linked revision predates local corrections. To replay the public subset in a fresh Python 3.12 environment at the repository root, use the commands below. Exact reproduction of the local outputs requires the corrected revision and fresh CI.
 
 ```sh
+git fetch origin refs/pull/33/head
 git checkout --detach 0694bc5d241404196c15ab7c7239a16cbbf3d467
 python -m pip install -r requirements-ci.txt
 python -m pip install --no-build-isolation .
