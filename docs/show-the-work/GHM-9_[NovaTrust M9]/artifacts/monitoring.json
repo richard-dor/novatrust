@@ -1,0 +1,86 @@
+{
+  "snapshot": {
+    "report": {
+      "synthetic": true,
+      "observed": "2026-12-15T00:00:00+00:00",
+      "asset": "arn:aws:s3:::orion-example",
+      "facts_sha256": "d6ae978ab6fd597736a656f48df140d71dfd2f9e704acbf9d4f3ba31d9074fbf",
+      "scanner_sha256": "1d1d5547e9c33aa201b1ddff46e8741cd3881260767239a63aac0f48b0296c63",
+      "checks": [
+        {
+          "rule": "CTL04",
+          "candidate": "CC6.6",
+          "result": "FAIL"
+        },
+        {
+          "rule": "encryption",
+          "candidate": "CC6.1",
+          "result": "PASS"
+        },
+        {
+          "rule": "tls_required",
+          "candidate": "CC6.7",
+          "result": "PASS"
+        },
+        {
+          "rule": "access_logging",
+          "candidate": "CC7.2",
+          "result": "PASS"
+        },
+        {
+          "rule": "versioning",
+          "candidate": "CC7.5",
+          "result": "PASS"
+        },
+        {
+          "rule": "log_retention_days",
+          "candidate": "CC7.2",
+          "result": "FAIL"
+        },
+        {
+          "rule": "replication",
+          "candidate": "CC7.5",
+          "result": "PASS"
+        },
+        {
+          "rule": "last_restore_age_days",
+          "candidate": "CC7.5",
+          "result": "UNKNOWN"
+        },
+        {
+          "rule": "policy_review_age_days",
+          "candidate": "CC6.1",
+          "result": "PASS"
+        },
+        {
+          "rule": "delete_protection",
+          "candidate": "CC6.1",
+          "result": "FAIL"
+        }
+      ]
+    },
+    "sha256": "6b6f83035f7d84ebdc156454d95d01ed267541289377e1d5495e5ebc90a76ad6"
+  },
+  "synthetic_days": {
+    "2026-12-02": null,
+    "2026-12-03": null,
+    "2026-12-04": null,
+    "2026-12-05": null,
+    "2026-12-06": null,
+    "2026-12-07": null,
+    "2026-12-08": null,
+    "2026-12-09": null,
+    "2026-12-10": null,
+    "2026-12-11": null,
+    "2026-12-12": null,
+    "2026-12-13": null,
+    "2026-12-14": null,
+    "2026-12-15": "6b6f83035f7d84ebdc156454d95d01ed267541289377e1d5495e5ebc90a76ad6"
+  },
+  "hypothetical_tls_sequence": [
+    "PASS",
+    "FAIL",
+    "PASS"
+  ],
+  "live_days": 0
+}

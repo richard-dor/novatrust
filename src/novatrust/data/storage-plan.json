@@ -1,0 +1,7 @@
+{
+  "asset": "SYS004",
+  "resource": "aws_s3_bucket.archive",
+  "private": false,
+  "encrypted": true,
+  "logging": true
+}

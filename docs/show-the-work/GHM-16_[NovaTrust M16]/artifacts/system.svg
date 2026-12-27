@@ -1,0 +1,60 @@
+<svg width="495pt" height="131pt"
+ viewBox="0.00 0.00 495.44 131.44" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18.72 112.72)">
+<polygon fill="#f5f8fc" stroke="transparent" points="-18.72,18.72 -18.72,-112.72 476.72,-112.72 476.72,18.72 -18.72,18.72"/>
+
+<g id="node1" class="node">
+
+<path fill="#dceafa" stroke="#dceafa" stroke-width="1.2" d="M118,-94C118,-94 12,-94 12,-94 6,-94 0,-88 0,-82 0,-82 0,-69 0,-69 0,-63 6,-57 12,-57 12,-57 118,-57 118,-57 124,-57 130,-63 130,-69 130,-69 130,-82 130,-82 130,-88 124,-94 118,-94"/>
+<text text-anchor="middle" x="65" y="-71.8" font-family="DejaVu Sans" font-size="14.00" fill="#153752">Baseline · 50%</text>
+</g>
+
+<g id="node3" class="node">
+
+<path fill="#123556" stroke="#123556" stroke-width="1.2" d="M268,-65C268,-65 179,-65 179,-65 173,-65 167,-59 167,-53 167,-53 167,-40 167,-40 167,-34 173,-28 179,-28 179,-28 268,-28 268,-28 274,-28 280,-34 280,-40 280,-40 280,-53 280,-53 280,-59 274,-65 268,-65"/>
+<text text-anchor="middle" x="223.5" y="-42.8" font-family="DejaVu Sans" font-size="14.00" fill="#ffffff">Asset + rule</text>
+</g>
+
+<g id="edge1" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M130.11,-63.62C139.7,-61.84 149.58,-60.01 159.16,-58.24"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="159.86,-60.78 166.76,-56.83 158.91,-55.61 159.86,-60.78"/>
+</g>
+
+<g id="node2" class="node">
+
+<path fill="#dceafa" stroke="#dceafa" stroke-width="1.2" d="M110.5,-37C110.5,-37 19.5,-37 19.5,-37 13.5,-37 7.5,-31 7.5,-25 7.5,-25 7.5,-12 7.5,-12 7.5,-6 13.5,0 19.5,0 19.5,0 110.5,0 110.5,0 116.5,0 122.5,-6 122.5,-12 122.5,-12 122.5,-25 122.5,-25 122.5,-31 116.5,-37 110.5,-37"/>
+<text text-anchor="middle" x="65" y="-14.8" font-family="DejaVu Sans" font-size="14.00" fill="#153752">Retest · 50%</text>
+</g>
+
+<g id="edge2" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M122.5,-28.61C134.46,-30.75 147.16,-33.02 159.36,-35.2"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="159.02,-37.81 166.87,-36.55 159.95,-32.64 159.02,-37.81"/>
+</g>
+
+<g id="node4" class="node">
+
+<path fill="#d3f3eb" stroke="#d3f3eb" stroke-width="1.2" d="M442.5,-94C442.5,-94 332.5,-94 332.5,-94 326.5,-94 320.5,-88 320.5,-82 320.5,-82 320.5,-69 320.5,-69 320.5,-63 326.5,-57 332.5,-57 332.5,-57 442.5,-57 442.5,-57 448.5,-57 454.5,-63 454.5,-69 454.5,-69 454.5,-82 454.5,-82 454.5,-88 448.5,-94 442.5,-94"/>
+<text text-anchor="middle" x="387.5" y="-71.8" font-family="DejaVu Sans" font-size="14.00" fill="#07564a">AWS01 · closed</text>
+</g>
+
+<g id="edge3" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M280.25,-56.48C290.74,-58.36 301.85,-60.35 312.78,-62.3"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="312.47,-64.91 320.31,-63.65 313.39,-59.75 312.47,-64.91"/>
+</g>
+
+<g id="node5" class="node">
+
+<path fill="#ffeac6" stroke="#ffeac6" stroke-width="1.2" d="M446,-37C446,-37 329,-37 329,-37 323,-37 317,-31 317,-25 317,-25 317,-12 317,-12 317,-6 323,0 329,0 329,0 446,0 446,0 452,0 458,-6 458,-12 458,-12 458,-25 458,-25 458,-31 452,-37 446,-37"/>
+<text text-anchor="middle" x="387.5" y="-14.8" font-family="DejaVu Sans" font-size="14.00" fill="#753f04">AWS02 · opened</text>
+</g>
+
+<g id="edge4" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M280.25,-36.86C289.66,-35.24 299.57,-33.52 309.41,-31.82"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="309.96,-34.39 316.91,-30.53 309.07,-29.22 309.96,-34.39"/>
+</g>
+</g>
+</svg>

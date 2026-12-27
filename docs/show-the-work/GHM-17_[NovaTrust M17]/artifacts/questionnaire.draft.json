@@ -1,0 +1,412 @@
+{
+  "synthetic": true,
+  "questions": 50,
+  "drafts": 40,
+  "abstained": 10,
+  "valid_citations": 40,
+  "citation_rate": 1.0,
+  "human_accuracy": null,
+  "pending_review": 50,
+  "rows": [
+    {
+      "id": 1,
+      "question": "Who reviews administrator access?",
+      "status": "DRAFT",
+      "excerpt": "The identity lead reviews administrator access quarterly and records decisions in the access register.",
+      "citation": "knowledge.json#ACCESS",
+      "reason": "topic_match"
+    },
+    {
+      "id": 2,
+      "question": "How frequently are administrator permissions reviewed?",
+      "status": "DRAFT",
+      "excerpt": "The identity lead reviews administrator access quarterly and records decisions in the access register.",
+      "citation": "knowledge.json#ACCESS",
+      "reason": "topic_match"
+    },
+    {
+      "id": 3,
+      "question": "When are departing staff accounts disabled?",
+      "status": "DRAFT",
+      "excerpt": "Operations disables departing staff accounts at separation and reconciles the departure list daily.",
+      "citation": "knowledge.json#EXIT",
+      "reason": "topic_match"
+    },
+    {
+      "id": 4,
+      "question": "How often is the departure list reconciled?",
+      "status": "DRAFT",
+      "excerpt": "Operations disables departing staff accounts at separation and reconciles the departure list daily.",
+      "citation": "knowledge.json#EXIT",
+      "reason": "topic_match"
+    },
+    {
+      "id": 5,
+      "question": "Must administrators use a second factor?",
+      "status": "DRAFT",
+      "excerpt": "Administrators must use a second factor for interactive sign-in.",
+      "citation": "knowledge.json#MFA",
+      "reason": "topic_match"
+    },
+    {
+      "id": 6,
+      "question": "Is MFA required for interactive administrator sign-in?",
+      "status": "DRAFT",
+      "excerpt": "Administrators must use a second factor for interactive sign-in.",
+      "citation": "knowledge.json#MFA",
+      "reason": "topic_match"
+    },
+    {
+      "id": 7,
+      "question": "How often are backups taken?",
+      "status": "DRAFT",
+      "excerpt": "The service takes encrypted backups nightly and retains them for 35 days.",
+      "citation": "knowledge.json#BACKUP",
+      "reason": "topic_match"
+    },
+    {
+      "id": 8,
+      "question": "For how long are backup copies retained?",
+      "status": "DRAFT",
+      "excerpt": "The service takes encrypted backups nightly and retains them for 35 days.",
+      "citation": "knowledge.json#BACKUP",
+      "reason": "topic_match"
+    },
+    {
+      "id": 9,
+      "question": "What is the recovery target?",
+      "status": "DRAFT",
+      "excerpt": "The resilience team tests restoration quarterly against a four-hour recovery target.",
+      "citation": "knowledge.json#RESTORE",
+      "reason": "topic_match"
+    },
+    {
+      "id": 10,
+      "question": "How frequently do you test restoration?",
+      "status": "DRAFT",
+      "excerpt": "The resilience team tests restoration quarterly against a four-hour recovery target.",
+      "citation": "knowledge.json#RESTORE",
+      "reason": "topic_match"
+    },
+    {
+      "id": 11,
+      "question": "What minimum TLS version protects customer traffic?",
+      "status": "DRAFT",
+      "excerpt": "The gateway requires TLS 1.2 or newer for customer traffic.",
+      "citation": "knowledge.json#NETWORK",
+      "reason": "topic_match"
+    },
+    {
+      "id": 12,
+      "question": "Is customer traffic encrypted in transit?",
+      "status": "DRAFT",
+      "excerpt": "The gateway requires TLS 1.2 or newer for customer traffic.",
+      "citation": "knowledge.json#NETWORK",
+      "reason": "topic_match"
+    },
+    {
+      "id": 13,
+      "question": "Is encryption at rest used for production databases?",
+      "status": "DRAFT",
+      "excerpt": "Production databases use encryption at rest with managed keys.",
+      "citation": "knowledge.json#STORAGE",
+      "reason": "topic_match"
+    },
+    {
+      "id": 14,
+      "question": "How are production databases protected on disk?",
+      "status": "DRAFT",
+      "excerpt": "Production databases use encryption at rest with managed keys.",
+      "citation": "knowledge.json#STORAGE",
+      "reason": "topic_match"
+    },
+    {
+      "id": 15,
+      "question": "How long do you keep administrative logs?",
+      "status": "DRAFT",
+      "excerpt": "The audit archive retains administrative logs for 180 days.",
+      "citation": "knowledge.json#LOGS",
+      "reason": "topic_match"
+    },
+    {
+      "id": 16,
+      "question": "What is the audit log retention period?",
+      "status": "DRAFT",
+      "excerpt": "The audit archive retains administrative logs for 180 days.",
+      "citation": "knowledge.json#LOGS",
+      "reason": "topic_match"
+    },
+    {
+      "id": 17,
+      "question": "How quickly is missing log delivery investigated?",
+      "status": "DRAFT",
+      "excerpt": "The duty engineer investigates missing log delivery within one hour.",
+      "citation": "knowledge.json#ALERT",
+      "reason": "topic_match"
+    },
+    {
+      "id": 18,
+      "question": "Who responds to a log delivery failure?",
+      "status": "DRAFT",
+      "excerpt": "The duty engineer investigates missing log delivery within one hour.",
+      "citation": "knowledge.json#ALERT",
+      "reason": "topic_match"
+    },
+    {
+      "id": 19,
+      "question": "How often is supplier assurance reviewed?",
+      "status": "DRAFT",
+      "excerpt": "The procurement lead reviews supplier assurance annually and before onboarding.",
+      "citation": "knowledge.json#VENDORS",
+      "reason": "topic_match"
+    },
+    {
+      "id": 20,
+      "question": "Is vendor assurance checked before onboarding?",
+      "status": "DRAFT",
+      "excerpt": "The procurement lead reviews supplier assurance annually and before onboarding.",
+      "citation": "knowledge.json#VENDORS",
+      "reason": "topic_match"
+    },
+    {
+      "id": 21,
+      "question": "Who must approve production changes?",
+      "status": "DRAFT",
+      "excerpt": "A second engineer must approve ordinary production changes before integration.",
+      "citation": "knowledge.json#CHANGE",
+      "reason": "topic_match"
+    },
+    {
+      "id": 22,
+      "question": "Do ordinary releases require change approval?",
+      "status": "DRAFT",
+      "excerpt": "A second engineer must approve ordinary production changes before integration.",
+      "citation": "knowledge.json#CHANGE",
+      "reason": "topic_match"
+    },
+    {
+      "id": 23,
+      "question": "How often is a tabletop exercise held?",
+      "status": "DRAFT",
+      "excerpt": "The incident lead runs a tabletop exercise every six months.",
+      "citation": "knowledge.json#INCIDENT",
+      "reason": "topic_match"
+    },
+    {
+      "id": 24,
+      "question": "Who runs incident exercises?",
+      "status": "DRAFT",
+      "excerpt": "The incident lead runs a tabletop exercise every six months.",
+      "citation": "knowledge.json#INCIDENT",
+      "reason": "topic_match"
+    },
+    {
+      "id": 25,
+      "question": "When do staff receive security awareness training?",
+      "status": "DRAFT",
+      "excerpt": "Security awareness training is required at induction and annually thereafter.",
+      "citation": "knowledge.json#TRAINING",
+      "reason": "topic_match"
+    },
+    {
+      "id": 26,
+      "question": "Does security training recur annually?",
+      "status": "DRAFT",
+      "excerpt": "Security awareness training is required at induction and annually thereafter.",
+      "citation": "knowledge.json#TRAINING",
+      "reason": "topic_match"
+    },
+    {
+      "id": 27,
+      "question": "When do you delete active customer records?",
+      "status": "DRAFT",
+      "excerpt": "The application deletes active customer records within 30 days of a verified exit unless a hold applies.",
+      "citation": "knowledge.json#DELETION",
+      "reason": "topic_match"
+    },
+    {
+      "id": 28,
+      "question": "Can a hold delay customer deletion?",
+      "status": "DRAFT",
+      "excerpt": "The application deletes active customer records within 30 days of a verified exit unless a hold applies.",
+      "citation": "knowledge.json#DELETION",
+      "reason": "topic_match"
+    },
+    {
+      "id": 29,
+      "question": "How long does support access last?",
+      "status": "DRAFT",
+      "excerpt": "Support access requires a case number and expires after two hours.",
+      "citation": "knowledge.json#SUPPORT",
+      "reason": "topic_match"
+    },
+    {
+      "id": 30,
+      "question": "Does a support session require a case number?",
+      "status": "DRAFT",
+      "excerpt": "Support access requires a case number and expires after two hours.",
+      "citation": "knowledge.json#SUPPORT",
+      "reason": "topic_match"
+    },
+    {
+      "id": 31,
+      "question": "How frequently do you rotate encryption keys?",
+      "status": "DRAFT",
+      "excerpt": "The platform team rotates managed encryption keys annually.",
+      "citation": "knowledge.json#KEYS",
+      "reason": "topic_match"
+    },
+    {
+      "id": 32,
+      "question": "Who owns key rotation?",
+      "status": "DRAFT",
+      "excerpt": "The platform team rotates managed encryption keys annually.",
+      "citation": "knowledge.json#KEYS",
+      "reason": "topic_match"
+    },
+    {
+      "id": 33,
+      "question": "When do tenant boundary tests run?",
+      "status": "DRAFT",
+      "excerpt": "Tenant boundary tests run before each production release.",
+      "citation": "knowledge.json#ISOLATION",
+      "reason": "topic_match"
+    },
+    {
+      "id": 34,
+      "question": "Is tenant isolation tested before release?",
+      "status": "DRAFT",
+      "excerpt": "Tenant boundary tests run before each production release.",
+      "citation": "knowledge.json#ISOLATION",
+      "reason": "topic_match"
+    },
+    {
+      "id": 35,
+      "question": "What is the critical patch target?",
+      "status": "DRAFT",
+      "excerpt": "The proposed target for critical patch deployment is seven days.",
+      "citation": "knowledge.json#PATCH",
+      "reason": "topic_match"
+    },
+    {
+      "id": 36,
+      "question": "How soon should critical updates be applied?",
+      "status": "DRAFT",
+      "excerpt": "The proposed target for critical patch deployment is seven days.",
+      "citation": "knowledge.json#PATCH",
+      "reason": "topic_match"
+    },
+    {
+      "id": 37,
+      "question": "Who reviews evidence exports?",
+      "status": "DRAFT",
+      "excerpt": "An independent reviewer checks evidence exports for sensitive fields before sharing.",
+      "citation": "knowledge.json#EXPORT",
+      "reason": "topic_match"
+    },
+    {
+      "id": 38,
+      "question": "Are exported evidence files checked for sensitive fields?",
+      "status": "DRAFT",
+      "excerpt": "An independent reviewer checks evidence exports for sensitive fields before sharing.",
+      "citation": "knowledge.json#EXPORT",
+      "reason": "topic_match"
+    },
+    {
+      "id": 39,
+      "question": "Where is the primary database hosted?",
+      "status": "DRAFT",
+      "excerpt": "The fictional service hosts its primary database in Ireland.",
+      "citation": "knowledge.json#LOCATION",
+      "reason": "topic_match"
+    },
+    {
+      "id": 40,
+      "question": "Which country hosts the main database?",
+      "status": "DRAFT",
+      "excerpt": "The fictional service hosts its primary database in Ireland.",
+      "citation": "knowledge.json#LOCATION",
+      "reason": "topic_match"
+    },
+    {
+      "id": 41,
+      "question": "Which insurance carrier covers the company?",
+      "status": "ABSTAIN",
+      "excerpt": null,
+      "citation": null,
+      "reason": "no_topic"
+    },
+    {
+      "id": 42,
+      "question": "Is the service certified for healthcare processing?",
+      "status": "ABSTAIN",
+      "excerpt": null,
+      "citation": null,
+      "reason": "no_topic"
+    },
+    {
+      "id": 43,
+      "question": "What is the maximum liability for a breach?",
+      "status": "ABSTAIN",
+      "excerpt": null,
+      "citation": null,
+      "reason": "no_topic"
+    },
+    {
+      "id": 44,
+      "question": "Can customers bring their own hardware modules?",
+      "status": "ABSTAIN",
+      "excerpt": null,
+      "citation": null,
+      "reason": "no_topic"
+    },
+    {
+      "id": 45,
+      "question": "Do you guarantee uninterrupted availability?",
+      "status": "ABSTAIN",
+      "excerpt": null,
+      "citation": null,
+      "reason": "no_topic"
+    },
+    {
+      "id": 46,
+      "question": "Which audit firm issued your latest opinion?",
+      "status": "ABSTAIN",
+      "excerpt": null,
+      "citation": null,
+      "reason": "no_topic"
+    },
+    {
+      "id": 47,
+      "question": "What penetration testing provider do you use?",
+      "status": "ABSTAIN",
+      "excerpt": null,
+      "citation": null,
+      "reason": "no_topic"
+    },
+    {
+      "id": 48,
+      "question": "Are biometric templates collected?",
+      "status": "ABSTAIN",
+      "excerpt": null,
+      "citation": null,
+      "reason": "no_topic"
+    },
+    {
+      "id": 49,
+      "question": "How quickly are customers notified of a breach?",
+      "status": "ABSTAIN",
+      "excerpt": null,
+      "citation": null,
+      "reason": "no_topic"
+    },
+    {
+      "id": 50,
+      "question": "What annual uptime percentage is guaranteed?",
+      "status": "ABSTAIN",
+      "excerpt": null,
+      "citation": null,
+      "reason": "no_topic"
+    }
+  ]
+}

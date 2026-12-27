@@ -1,0 +1,72 @@
+<svg width="530pt" height="188pt"
+ viewBox="0.00 0.00 530.44 188.44" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18.72 169.72)">
+<polygon fill="#f5f8fc" stroke="transparent" points="-18.72,18.72 -18.72,-169.72 511.72,-169.72 511.72,18.72 -18.72,18.72"/>
+
+<g id="node1" class="node">
+
+<path fill="#dceafa" stroke="#dceafa" stroke-width="1.2" d="M118,-123C118,-123 12,-123 12,-123 6,-123 0,-117 0,-111 0,-111 0,-98 0,-98 0,-92 6,-86 12,-86 12,-86 118,-86 118,-86 124,-86 130,-92 130,-98 130,-98 130,-111 130,-111 130,-117 124,-123 118,-123"/>
+<text text-anchor="middle" x="65" y="-100.8" font-family="DejaVu Sans" font-size="14.00" fill="#153752">Baseline · 25%</text>
+</g>
+
+<g id="node3" class="node">
+
+<path fill="#123556" stroke="#123556" stroke-width="1.2" d="M297,-94C297,-94 179,-94 179,-94 173,-94 167,-88 167,-82 167,-82 167,-69 167,-69 167,-63 173,-57 179,-57 179,-57 297,-57 297,-57 303,-57 309,-63 309,-69 309,-69 309,-82 309,-82 309,-88 303,-94 297,-94"/>
+<text text-anchor="middle" x="238" y="-71.8" font-family="DejaVu Sans" font-size="14.00" fill="#ffffff">Rule comparison</text>
+</g>
+
+<g id="edge1" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M130.16,-93.62C139.68,-92.01 149.57,-90.33 159.32,-88.67"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="159.79,-91.26 166.75,-87.41 158.91,-86.08 159.79,-91.26"/>
+</g>
+
+<g id="node2" class="node">
+
+<path fill="#dceafa" stroke="#dceafa" stroke-width="1.2" d="M110.5,-66C110.5,-66 19.5,-66 19.5,-66 13.5,-66 7.5,-60 7.5,-54 7.5,-54 7.5,-41 7.5,-41 7.5,-35 13.5,-29 19.5,-29 19.5,-29 110.5,-29 110.5,-29 116.5,-29 122.5,-35 122.5,-41 122.5,-41 122.5,-54 122.5,-54 122.5,-60 116.5,-66 110.5,-66"/>
+<text text-anchor="middle" x="65" y="-43.8" font-family="DejaVu Sans" font-size="14.00" fill="#153752">Retest · 50%</text>
+</g>
+
+<g id="edge2" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M122.94,-56.82C134.61,-58.73 147.07,-60.78 159.33,-62.78"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="159.09,-65.4 166.92,-64.02 159.94,-60.22 159.09,-65.4"/>
+</g>
+
+<g id="node4" class="node">
+
+<path fill="#d3f3eb" stroke="#d3f3eb" stroke-width="1.2" d="M471.5,-151C471.5,-151 367.5,-151 367.5,-151 361.5,-151 355.5,-145 355.5,-139 355.5,-139 355.5,-126 355.5,-126 355.5,-120 361.5,-114 367.5,-114 367.5,-114 471.5,-114 471.5,-114 477.5,-114 483.5,-120 483.5,-126 483.5,-126 483.5,-139 483.5,-139 483.5,-145 477.5,-151 471.5,-151"/>
+<text text-anchor="middle" x="419.5" y="-128.8" font-family="DejaVu Sans" font-size="14.00" fill="#07564a">AUDIT · closed</text>
+</g>
+
+<g id="edge3" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M297.28,-94.01C315.08,-99.66 334.78,-105.91 353.02,-111.71"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="352.26,-114.22 360.21,-113.99 353.85,-109.22 352.26,-114.22"/>
+</g>
+
+<g id="node5" class="node">
+
+<path fill="#ffeac6" stroke="#ffeac6" stroke-width="1.2" d="M460.5,-94C460.5,-94 378.5,-94 378.5,-94 372.5,-94 366.5,-88 366.5,-82 366.5,-82 366.5,-69 366.5,-69 366.5,-63 372.5,-57 378.5,-57 378.5,-57 460.5,-57 460.5,-57 466.5,-57 472.5,-63 472.5,-69 472.5,-69 472.5,-82 472.5,-82 472.5,-88 466.5,-94 460.5,-94"/>
+<text text-anchor="middle" x="419.5" y="-71.8" font-family="DejaVu Sans" font-size="14.00" fill="#753f04">IDLE · open</text>
+</g>
+
+<g id="edge4" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M309.17,-75.5C325.56,-75.5 342.87,-75.5 358.76,-75.5"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="358.94,-78.13 366.44,-75.5 358.94,-72.88 358.94,-78.13"/>
+</g>
+
+<g id="node6" class="node">
+
+<path fill="#ffeac6" stroke="#ffeac6" stroke-width="1.2" d="M481,-37C481,-37 358,-37 358,-37 352,-37 346,-31 346,-25 346,-25 346,-12 346,-12 346,-6 352,0 358,0 358,0 481,0 481,0 487,0 493,-6 493,-12 493,-12 493,-25 493,-25 493,-31 487,-37 481,-37"/>
+<text text-anchor="middle" x="419.5" y="-14.8" font-family="DejaVu Sans" font-size="14.00" fill="#753f04">ARCHIVE · review</text>
+</g>
+
+<g id="edge5" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M297.28,-56.99C315.08,-51.34 334.78,-45.09 353.02,-39.29"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="353.85,-41.78 360.21,-37.01 352.26,-36.78 353.85,-41.78"/>
+</g>
+</g>
+</svg>

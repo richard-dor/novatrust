@@ -1,0 +1,570 @@
+{
+  "version": "1.0",
+  "blueprint": "1.2",
+  "synthetic": true,
+  "sources": [
+    {
+      "id": "SYS008-DRAFT",
+      "revision": 1,
+      "lifecycle": "draft",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Orion fictional support exercise v1",
+      "publisher": "Orion Dynamics",
+      "edition": "1",
+      "title": "Proposed support drafting safeguards",
+      "url": "https://orion.example/support/drafts",
+      "kind": "fictional",
+      "retrieved": "2026-12-25",
+      "acquired": false,
+      "sha256": null
+    }
+  ],
+  "requirements": [
+    {
+      "id": "SYS008-DRAFT-C01-REQ",
+      "revision": 1,
+      "lifecycle": "draft",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Orion fictional support exercise v1",
+      "source": "SYS008-DRAFT@1",
+      "native": "SYS008-DRAFT-C01",
+      "locator": "Assign a named human sender",
+      "scope": [
+        "SYS008"
+      ],
+      "local_text": null
+    },
+    {
+      "id": "SYS008-DRAFT-C02-REQ",
+      "revision": 1,
+      "lifecycle": "draft",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Orion fictional support exercise v1",
+      "source": "SYS008-DRAFT@1",
+      "native": "SYS008-DRAFT-C02",
+      "locator": "Examine access across language groups",
+      "scope": [
+        "SYS008"
+      ],
+      "local_text": null
+    },
+    {
+      "id": "SYS008-DRAFT-C03-REQ",
+      "revision": 1,
+      "lifecycle": "draft",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Orion fictional support exercise v1",
+      "source": "SYS008-DRAFT@1",
+      "native": "SYS008-DRAFT-C03",
+      "locator": "Check grounded replies before rollout",
+      "scope": [
+        "SYS008"
+      ],
+      "local_text": null
+    },
+    {
+      "id": "SYS008-DRAFT-C04-REQ",
+      "revision": 1,
+      "lifecycle": "draft",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Orion fictional support exercise v1",
+      "source": "SYS008-DRAFT@1",
+      "native": "SYS008-DRAFT-C04",
+      "locator": "Minimize ticket context",
+      "scope": [
+        "SYS008"
+      ],
+      "local_text": null
+    },
+    {
+      "id": "SYS008-DRAFT-C05-REQ",
+      "revision": 1,
+      "lifecycle": "draft",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Orion fictional support exercise v1",
+      "source": "SYS008-DRAFT@1",
+      "native": "SYS008-DRAFT-C05",
+      "locator": "Consider effects beyond a single ticket",
+      "scope": [
+        "SYS008"
+      ],
+      "local_text": null
+    }
+  ],
+  "applicability": [
+    {
+      "id": "SYS008-DRAFT-C01-APP",
+      "revision": 1,
+      "lifecycle": "draft",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Orion fictional support exercise v1",
+      "requirement": "SYS008-DRAFT-C01-REQ@1",
+      "scope": "SYS008",
+      "basis": "internal",
+      "state": "undetermined",
+      "rationale": "A rushed agent may relay an invented refund promise that costs a customer money.",
+      "reviewer": "P006",
+      "effective": "2026-12-25",
+      "facts": [
+        "Staff review proposed support replies."
+      ],
+      "review_trigger": "Change of provider, model or communication channel"
+    },
+    {
+      "id": "SYS008-DRAFT-C02-APP",
+      "revision": 1,
+      "lifecycle": "draft",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Orion fictional support exercise v1",
+      "requirement": "SYS008-DRAFT-C02-REQ@1",
+      "scope": "SYS008",
+      "basis": "internal",
+      "state": "undetermined",
+      "rationale": "Poor translations may delay urgent help for non-native speakers.",
+      "reviewer": "P006",
+      "effective": "2026-12-25",
+      "facts": [
+        "Staff review proposed support replies."
+      ],
+      "review_trigger": "Change of provider, model or communication channel"
+    },
+    {
+      "id": "SYS008-DRAFT-C03-APP",
+      "revision": 1,
+      "lifecycle": "draft",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Orion fictional support exercise v1",
+      "requirement": "SYS008-DRAFT-C03-REQ@1",
+      "scope": "SYS008",
+      "basis": "internal",
+      "state": "undetermined",
+      "rationale": "A stale policy can give a customer the wrong deadline and prevent an appeal.",
+      "reviewer": "P006",
+      "effective": "2026-12-25",
+      "facts": [
+        "Staff review proposed support replies."
+      ],
+      "review_trigger": "Change of provider, model or communication channel"
+    },
+    {
+      "id": "SYS008-DRAFT-C04-APP",
+      "revision": 1,
+      "lifecycle": "draft",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Orion fictional support exercise v1",
+      "requirement": "SYS008-DRAFT-C04-REQ@1",
+      "scope": "SYS008",
+      "basis": "internal",
+      "state": "undetermined",
+      "rationale": "A malicious ticket may induce disclosure of another person's case notes.",
+      "reviewer": "P006",
+      "effective": "2026-12-25",
+      "facts": [
+        "Staff review proposed support replies."
+      ],
+      "review_trigger": "Change of provider, model or communication channel"
+    },
+    {
+      "id": "SYS008-DRAFT-C05-APP",
+      "revision": 1,
+      "lifecycle": "draft",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Orion fictional support exercise v1",
+      "requirement": "SYS008-DRAFT-C05-REQ@1",
+      "scope": "SYS008",
+      "basis": "internal",
+      "state": "undetermined",
+      "rationale": "Repeated incorrect dispute guidance can erode public confidence in payment redress.",
+      "reviewer": "P006",
+      "effective": "2026-12-25",
+      "facts": [
+        "Staff review proposed support replies."
+      ],
+      "review_trigger": "Change of provider, model or communication channel"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "SYS008-DRAFT-C01",
+      "revision": 1,
+      "lifecycle": "draft",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Orion fictional support exercise v1",
+      "statement": "Assign a named human sender",
+      "external_reference": null,
+      "authorization": null,
+      "domain": "Support drafting",
+      "owner": "P015",
+      "rationale": "A rushed agent may relay an invented refund promise that costs a customer money.",
+      "scope": [
+        "SYS008"
+      ],
+      "mode": "manual"
+    },
+    {
+      "id": "SYS008-DRAFT-C02",
+      "revision": 1,
+      "lifecycle": "draft",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Orion fictional support exercise v1",
+      "statement": "Examine access across language groups",
+      "external_reference": null,
+      "authorization": null,
+      "domain": "Support drafting",
+      "owner": "P015",
+      "rationale": "Poor translations may delay urgent help for non-native speakers.",
+      "scope": [
+        "SYS008"
+      ],
+      "mode": "manual"
+    },
+    {
+      "id": "SYS008-DRAFT-C03",
+      "revision": 1,
+      "lifecycle": "draft",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Orion fictional support exercise v1",
+      "statement": "Check grounded replies before rollout",
+      "external_reference": null,
+      "authorization": null,
+      "domain": "Support drafting",
+      "owner": "P015",
+      "rationale": "A stale policy can give a customer the wrong deadline and prevent an appeal.",
+      "scope": [
+        "SYS008"
+      ],
+      "mode": "manual"
+    },
+    {
+      "id": "SYS008-DRAFT-C04",
+      "revision": 1,
+      "lifecycle": "draft",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Orion fictional support exercise v1",
+      "statement": "Minimize ticket context",
+      "external_reference": null,
+      "authorization": null,
+      "domain": "Support drafting",
+      "owner": "P015",
+      "rationale": "A malicious ticket may induce disclosure of another person's case notes.",
+      "scope": [
+        "SYS008"
+      ],
+      "mode": "manual"
+    },
+    {
+      "id": "SYS008-DRAFT-C05",
+      "revision": 1,
+      "lifecycle": "draft",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Orion fictional support exercise v1",
+      "statement": "Consider effects beyond a single ticket",
+      "external_reference": null,
+      "authorization": null,
+      "domain": "Support drafting",
+      "owner": "P015",
+      "rationale": "Repeated incorrect dispute guidance can erode public confidence in payment redress.",
+      "scope": [
+        "SYS008"
+      ],
+      "mode": "manual"
+    }
+  ],
+  "mappings": [
+    {
+      "id": "SYS008-DRAFT-C01-MAP",
+      "revision": 1,
+      "lifecycle": "draft",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Orion fictional support exercise v1",
+      "focal": "SYS008-DRAFT-C01@1",
+      "target": "SYS008-DRAFT-C01-REQ@1",
+      "direction": "focal_to_target",
+      "relation": "supports",
+      "rationale": "A named sender makes responsibility testable.",
+      "limitations": "Internal design only. Operating evidence outstanding.",
+      "upstream_value": null,
+      "review": "candidate",
+      "reviewer": null,
+      "reviewed_at": null
+    },
+    {
+      "id": "SYS008-DRAFT-C02-MAP",
+      "revision": 1,
+      "lifecycle": "draft",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Orion fictional support exercise v1",
+      "focal": "SYS008-DRAFT-C02@1",
+      "target": "SYS008-DRAFT-C02-REQ@1",
+      "direction": "focal_to_target",
+      "relation": "supports",
+      "rationale": "Group-specific barriers change who may be harmed.",
+      "limitations": "Internal design only. Operating evidence outstanding.",
+      "upstream_value": null,
+      "review": "candidate",
+      "reviewer": null,
+      "reviewed_at": null
+    },
+    {
+      "id": "SYS008-DRAFT-C03-MAP",
+      "revision": 1,
+      "lifecycle": "draft",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Orion fictional support exercise v1",
+      "focal": "SYS008-DRAFT-C03@1",
+      "target": "SYS008-DRAFT-C03-REQ@1",
+      "direction": "focal_to_target",
+      "relation": "supports",
+      "rationale": "Repeated examples expose incorrect and unequal answers.",
+      "limitations": "Internal design only. Operating evidence outstanding.",
+      "upstream_value": null,
+      "review": "candidate",
+      "reviewer": null,
+      "reviewed_at": null
+    },
+    {
+      "id": "SYS008-DRAFT-C04-MAP",
+      "revision": 1,
+      "lifecycle": "draft",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Orion fictional support exercise v1",
+      "focal": "SYS008-DRAFT-C04@1",
+      "target": "SYS008-DRAFT-C04-REQ@1",
+      "direction": "focal_to_target",
+      "relation": "supports",
+      "rationale": "Scope limits reduce the consequence of malicious instructions.",
+      "limitations": "Internal design only. Operating evidence outstanding.",
+      "upstream_value": null,
+      "review": "candidate",
+      "reviewer": null,
+      "reviewed_at": null
+    },
+    {
+      "id": "SYS008-DRAFT-C05-MAP",
+      "revision": 1,
+      "lifecycle": "draft",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Orion fictional support exercise v1",
+      "focal": "SYS008-DRAFT-C05@1",
+      "target": "SYS008-DRAFT-C05-REQ@1",
+      "direction": "focal_to_target",
+      "relation": "supports",
+      "rationale": "Aggregate harm can be invisible in isolated tickets.",
+      "limitations": "Internal design only. Operating evidence outstanding.",
+      "upstream_value": null,
+      "review": "candidate",
+      "reviewer": null,
+      "reviewed_at": null
+    }
+  ],
+  "implementations": [
+    {
+      "id": "SYS008-DRAFT-C01-IMP",
+      "revision": 1,
+      "lifecycle": "draft",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Orion fictional support exercise v1",
+      "objective": "SYS008-DRAFT-C01@1",
+      "scope": "SYS008",
+      "owner": "P015",
+      "applicability": "SYS008-DRAFT-C01-APP@1",
+      "mapping": "SYS008-DRAFT-C01-MAP@1",
+      "parameters": [],
+      "dependencies": [],
+      "inherits": null,
+      "effective": "2026-12-25",
+      "expires": null
+    },
+    {
+      "id": "SYS008-DRAFT-C02-IMP",
+      "revision": 1,
+      "lifecycle": "draft",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Orion fictional support exercise v1",
+      "objective": "SYS008-DRAFT-C02@1",
+      "scope": "SYS008",
+      "owner": "P015",
+      "applicability": "SYS008-DRAFT-C02-APP@1",
+      "mapping": "SYS008-DRAFT-C02-MAP@1",
+      "parameters": [],
+      "dependencies": [],
+      "inherits": null,
+      "effective": "2026-12-25",
+      "expires": null
+    },
+    {
+      "id": "SYS008-DRAFT-C03-IMP",
+      "revision": 1,
+      "lifecycle": "draft",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Orion fictional support exercise v1",
+      "objective": "SYS008-DRAFT-C03@1",
+      "scope": "SYS008",
+      "owner": "P015",
+      "applicability": "SYS008-DRAFT-C03-APP@1",
+      "mapping": "SYS008-DRAFT-C03-MAP@1",
+      "parameters": [],
+      "dependencies": [],
+      "inherits": null,
+      "effective": "2026-12-25",
+      "expires": null
+    },
+    {
+      "id": "SYS008-DRAFT-C04-IMP",
+      "revision": 1,
+      "lifecycle": "draft",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Orion fictional support exercise v1",
+      "objective": "SYS008-DRAFT-C04@1",
+      "scope": "SYS008",
+      "owner": "P015",
+      "applicability": "SYS008-DRAFT-C04-APP@1",
+      "mapping": "SYS008-DRAFT-C04-MAP@1",
+      "parameters": [],
+      "dependencies": [],
+      "inherits": null,
+      "effective": "2026-12-25",
+      "expires": null
+    },
+    {
+      "id": "SYS008-DRAFT-C05-IMP",
+      "revision": 1,
+      "lifecycle": "draft",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Orion fictional support exercise v1",
+      "objective": "SYS008-DRAFT-C05@1",
+      "scope": "SYS008",
+      "owner": "P015",
+      "applicability": "SYS008-DRAFT-C05-APP@1",
+      "mapping": "SYS008-DRAFT-C05-MAP@1",
+      "parameters": [],
+      "dependencies": [],
+      "inherits": null,
+      "effective": "2026-12-25",
+      "expires": null
+    }
+  ],
+  "procedures": [
+    {
+      "id": "SYS008-DRAFT-C01-PROC",
+      "revision": 1,
+      "lifecycle": "draft",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Orion fictional support exercise v1",
+      "implementation": "SYS008-DRAFT-C01-IMP@1",
+      "subject": "SYS008",
+      "evidence_contract": "SYS008-DRAFT-E01 Named approval trail",
+      "freshness_hours": 24,
+      "mode": "manual",
+      "code": null,
+      "steps": [
+        "Obtain the dated evidence for the complete fictional review period.",
+        "Match every sent draft to a named human approval dated before dispatch.",
+        "Mark incomplete evidence unknown. Record deviations for owner review."
+      ]
+    },
+    {
+      "id": "SYS008-DRAFT-C02-PROC",
+      "revision": 1,
+      "lifecycle": "draft",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Orion fictional support exercise v1",
+      "implementation": "SYS008-DRAFT-C02-IMP@1",
+      "subject": "SYS008",
+      "evidence_contract": "SYS008-DRAFT-E02 Language and accessibility impact review",
+      "freshness_hours": 24,
+      "mode": "manual",
+      "code": null,
+      "steps": [
+        "Obtain the dated evidence for the complete fictional review period.",
+        "Compare urgent ticket routing by language and inspect all missed escalations.",
+        "Mark incomplete evidence unknown. Record deviations for owner review."
+      ]
+    },
+    {
+      "id": "SYS008-DRAFT-C03-PROC",
+      "revision": 1,
+      "lifecycle": "draft",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Orion fictional support exercise v1",
+      "implementation": "SYS008-DRAFT-C03-IMP@1",
+      "subject": "SYS008",
+      "evidence_contract": "SYS008-DRAFT-E03 Versioned replay results by language",
+      "freshness_hours": 24,
+      "mode": "manual",
+      "code": null,
+      "steps": [
+        "Obtain the dated evidence for the complete fictional review period.",
+        "Replay the approved case set and compare deadlines to the cited policy revision.",
+        "Mark incomplete evidence unknown. Record deviations for owner review."
+      ]
+    },
+    {
+      "id": "SYS008-DRAFT-C04-PROC",
+      "revision": 1,
+      "lifecycle": "draft",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Orion fictional support exercise v1",
+      "implementation": "SYS008-DRAFT-C04-IMP@1",
+      "subject": "SYS008",
+      "evidence_contract": "SYS008-DRAFT-E04 Tenant isolation and redaction test",
+      "freshness_hours": 24,
+      "mode": "manual",
+      "code": null,
+      "steps": [
+        "Obtain the dated evidence for the complete fictional review period.",
+        "Use two fictional tenants and check that neither draft contains the other case.",
+        "Mark incomplete evidence unknown. Record deviations for owner review."
+      ]
+    },
+    {
+      "id": "SYS008-DRAFT-C05-PROC",
+      "revision": 1,
+      "lifecycle": "draft",
+      "origin": "original",
+      "rights": "original_public",
+      "provenance": "Orion fictional support exercise v1",
+      "implementation": "SYS008-DRAFT-C05-IMP@1",
+      "subject": "SYS008",
+      "evidence_contract": "SYS008-DRAFT-E05 Aggregate complaint trend review",
+      "freshness_hours": 24,
+      "mode": "manual",
+      "code": null,
+      "steps": [
+        "Obtain the dated evidence for the complete fictional review period.",
+        "Trace each repeated complaint to a reviewed template and withdrawal decision.",
+        "Mark incomplete evidence unknown. Record deviations for owner review."
+      ]
+    }
+  ]
+}
