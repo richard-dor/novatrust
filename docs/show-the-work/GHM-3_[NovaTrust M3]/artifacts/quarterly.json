@@ -1,0 +1,103 @@
+[
+  {
+    "system": "aws",
+    "as_of": "2026-12-15",
+    "synthetic": true,
+    "declared": 2,
+    "examined": 2,
+    "flagged_accounts": 1,
+    "rows": [
+      {
+        "account": "A01",
+        "person": "P002",
+        "enabled": true,
+        "admin": true,
+        "approved": true,
+        "exceptions": []
+      },
+      {
+        "account": "A02",
+        "person": null,
+        "enabled": true,
+        "admin": false,
+        "approved": null,
+        "exceptions": [
+          "UNMATCHED_OWNER"
+        ]
+      }
+    ],
+    "signoff": {
+      "reviewer": null,
+      "decision": null,
+      "date": null
+    }
+  },
+  {
+    "system": "github",
+    "as_of": "2026-12-15",
+    "synthetic": true,
+    "declared": 2,
+    "examined": 2,
+    "flagged_accounts": 1,
+    "rows": [
+      {
+        "account": "A01",
+        "person": "P005",
+        "enabled": true,
+        "admin": true,
+        "approved": false,
+        "exceptions": [
+          "UNAPPROVED_ADMIN"
+        ]
+      },
+      {
+        "account": "A02",
+        "person": "P012",
+        "enabled": false,
+        "admin": false,
+        "approved": null,
+        "exceptions": []
+      }
+    ],
+    "signoff": {
+      "reviewer": null,
+      "decision": null,
+      "date": null
+    }
+  },
+  {
+    "system": "idp",
+    "as_of": "2026-12-15",
+    "synthetic": true,
+    "declared": 2,
+    "examined": 2,
+    "flagged_accounts": 2,
+    "rows": [
+      {
+        "account": "A01",
+        "person": "P012",
+        "enabled": true,
+        "admin": false,
+        "approved": null,
+        "exceptions": [
+          "ENABLED_LEAVER"
+        ]
+      },
+      {
+        "account": "A02",
+        "person": "P005",
+        "enabled": true,
+        "admin": true,
+        "approved": null,
+        "exceptions": [
+          "APPROVAL_UNKNOWN"
+        ]
+      }
+    ],
+    "signoff": {
+      "reviewer": null,
+      "decision": null,
+      "date": null
+    }
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "aws": {
+    "as_of": "2026-12-15", "count": 2,
+    "accounts": {
+      "A01": {"person": "P002", "enabled": true, "admin": true, "approved": true},
+      "A02": {"person": null, "enabled": true, "admin": false, "approved": null}
+    }
+  },
+  "github": {
+    "as_of": "2026-12-15", "count": 2,
+    "accounts": {
+      "A01": {"person": "P005", "enabled": true, "admin": true, "approved": false},
+      "A02": {"person": "P012", "enabled": false, "admin": false, "approved": null}
+    }
+  },
+  "idp": {
+    "as_of": "2026-12-15", "count": 2,
+    "accounts": {
+      "A01": {"person": "P012", "enabled": true, "admin": false, "approved": null},
+      "A02": {"person": "P005", "enabled": true, "admin": true, "approved": null}
+    }
+  }
+}

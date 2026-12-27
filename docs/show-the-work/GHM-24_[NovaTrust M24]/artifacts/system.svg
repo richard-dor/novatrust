@@ -1,0 +1,60 @@
+<svg width="561pt" height="131pt"
+ viewBox="0.00 0.00 561.44 131.44" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18.72 112.72)">
+<polygon fill="#f5f8fc" stroke="transparent" points="-18.72,18.72 -18.72,-112.72 542.72,-112.72 542.72,18.72 -18.72,18.72"/>
+
+<g id="node1" class="node">
+
+<path fill="#dceafa" stroke="#dceafa" stroke-width="1.2" d="M141,-94C141,-94 12,-94 12,-94 6,-94 0,-88 0,-82 0,-82 0,-69 0,-69 0,-63 6,-57 12,-57 12,-57 141,-57 141,-57 147,-57 153,-63 153,-69 153,-69 153,-82 153,-82 153,-88 147,-94 141,-94"/>
+<text text-anchor="middle" x="76.5" y="-71.8" font-family="DejaVu Sans" font-size="14.00" fill="#153752">Support inventory</text>
+</g>
+
+<g id="node3" class="node">
+
+<path fill="#123556" stroke="#123556" stroke-width="1.2" d="M322,-65C322,-65 202,-65 202,-65 196,-65 190,-59 190,-53 190,-53 190,-40 190,-40 190,-34 196,-28 202,-28 202,-28 322,-28 322,-28 328,-28 334,-34 334,-40 334,-40 334,-53 334,-53 334,-59 328,-65 322,-65"/>
+<text text-anchor="middle" x="262" y="-42.8" font-family="DejaVu Sans" font-size="14.00" fill="#ffffff">AI control design</text>
+</g>
+
+<g id="edge1" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M153.2,-63.54C162.78,-62.02 172.6,-60.47 182.23,-58.95"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="182.9,-61.5 189.9,-57.74 182.08,-56.31 182.9,-61.5"/>
+</g>
+
+<g id="node2" class="node">
+
+<path fill="#dceafa" stroke="#dceafa" stroke-width="1.2" d="M137,-37C137,-37 16,-37 16,-37 10,-37 4,-31 4,-25 4,-25 4,-12 4,-12 4,-6 10,0 16,0 16,0 137,0 137,0 143,0 149,-6 149,-12 149,-12 149,-25 149,-25 149,-31 143,-37 137,-37"/>
+<text text-anchor="middle" x="76.5" y="-14.8" font-family="DejaVu Sans" font-size="14.00" fill="#153752">Impact scenarios</text>
+</g>
+
+<g id="edge2" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M149.23,-29.45C160.1,-31.1 171.35,-32.82 182.35,-34.5"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="182.11,-37.12 189.92,-35.65 182.9,-31.93 182.11,-37.12"/>
+</g>
+
+<g id="node4" class="node">
+
+<path fill="#d3f3eb" stroke="#d3f3eb" stroke-width="1.2" d="M504.5,-94C504.5,-94 390.5,-94 390.5,-94 384.5,-94 378.5,-88 378.5,-82 378.5,-82 378.5,-69 378.5,-69 378.5,-63 384.5,-57 390.5,-57 390.5,-57 504.5,-57 504.5,-57 510.5,-57 516.5,-63 516.5,-69 516.5,-69 516.5,-82 516.5,-82 516.5,-88 510.5,-94 504.5,-94"/>
+<text text-anchor="middle" x="447.5" y="-71.8" font-family="DejaVu Sans" font-size="14.00" fill="#07564a">Evidence queue</text>
+</g>
+
+<g id="edge3" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M334.21,-57.75C346.22,-59.65 358.73,-61.63 370.85,-63.54"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="370.52,-66.15 378.34,-64.73 371.34,-60.96 370.52,-66.15"/>
+</g>
+
+<g id="node5" class="node">
+
+<path fill="#ffeac6" stroke="#ffeac6" stroke-width="1.2" d="M512,-37C512,-37 383,-37 383,-37 377,-37 371,-31 371,-25 371,-25 371,-12 371,-12 371,-6 377,0 383,0 383,0 512,0 512,0 518,0 524,-6 524,-12 524,-12 524,-25 524,-25 524,-31 518,-37 512,-37"/>
+<text text-anchor="middle" x="447.5" y="-14.8" font-family="DejaVu Sans" font-size="14.00" fill="#753f04">Framework review</text>
+</g>
+
+<g id="edge4" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M334.21,-35.63C343.67,-34.19 353.43,-32.7 363.08,-31.23"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="363.76,-33.78 370.78,-30.05 362.97,-28.59 363.76,-33.78"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,2 @@
+{"kind": "decision", "at": "2026-12-26T23:08:49.939538+00:00", "seq": 1, "request": "R06", "actor": "P015", "action": "read_excerpt", "policy": "SYS008-DRAFT-1", "rule": "AG02", "decision": "ALLOW", "reason": "approved excerpt", "reviewer": null, "approval": null, "dispatches": 1, "queue_depth": 0, "witness": [["read_excerpt", "R06"]], "approval_mode": "simulated"}
+{"kind": "outcome", "seq": 2, "at": "2026-12-26T23:08:49.939564+00:00", "decision_seq": 1, "request": "R06", "action": "read_excerpt", "policy": "SYS008-DRAFT-1", "outcome": "FAILURE"}
