@@ -29,6 +29,7 @@ I reconstructed seven fictional updates. Two passed, four failed and one lacked 
 **How to check it.** From the [repository](https://github.com/richard-dor/novatrust) root in a fresh Python 3.12 virtual environment, run the following commands with a clean working tree.
 
 ```sh
+git fetch origin refs/pull/21/head
 git checkout --detach b290cfee8722519d9bc56342f80ca59e0f1dc178
 python -m pip install -r requirements-ci.txt
 python -m pip install --no-build-isolation .

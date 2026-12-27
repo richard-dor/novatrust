@@ -30,6 +30,7 @@ I compared four asset and rule pairs across two synthetic runs. AWS01 closed its
 **How to check it.** From the [repository](https://github.com/richard-dor/novatrust) root in a fresh Python 3.12 virtual environment, run the following commands with a clean working tree.
 
 ```sh
+git fetch origin refs/pull/18/head
 git checkout --detach aa171ce6b8e278adaaa8e9902ccd5bea4a104fad
 python -m pip install -r requirements-ci.txt
 python -m pip install --no-build-isolation .

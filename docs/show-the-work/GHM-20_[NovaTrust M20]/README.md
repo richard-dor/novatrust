@@ -27,6 +27,7 @@ I compared eight statements with a fictional tenant export. Five matched, two fa
 **How to check it.** From the [repository](https://github.com/richard-dor/novatrust) root in a fresh Python 3.12 virtual environment, run the following commands with a clean working tree.
 
 ```sh
+git fetch origin refs/pull/22/head
 git checkout --detach faed6658f95839c4495d09c7ed121de2fc6df20d
 python -m pip install -r requirements-ci.txt
 python -m pip install --no-build-isolation .
