@@ -1,0 +1,426 @@
+occf_id,scope,decision,basis_id,risk_area,owner_role,review_status
+OCCF-0001,Cloud & devices,Risk-driven,RISK-2,Asset coverage,Cloud and IT,Pending
+OCCF-0002,Cloud & devices,Voluntarily adopted,VOL-2,Asset coverage,Security engineering,Pending
+OCCF-0003,Cloud & devices,Voluntarily adopted,VOL-2,Asset coverage,Security engineering,Pending
+OCCF-0004,Cloud & devices,Risk-driven,RISK-2,Asset coverage,Cloud and IT,Pending
+OCCF-0005,Cloud & devices,Risk-driven,RISK-2,Asset coverage,Cloud and IT,Pending
+OCCF-0006,Cloud & devices,Voluntarily adopted,VOL-2,Asset coverage,Security engineering,Pending
+OCCF-0007,Cloud & devices,Risk-driven,RISK-2,Asset coverage,Cloud and IT,Pending
+OCCF-0008,Cloud & devices,Mandatory,PAY-1,Asset coverage,Payments lead,Pending
+OCCF-0009,Cloud & devices,Risk-driven,RISK-2,Asset coverage,Cloud and IT,Pending
+OCCF-0010,Cloud & devices,Risk-driven,RISK-2,Asset coverage,Cloud and IT,Pending
+OCCF-0011,Cloud & devices,Risk-driven,RISK-2,Asset coverage,Cloud and IT,Pending
+OCCF-0012,Cloud & devices,Risk-driven,RISK-2,Asset coverage,Cloud and IT,Pending
+OCCF-0013,Cloud & devices,Risk-driven,RISK-2,Asset coverage,Cloud and IT,Pending
+OCCF-0014,Cloud & devices,Risk-driven,RISK-2,Asset coverage,Cloud and IT,Pending
+OCCF-0015,Cloud & devices,Risk-driven,RISK-2,Asset coverage,Cloud and IT,Pending
+OCCF-0016,Cloud & devices,Risk-driven,RISK-2,Cloud exposure,Cloud and IT,Pending
+OCCF-0017,Cloud & devices,Risk-driven,RISK-2,Cloud exposure,Cloud and IT,Pending
+OCCF-0018,Cloud & devices,Risk-driven,RISK-2,Cloud exposure,Cloud and IT,Pending
+OCCF-0019,Cloud & devices,Risk-driven,RISK-2,Cloud exposure,Cloud and IT,Pending
+OCCF-0020,Cloud & devices,Risk-driven,RISK-2,Cloud exposure,Cloud and IT,Pending
+OCCF-0021,Cloud & devices,Mandatory,MSA-3,Cloud exposure,Cloud lead,Pending
+OCCF-0022,Cloud & devices,Risk-driven,RISK-2,Cloud exposure,Cloud and IT,Pending
+OCCF-0023,Cloud & devices,Risk-driven,RISK-2,Cloud exposure,Cloud and IT,Pending
+OCCF-0024,Cloud & devices,Risk-driven,RISK-2,Cloud exposure,Cloud and IT,Pending
+OCCF-0025,Cloud & devices,Risk-driven,RISK-2,Cloud exposure,Cloud and IT,Pending
+OCCF-0026,Cloud & devices,Risk-driven,RISK-2,Cloud exposure,Cloud and IT,Pending
+OCCF-0027,Cloud & devices,Risk-driven,RISK-2,Cloud exposure,Cloud and IT,Pending
+OCCF-0028,Cloud & devices,Voluntarily adopted,VOL-2,Configuration,Security engineering,Pending
+OCCF-0029,Cloud & devices,Voluntarily adopted,VOL-2,Configuration,Security engineering,Pending
+OCCF-0030,Cloud & devices,Voluntarily adopted,VOL-2,Configuration,Security engineering,Pending
+OCCF-0031,Cloud & devices,Risk-driven,RISK-2,Configuration,Cloud and IT,Pending
+OCCF-0032,Cloud & devices,Risk-driven,RISK-2,Configuration,Cloud and IT,Pending
+OCCF-0033,Cloud & devices,Risk-driven,RISK-2,Configuration,Cloud and IT,Pending
+OCCF-0034,Cloud & devices,Risk-driven,RISK-2,Configuration,Cloud and IT,Pending
+OCCF-0035,Cloud & devices,Voluntarily adopted,VOL-2,Configuration,Security engineering,Pending
+OCCF-0036,Cloud & devices,Voluntarily adopted,VOL-2,Configuration,Security engineering,Pending
+OCCF-0037,Cloud & devices,Voluntarily adopted,VOL-2,Configuration,Security engineering,Pending
+OCCF-0038,Cloud & devices,Voluntarily adopted,VOL-2,Configuration,Security engineering,Pending
+OCCF-0039,Cloud & devices,Risk-driven,RISK-2,Configuration,Cloud and IT,Pending
+OCCF-0040,Cloud & devices,Risk-driven,RISK-2,Configuration,Cloud and IT,Pending
+OCCF-0041,Cloud & devices,Risk-driven,RISK-2,Configuration,Cloud and IT,Pending
+OCCF-0042,Cloud & devices,Risk-driven,RISK-2,Configuration,Cloud and IT,Pending
+OCCF-0043,Cloud & devices,Risk-driven,RISK-2,Endpoint compromise,Cloud and IT,Pending
+OCCF-0044,Cloud & devices,Risk-driven,RISK-2,Endpoint compromise,Cloud and IT,Pending
+OCCF-0045,Cloud & devices,Risk-driven,RISK-2,Endpoint compromise,Cloud and IT,Pending
+OCCF-0046,Cloud & devices,Risk-driven,RISK-2,Endpoint compromise,Cloud and IT,Pending
+OCCF-0047,Cloud & devices,Risk-driven,RISK-2,Endpoint compromise,Cloud and IT,Pending
+OCCF-0048,Cloud & devices,Risk-driven,RISK-2,Endpoint compromise,Cloud and IT,Pending
+OCCF-0049,Cloud & devices,Risk-driven,RISK-2,Endpoint compromise,Cloud and IT,Pending
+OCCF-0050,Cloud & devices,Risk-driven,RISK-2,Endpoint compromise,Cloud and IT,Pending
+OCCF-0051,Cloud & devices,Risk-driven,RISK-2,Endpoint compromise,Cloud and IT,Pending
+OCCF-0052,Cloud & devices,Risk-driven,RISK-2,Endpoint compromise,Cloud and IT,Pending
+OCCF-0053,Cloud & devices,Risk-driven,RISK-2,Endpoint compromise,Cloud and IT,Pending
+OCCF-0054,Cloud & devices,Risk-driven,RISK-2,Mobile access,Cloud and IT,Pending
+OCCF-0055,Cloud & devices,Risk-driven,RISK-2,Mobile access,Cloud and IT,Pending
+OCCF-0056,Cloud & devices,Risk-driven,RISK-2,Mobile access,Cloud and IT,Pending
+OCCF-0057,Cloud & devices,Risk-driven,RISK-2,Mobile access,Cloud and IT,Pending
+OCCF-0058,Cloud & devices,Risk-driven,RISK-2,Network exposure,Cloud and IT,Pending
+OCCF-0059,Cloud & devices,Voluntarily adopted,VOL-2,Network exposure,Security engineering,Pending
+OCCF-0060,Cloud & devices,Risk-driven,RISK-2,Network exposure,Cloud and IT,Pending
+OCCF-0061,Cloud & devices,Voluntarily adopted,VOL-2,Network exposure,Security engineering,Pending
+OCCF-0062,Cloud & devices,Voluntarily adopted,VOL-2,Network exposure,Security engineering,Pending
+OCCF-0063,Cloud & devices,Risk-driven,RISK-2,Network exposure,Cloud and IT,Pending
+OCCF-0064,Cloud & devices,Voluntarily adopted,VOL-2,Network exposure,Security engineering,Pending
+OCCF-0065,Cloud & devices,Risk-driven,RISK-2,Network exposure,Cloud and IT,Pending
+OCCF-0066,Cloud & devices,Risk-driven,RISK-2,Network exposure,Cloud and IT,Pending
+OCCF-0067,Cloud & devices,Risk-driven,RISK-2,Network exposure,Cloud and IT,Pending
+OCCF-0068,Cloud & devices,Risk-driven,RISK-2,Network exposure,Cloud and IT,Pending
+OCCF-0069,Cloud & devices,Risk-driven,RISK-2,Network exposure,Cloud and IT,Pending
+OCCF-0070,Cloud & devices,Risk-driven,RISK-2,Network exposure,Cloud and IT,Pending
+OCCF-0071,Cloud & devices,Risk-driven,RISK-2,Network exposure,Cloud and IT,Pending
+OCCF-0072,Cloud & devices,Risk-driven,RISK-2,Network exposure,Cloud and IT,Pending
+OCCF-0073,Cloud & devices,Risk-driven,RISK-2,Network exposure,Cloud and IT,Pending
+OCCF-0074,Cloud & devices,Risk-driven,RISK-2,Network exposure,Cloud and IT,Pending
+OCCF-0075,Cloud & devices,Risk-driven,RISK-2,Network exposure,Cloud and IT,Pending
+OCCF-0076,Cloud & devices,Risk-driven,RISK-2,Network exposure,Cloud and IT,Pending
+OCCF-0077,Cloud & devices,Risk-driven,RISK-2,Network exposure,Cloud and IT,Pending
+OCCF-0078,Cloud & devices,Risk-driven,RISK-2,Network exposure,Cloud and IT,Pending
+OCCF-0079,Cloud & devices,Risk-driven,RISK-2,Network exposure,Cloud and IT,Pending
+OCCF-0080,Cloud & devices,Risk-driven,RISK-2,Physical access,Cloud and IT,Pending
+OCCF-0081,Cloud & devices,Risk-driven,RISK-2,Physical access,Cloud and IT,Pending
+OCCF-0082,Cloud & devices,Risk-driven,RISK-2,Physical access,Cloud and IT,Pending
+OCCF-0083,Cloud & devices,Risk-driven,RISK-2,Physical access,Cloud and IT,Pending
+OCCF-0084,Cloud & devices,Risk-driven,RISK-2,Physical access,Cloud and IT,Pending
+OCCF-0085,Cloud & devices,Risk-driven,RISK-2,Physical access,Cloud and IT,Pending
+OCCF-0086,Data protection,Risk-driven,RISK-7,Customer privacy,Privacy and security,Pending
+OCCF-0087,Data protection,Mandatory,DPA-1,Customer privacy,Privacy lead,Pending
+OCCF-0088,Data protection,Mandatory,DPA-1,Customer privacy,Privacy lead,Pending
+OCCF-0089,Data protection,Mandatory,NY-1,Customer privacy,CISO,Pending
+OCCF-0090,Data protection,Risk-driven,RISK-7,Customer privacy,Privacy and security,Pending
+OCCF-0091,Data protection,Risk-driven,RISK-7,Customer privacy,Privacy and security,Pending
+OCCF-0092,Data protection,Mandatory,DPA-2,Customer privacy,Vendor manager,Pending
+OCCF-0093,Data protection,Mandatory,DPA-1,Customer privacy,Privacy lead,Pending
+OCCF-0094,Data protection,Risk-driven,RISK-7,Customer privacy,Privacy and security,Pending
+OCCF-0095,Data protection,Mandatory,DPA-1,Customer privacy,Privacy lead,Pending
+OCCF-0096,Data protection,Risk-driven,RISK-7,Customer privacy,Privacy and security,Pending
+OCCF-0097,Data protection,Mandatory,DPA-1,Customer privacy,Privacy lead,Pending
+OCCF-0098,Data protection,Risk-driven,RISK-7,Customer privacy,Privacy and security,Pending
+OCCF-0099,Data protection,Mandatory,DPA-1,Customer privacy,Privacy lead,Pending
+OCCF-0100,Data protection,Mandatory,DPA-1,Customer privacy,Privacy lead,Pending
+OCCF-0101,Data protection,Risk-driven,RISK-7,Customer privacy,Privacy and security,Pending
+OCCF-0102,Data protection,Mandatory,NY-1,Data exposure,CISO,Pending
+OCCF-0103,Data protection,Risk-driven,RISK-7,Data exposure,Privacy and security,Pending
+OCCF-0104,Data protection,Risk-driven,RISK-7,Data exposure,Privacy and security,Pending
+OCCF-0105,Data protection,Risk-driven,RISK-7,Data exposure,Privacy and security,Pending
+OCCF-0106,Data protection,Risk-driven,RISK-7,Data exposure,Privacy and security,Pending
+OCCF-0107,Data protection,Risk-driven,RISK-7,Data exposure,Privacy and security,Pending
+OCCF-0108,Data protection,Mandatory,MSA-3,Data exposure,Cloud lead,Pending
+OCCF-0109,Data protection,Mandatory,MSA-3,Data exposure,Cloud lead,Pending
+OCCF-0110,Data protection,Risk-driven,RISK-7,Data exposure,Privacy and security,Pending
+OCCF-0111,Data protection,Risk-driven,RISK-7,Data exposure,Privacy and security,Pending
+OCCF-0112,Data protection,Risk-driven,RISK-7,Data exposure,Privacy and security,Pending
+OCCF-0113,Data protection,Risk-driven,RISK-7,Data exposure,Privacy and security,Pending
+OCCF-0114,Data protection,Risk-driven,RISK-7,Data exposure,Privacy and security,Pending
+OCCF-0115,Data protection,Mandatory,PAY-1,Data exposure,Payments lead,Pending
+OCCF-0116,Data protection,Risk-driven,RISK-7,Data exposure,Privacy and security,Pending
+OCCF-0117,Data protection,Risk-driven,RISK-7,Data exposure,Privacy and security,Pending
+OCCF-0118,Data protection,Risk-driven,RISK-7,Data exposure,Privacy and security,Pending
+OCCF-0119,Data protection,Risk-driven,RISK-7,Data exposure,Privacy and security,Pending
+OCCF-0120,Data protection,Risk-driven,RISK-7,Data exposure,Privacy and security,Pending
+OCCF-0121,Data protection,Risk-driven,RISK-7,Data exposure,Privacy and security,Pending
+OCCF-0122,Data protection,Mandatory,MSA-3,Data exposure,Cloud lead,Pending
+OCCF-0123,Data protection,Risk-driven,RISK-7,Data exposure,Privacy and security,Pending
+OCCF-0124,Data protection,Mandatory,DPA-1,Data exposure,Privacy lead,Pending
+OCCF-0125,Data protection,Risk-driven,RISK-7,Data exposure,Privacy and security,Pending
+OCCF-0126,Data protection,Mandatory,DPA-2,Data exposure,Vendor manager,Pending
+OCCF-0127,Data protection,Mandatory,DPA-3,Data exposure,Customer Success,Pending
+OCCF-0128,Data protection,Risk-driven,RISK-7,Data exposure,Privacy and security,Pending
+OCCF-0129,Data protection,Risk-driven,RISK-7,Encryption and keys,Privacy and security,Pending
+OCCF-0130,Data protection,Risk-driven,RISK-7,Encryption and keys,Privacy and security,Pending
+OCCF-0131,Data protection,Mandatory,MSA-3,Encryption and keys,Cloud lead,Pending
+OCCF-0132,Data protection,Mandatory,PAY-2,Encryption and keys,Application lead,Pending
+OCCF-0133,Data protection,Mandatory,MSA-3,Encryption and keys,Cloud lead,Pending
+OCCF-0134,Data protection,Risk-driven,RISK-7,Encryption and keys,Privacy and security,Pending
+OCCF-0135,Data protection,Risk-driven,RISK-7,Encryption and keys,Privacy and security,Pending
+OCCF-0136,Data protection,Risk-driven,RISK-7,Encryption and keys,Privacy and security,Pending
+OCCF-0137,Data protection,Mandatory,MSA-3,Encryption and keys,Cloud lead,Pending
+OCCF-0138,Data protection,Risk-driven,RISK-7,Encryption and keys,Privacy and security,Pending
+OCCF-0139,Data protection,Risk-driven,RISK-7,Encryption and keys,Privacy and security,Pending
+OCCF-0140,Data protection,Risk-driven,RISK-7,Encryption and keys,Privacy and security,Pending
+OCCF-0141,Data protection,Risk-driven,RISK-7,Encryption and keys,Privacy and security,Pending
+OCCF-0142,Detection & response,Voluntarily adopted,VOL-2,Audit visibility,Security engineering,Pending
+OCCF-0143,Detection & response,Risk-driven,RISK-8,Audit visibility,Security operations,Pending
+OCCF-0144,Detection & response,Mandatory,MSA-4,Audit visibility,Security operations,Pending
+OCCF-0145,Detection & response,Mandatory,MSA-4,Audit visibility,Security operations,Pending
+OCCF-0146,Detection & response,Risk-driven,RISK-8,Audit visibility,Security operations,Pending
+OCCF-0147,Detection & response,Voluntarily adopted,VOL-2,Audit visibility,Security engineering,Pending
+OCCF-0148,Detection & response,Mandatory,MSA-4,Audit visibility,Security operations,Pending
+OCCF-0149,Detection & response,Mandatory,MSA-4,Audit visibility,Security operations,Pending
+OCCF-0150,Detection & response,Mandatory,MSA-4,Audit visibility,Security operations,Pending
+OCCF-0151,Detection & response,Risk-driven,RISK-8,Audit visibility,Security operations,Pending
+OCCF-0152,Detection & response,Mandatory,MSA-4,Audit visibility,Security operations,Pending
+OCCF-0153,Detection & response,Mandatory,MSA-4,Audit visibility,Security operations,Pending
+OCCF-0154,Detection & response,Mandatory,MSA-4,Audit visibility,Security operations,Pending
+OCCF-0155,Detection & response,Risk-driven,RISK-8,Audit visibility,Security operations,Pending
+OCCF-0156,Detection & response,Risk-driven,RISK-8,Audit visibility,Security operations,Pending
+OCCF-0157,Detection & response,Risk-driven,RISK-8,Audit visibility,Security operations,Pending
+OCCF-0158,Detection & response,Risk-driven,RISK-8,Audit visibility,Security operations,Pending
+OCCF-0159,Detection & response,Risk-driven,RISK-8,Audit visibility,Security operations,Pending
+OCCF-0160,Detection & response,Risk-driven,RISK-8,Audit visibility,Security operations,Pending
+OCCF-0161,Detection & response,Risk-driven,RISK-8,Incident response,Security operations,Pending
+OCCF-0162,Detection & response,Risk-driven,RISK-8,Incident response,Security operations,Pending
+OCCF-0163,Detection & response,Risk-driven,RISK-8,Incident response,Security operations,Pending
+OCCF-0164,Detection & response,Risk-driven,RISK-8,Incident response,Security operations,Pending
+OCCF-0165,Detection & response,Mandatory,MSA-6,Incident response,Incident lead,Pending
+OCCF-0166,Detection & response,Mandatory,MSA-6,Incident response,Incident lead,Pending
+OCCF-0167,Detection & response,Risk-driven,RISK-8,Incident response,Security operations,Pending
+OCCF-0168,Detection & response,Mandatory,MSA-6,Incident response,Incident lead,Pending
+OCCF-0169,Detection & response,Risk-driven,RISK-8,Incident response,Security operations,Pending
+OCCF-0170,Detection & response,Risk-driven,RISK-8,Incident response,Security operations,Pending
+OCCF-0171,Detection & response,Risk-driven,RISK-8,Incident response,Security operations,Pending
+OCCF-0172,Detection & response,Mandatory,MSA-6,Incident response,Incident lead,Pending
+OCCF-0173,Detection & response,Risk-driven,RISK-8,Incident response,Security operations,Pending
+OCCF-0174,Detection & response,Mandatory,MSA-6,Incident response,Incident lead,Pending
+OCCF-0175,Detection & response,Risk-driven,RISK-8,Incident response,Security operations,Pending
+OCCF-0176,Detection & response,Mandatory,NY-2,Incident response,Legal,Pending
+OCCF-0177,Detection & response,Mandatory,MSA-6,Incident response,Incident lead,Pending
+OCCF-0178,Detection & response,Risk-driven,RISK-8,Incident response,Security operations,Pending
+OCCF-0179,Detection & response,Mandatory,NY-2,Incident response,Legal,Pending
+OCCF-0180,Detection & response,Risk-driven,RISK-8,Threat awareness,Security operations,Pending
+OCCF-0181,Detection & response,Risk-driven,RISK-8,Threat awareness,Security operations,Pending
+OCCF-0182,Detection & response,Risk-driven,RISK-8,Threat awareness,Security operations,Pending
+OCCF-0183,Detection & response,Risk-driven,RISK-8,Threat awareness,Security operations,Pending
+OCCF-0184,Detection & response,Risk-driven,RISK-8,Threat awareness,Security operations,Pending
+OCCF-0185,Detection & response,Risk-driven,RISK-8,Threat awareness,Security operations,Pending
+OCCF-0186,Detection & response,Risk-driven,RISK-8,Threat awareness,Security operations,Pending
+OCCF-0187,Detection & response,Risk-driven,RISK-8,Vulnerability response,Security operations,Pending
+OCCF-0188,Detection & response,Risk-driven,RISK-8,Vulnerability response,Security operations,Pending
+OCCF-0189,Detection & response,Risk-driven,RISK-8,Vulnerability response,Security operations,Pending
+OCCF-0190,Detection & response,Risk-driven,RISK-8,Vulnerability response,Security operations,Pending
+OCCF-0191,Detection & response,Mandatory,MSA-7,Vulnerability response,Engineering lead,Pending
+OCCF-0192,Detection & response,Mandatory,MSA-7,Vulnerability response,Engineering lead,Pending
+OCCF-0193,Detection & response,Risk-driven,RISK-8,Vulnerability response,Security operations,Pending
+OCCF-0194,Detection & response,Risk-driven,RISK-8,Vulnerability response,Security operations,Pending
+OCCF-0195,Detection & response,Mandatory,MSA-7,Vulnerability response,Engineering lead,Pending
+OCCF-0196,Detection & response,Mandatory,MSA-7,Vulnerability response,Engineering lead,Pending
+OCCF-0197,Detection & response,Risk-driven,RISK-8,Vulnerability response,Security operations,Pending
+OCCF-0198,Detection & response,Risk-driven,RISK-8,Vulnerability response,Security operations,Pending
+OCCF-0199,Detection & response,Risk-driven,RISK-8,Vulnerability response,Security operations,Pending
+OCCF-0200,Detection & response,Risk-driven,RISK-8,Vulnerability response,Security operations,Pending
+OCCF-0201,Detection & response,Mandatory,MSA-7,Vulnerability response,Engineering lead,Pending
+OCCF-0202,Detection & response,Mandatory,MSA-7,Vulnerability response,Engineering lead,Pending
+OCCF-0203,Governance,Risk-driven,RISK-1,Assurance,Risk office,Pending
+OCCF-0204,Governance,Mandatory,MSA-1,Assurance,Assurance lead,Pending
+OCCF-0205,Governance,Mandatory,MSA-1,Assurance,Assurance lead,Pending
+OCCF-0206,Governance,Voluntarily adopted,VOL-1,Assurance,CISO,Pending
+OCCF-0207,Governance,Risk-driven,RISK-1,Assurance,Risk office,Pending
+OCCF-0208,Governance,Mandatory,MSA-1,Assurance,Assurance lead,Pending
+OCCF-0209,Governance,Risk-driven,RISK-1,Assurance,Risk office,Pending
+OCCF-0210,Governance,Voluntarily adopted,VOL-1,Assurance,CISO,Pending
+OCCF-0211,Governance,Mandatory,MSA-1,Assurance,Assurance lead,Pending
+OCCF-0212,Governance,Mandatory,MSA-1,Assurance,Assurance lead,Pending
+OCCF-0213,Governance,Mandatory,MSA-1,Assurance,Assurance lead,Pending
+OCCF-0214,Governance,Risk-driven,RISK-1,Control testing,Risk office,Pending
+OCCF-0215,Governance,Mandatory,MSA-1,Control testing,Assurance lead,Pending
+OCCF-0216,Governance,Voluntarily adopted,VOL-1,Control testing,CISO,Pending
+OCCF-0217,Governance,Risk-driven,RISK-1,Control testing,Risk office,Pending
+OCCF-0218,Governance,Risk-driven,RISK-1,Control testing,Risk office,Pending
+OCCF-0219,Governance,Risk-driven,RISK-1,Control testing,Risk office,Pending
+OCCF-0220,Governance,Mandatory,MSA-1,Control testing,Assurance lead,Pending
+OCCF-0221,Governance,Risk-driven,RISK-1,Control testing,Risk office,Pending
+OCCF-0222,Governance,Risk-driven,RISK-1,Delivery planning,Risk office,Pending
+OCCF-0223,Governance,Risk-driven,RISK-1,Delivery planning,Risk office,Pending
+OCCF-0224,Governance,Risk-driven,RISK-1,Delivery planning,Risk office,Pending
+OCCF-0225,Governance,Risk-driven,RISK-1,Delivery planning,Risk office,Pending
+OCCF-0226,Governance,Mandatory,NY-1,Program oversight,CISO,Pending
+OCCF-0227,Governance,Voluntarily adopted,VOL-1,Program oversight,CISO,Pending
+OCCF-0228,Governance,Voluntarily adopted,VOL-1,Program oversight,CISO,Pending
+OCCF-0229,Governance,Voluntarily adopted,VOL-1,Program oversight,CISO,Pending
+OCCF-0230,Governance,Voluntarily adopted,VOL-1,Program oversight,CISO,Pending
+OCCF-0231,Governance,Risk-driven,RISK-1,Program oversight,Risk office,Pending
+OCCF-0232,Governance,Risk-driven,RISK-1,Program oversight,Risk office,Pending
+OCCF-0233,Governance,Risk-driven,RISK-1,Program oversight,Risk office,Pending
+OCCF-0234,Governance,Risk-driven,RISK-1,Program oversight,Risk office,Pending
+OCCF-0235,Governance,Voluntarily adopted,VOL-1,Program oversight,CISO,Pending
+OCCF-0236,Governance,Voluntarily adopted,VOL-1,Program oversight,CISO,Pending
+OCCF-0237,Governance,Risk-driven,RISK-1,Program oversight,Risk office,Pending
+OCCF-0238,Governance,Risk-driven,RISK-1,Program oversight,Risk office,Pending
+OCCF-0239,Governance,Voluntarily adopted,VOL-1,Program oversight,CISO,Pending
+OCCF-0240,Governance,Voluntarily adopted,VOL-1,Risk decisions,CISO,Pending
+OCCF-0241,Governance,Risk-driven,RISK-1,Risk decisions,Risk office,Pending
+OCCF-0242,Governance,Risk-driven,RISK-1,Risk decisions,Risk office,Pending
+OCCF-0243,Governance,Risk-driven,RISK-1,Risk decisions,Risk office,Pending
+OCCF-0244,Governance,Voluntarily adopted,VOL-1,Risk decisions,CISO,Pending
+OCCF-0245,Governance,Voluntarily adopted,VOL-1,Risk decisions,CISO,Pending
+OCCF-0246,Governance,Voluntarily adopted,VOL-1,Risk decisions,CISO,Pending
+OCCF-0247,Governance,Voluntarily adopted,VOL-1,Risk decisions,CISO,Pending
+OCCF-0248,Governance,Voluntarily adopted,VOL-1,Risk decisions,CISO,Pending
+OCCF-0249,Governance,Voluntarily adopted,VOL-1,Risk decisions,CISO,Pending
+OCCF-0250,Governance,Voluntarily adopted,VOL-1,Risk decisions,CISO,Pending
+OCCF-0251,Governance,Risk-driven,RISK-1,Risk decisions,Risk office,Pending
+OCCF-0252,Governance,Risk-driven,RISK-1,Risk decisions,Risk office,Pending
+OCCF-0253,People & identity,Risk-driven,RISK-5,Access misuse,Identity operations,Pending
+OCCF-0254,People & identity,Risk-driven,RISK-5,Access misuse,Identity operations,Pending
+OCCF-0255,People & identity,Mandatory,PAY-2,Access misuse,Application lead,Pending
+OCCF-0256,People & identity,Mandatory,MSA-2,Access misuse,IAM lead,Pending
+OCCF-0257,People & identity,Risk-driven,RISK-5,Access misuse,Identity operations,Pending
+OCCF-0258,People & identity,Mandatory,MSA-2,Access misuse,IAM lead,Pending
+OCCF-0259,People & identity,Risk-driven,RISK-5,Access misuse,Identity operations,Pending
+OCCF-0260,People & identity,Mandatory,MSA-2,Access misuse,IAM lead,Pending
+OCCF-0261,People & identity,Risk-driven,RISK-5,Access misuse,Identity operations,Pending
+OCCF-0262,People & identity,Mandatory,MSA-2,Access misuse,IAM lead,Pending
+OCCF-0263,People & identity,Risk-driven,RISK-5,Access misuse,Identity operations,Pending
+OCCF-0264,People & identity,Mandatory,MSA-2,Access misuse,IAM lead,Pending
+OCCF-0265,People & identity,Mandatory,MSA-2,Access misuse,IAM lead,Pending
+OCCF-0266,People & identity,Risk-driven,RISK-5,Access misuse,Identity operations,Pending
+OCCF-0267,People & identity,Mandatory,MSA-2,Access misuse,IAM lead,Pending
+OCCF-0268,People & identity,Mandatory,MSA-2,Access misuse,IAM lead,Pending
+OCCF-0269,People & identity,Mandatory,MSA-2,Access misuse,IAM lead,Pending
+OCCF-0270,People & identity,Risk-driven,RISK-5,Access misuse,Identity operations,Pending
+OCCF-0271,People & identity,Risk-driven,RISK-5,Access misuse,Identity operations,Pending
+OCCF-0272,People & identity,Risk-driven,RISK-5,Access misuse,Identity operations,Pending
+OCCF-0273,People & identity,Risk-driven,RISK-5,Access misuse,Identity operations,Pending
+OCCF-0274,People & identity,Risk-driven,RISK-5,Access misuse,Identity operations,Pending
+OCCF-0275,People & identity,Risk-driven,RISK-5,Access misuse,Identity operations,Pending
+OCCF-0276,People & identity,Risk-driven,RISK-5,Access misuse,Identity operations,Pending
+OCCF-0277,People & identity,Risk-driven,RISK-5,Access misuse,Identity operations,Pending
+OCCF-0278,People & identity,Risk-driven,RISK-5,Access misuse,Identity operations,Pending
+OCCF-0279,People & identity,Mandatory,MSA-3,Access misuse,Cloud lead,Pending
+OCCF-0280,People & identity,Risk-driven,RISK-5,Access misuse,Identity operations,Pending
+OCCF-0281,People & identity,Mandatory,MSA-2,Access misuse,IAM lead,Pending
+OCCF-0282,People & identity,Risk-driven,RISK-5,Access misuse,Identity operations,Pending
+OCCF-0283,People & identity,Risk-driven,RISK-5,Access misuse,Identity operations,Pending
+OCCF-0284,People & identity,Risk-driven,RISK-5,Access misuse,Identity operations,Pending
+OCCF-0285,People & identity,Mandatory,PAY-2,Access misuse,Application lead,Pending
+OCCF-0286,People & identity,Mandatory,MSA-2,Access misuse,IAM lead,Pending
+OCCF-0287,People & identity,Mandatory,MSA-2,Access misuse,IAM lead,Pending
+OCCF-0288,People & identity,Mandatory,MSA-2,Access misuse,IAM lead,Pending
+OCCF-0289,People & identity,Risk-driven,RISK-5,Staff readiness,Identity operations,Pending
+OCCF-0290,People & identity,Risk-driven,RISK-5,Staff readiness,Identity operations,Pending
+OCCF-0291,People & identity,Risk-driven,RISK-5,Staff readiness,Identity operations,Pending
+OCCF-0292,People & identity,Risk-driven,RISK-5,Staff readiness,Identity operations,Pending
+OCCF-0293,People & identity,Risk-driven,RISK-5,Staff readiness,Identity operations,Pending
+OCCF-0294,People & identity,Risk-driven,RISK-5,Staff readiness,Identity operations,Pending
+OCCF-0295,People & identity,Risk-driven,RISK-5,Staff readiness,Identity operations,Pending
+OCCF-0296,People & identity,Risk-driven,RISK-5,Staff readiness,Identity operations,Pending
+OCCF-0297,People & identity,Risk-driven,RISK-5,Staff readiness,Identity operations,Pending
+OCCF-0298,People & identity,Risk-driven,RISK-5,Workforce risk,Identity operations,Pending
+OCCF-0299,People & identity,Risk-driven,RISK-5,Workforce risk,Identity operations,Pending
+OCCF-0300,People & identity,Risk-driven,RISK-5,Workforce risk,Identity operations,Pending
+OCCF-0301,People & identity,Risk-driven,RISK-5,Workforce risk,Identity operations,Pending
+OCCF-0302,People & identity,Risk-driven,RISK-5,Workforce risk,Identity operations,Pending
+OCCF-0303,People & identity,Risk-driven,RISK-5,Workforce risk,Identity operations,Pending
+OCCF-0304,People & identity,Risk-driven,RISK-5,Workforce risk,Identity operations,Pending
+OCCF-0305,People & identity,Risk-driven,RISK-5,Workforce risk,Identity operations,Pending
+OCCF-0306,People & identity,Risk-driven,RISK-5,Workforce risk,Identity operations,Pending
+OCCF-0307,People & identity,Risk-driven,RISK-5,Workforce risk,Identity operations,Pending
+OCCF-0308,People & identity,Risk-driven,RISK-5,Workforce risk,Identity operations,Pending
+OCCF-0309,People & identity,Risk-driven,RISK-5,Workforce risk,Identity operations,Pending
+OCCF-0310,People & identity,Mandatory,MSA-2,Workforce risk,IAM lead,Pending
+OCCF-0311,Product delivery,Risk-driven,RISK-9,Change integrity,Product Engineering,Pending
+OCCF-0312,Product delivery,Mandatory,MSA-7,Change integrity,Engineering lead,Pending
+OCCF-0313,Product delivery,Risk-driven,RISK-9,Change integrity,Product Engineering,Pending
+OCCF-0314,Product delivery,Mandatory,MSA-7,Change integrity,Engineering lead,Pending
+OCCF-0315,Product delivery,Risk-driven,RISK-9,Change integrity,Product Engineering,Pending
+OCCF-0316,Product delivery,Risk-driven,RISK-9,Change integrity,Product Engineering,Pending
+OCCF-0317,Product delivery,Mandatory,MSA-7,Change integrity,Engineering lead,Pending
+OCCF-0318,Product delivery,Risk-driven,RISK-9,Change integrity,Product Engineering,Pending
+OCCF-0319,Product delivery,Risk-driven,RISK-9,Change integrity,Product Engineering,Pending
+OCCF-0320,Product delivery,Risk-driven,RISK-9,Change integrity,Product Engineering,Pending
+OCCF-0321,Product delivery,Risk-driven,RISK-9,Merchant web services,Product Engineering,Pending
+OCCF-0322,Product delivery,Risk-driven,RISK-9,Merchant web services,Product Engineering,Pending
+OCCF-0323,Product delivery,Risk-driven,RISK-9,Merchant web services,Product Engineering,Pending
+OCCF-0324,Product delivery,Mandatory,PAY-2,Merchant web services,Application lead,Pending
+OCCF-0325,Product delivery,Risk-driven,RISK-9,Merchant web services,Product Engineering,Pending
+OCCF-0326,Product delivery,Risk-driven,RISK-9,Merchant web services,Product Engineering,Pending
+OCCF-0327,Product delivery,Mandatory,PAY-2,Merchant web services,Application lead,Pending
+OCCF-0328,Product delivery,Mandatory,PAY-2,Merchant web services,Application lead,Pending
+OCCF-0329,Product delivery,Risk-driven,RISK-9,Merchant web services,Product Engineering,Pending
+OCCF-0330,Product delivery,Risk-driven,RISK-9,Security design,Product Engineering,Pending
+OCCF-0331,Product delivery,Risk-driven,RISK-9,Security design,Product Engineering,Pending
+OCCF-0332,Product delivery,Risk-driven,RISK-9,Security design,Product Engineering,Pending
+OCCF-0333,Product delivery,Risk-driven,RISK-9,Security design,Product Engineering,Pending
+OCCF-0334,Product delivery,Risk-driven,RISK-9,Security design,Product Engineering,Pending
+OCCF-0335,Product delivery,Risk-driven,RISK-9,Security design,Product Engineering,Pending
+OCCF-0336,Product delivery,Risk-driven,RISK-9,Security design,Product Engineering,Pending
+OCCF-0337,Product delivery,Risk-driven,RISK-9,Security design,Product Engineering,Pending
+OCCF-0338,Product delivery,Risk-driven,RISK-9,Software integrity,Product Engineering,Pending
+OCCF-0339,Product delivery,Risk-driven,RISK-9,Software integrity,Product Engineering,Pending
+OCCF-0340,Product delivery,Risk-driven,RISK-9,Software integrity,Product Engineering,Pending
+OCCF-0341,Product delivery,Risk-driven,RISK-9,Software integrity,Product Engineering,Pending
+OCCF-0342,Product delivery,Voluntarily adopted,VOL-2,Software integrity,Security engineering,Pending
+OCCF-0343,Product delivery,Risk-driven,RISK-9,Software integrity,Product Engineering,Pending
+OCCF-0344,Product delivery,Risk-driven,RISK-9,Software integrity,Product Engineering,Pending
+OCCF-0345,Product delivery,Risk-driven,RISK-9,Software integrity,Product Engineering,Pending
+OCCF-0346,Product delivery,Risk-driven,RISK-9,Software integrity,Product Engineering,Pending
+OCCF-0347,Product delivery,Risk-driven,RISK-9,Software integrity,Product Engineering,Pending
+OCCF-0348,Product delivery,Mandatory,PAY-2,Software integrity,Application lead,Pending
+OCCF-0349,Product delivery,Risk-driven,RISK-9,Software integrity,Product Engineering,Pending
+OCCF-0350,Product delivery,Voluntarily adopted,VOL-2,Software integrity,Security engineering,Pending
+OCCF-0351,Product delivery,Risk-driven,RISK-9,Software integrity,Product Engineering,Pending
+OCCF-0352,Product delivery,Voluntarily adopted,VOL-2,Software integrity,Security engineering,Pending
+OCCF-0353,Product delivery,Voluntarily adopted,VOL-2,Software integrity,Security engineering,Pending
+OCCF-0354,Product delivery,Voluntarily adopted,VOL-2,Software integrity,Security engineering,Pending
+OCCF-0355,Product delivery,Risk-driven,RISK-9,Software integrity,Product Engineering,Pending
+OCCF-0356,Product delivery,Risk-driven,RISK-9,Software integrity,Product Engineering,Pending
+OCCF-0357,Product delivery,Risk-driven,RISK-9,Software integrity,Product Engineering,Pending
+OCCF-0358,Product delivery,Risk-driven,RISK-9,Software integrity,Product Engineering,Pending
+OCCF-0359,Product delivery,Risk-driven,RISK-9,Software integrity,Product Engineering,Pending
+OCCF-0360,Product delivery,Risk-driven,RISK-9,Software integrity,Product Engineering,Pending
+OCCF-0361,Service continuity,Risk-driven,RISK-3,Operations,Service operations,Pending
+OCCF-0362,Service continuity,Risk-driven,RISK-3,Operations,Service operations,Pending
+OCCF-0363,Service continuity,Risk-driven,RISK-3,Operations,Service operations,Pending
+OCCF-0364,Service continuity,Risk-driven,RISK-3,Operations,Service operations,Pending
+OCCF-0365,Service continuity,Risk-driven,RISK-3,Operations,Service operations,Pending
+OCCF-0366,Service continuity,Risk-driven,RISK-3,Operations,Service operations,Pending
+OCCF-0367,Service continuity,Risk-driven,RISK-3,Recovery,Service operations,Pending
+OCCF-0368,Service continuity,Mandatory,MSA-5,Recovery,Service owner,Pending
+OCCF-0369,Service continuity,Mandatory,MSA-5,Recovery,Service owner,Pending
+OCCF-0370,Service continuity,Risk-driven,RISK-3,Recovery,Service operations,Pending
+OCCF-0371,Service continuity,Risk-driven,RISK-3,Recovery,Service operations,Pending
+OCCF-0372,Service continuity,Risk-driven,RISK-3,Recovery,Service operations,Pending
+OCCF-0373,Service continuity,Mandatory,MSA-5,Recovery,Service owner,Pending
+OCCF-0374,Service continuity,Risk-driven,RISK-3,Recovery,Service operations,Pending
+OCCF-0375,Service continuity,Risk-driven,RISK-3,Recovery,Service operations,Pending
+OCCF-0376,Service continuity,Risk-driven,RISK-3,Recovery,Service operations,Pending
+OCCF-0377,Service continuity,Mandatory,MSA-5,Recovery,Service owner,Pending
+OCCF-0378,Service continuity,Risk-driven,RISK-3,Recovery,Service operations,Pending
+OCCF-0379,Service continuity,Mandatory,MSA-5,Recovery,Service owner,Pending
+OCCF-0380,Service continuity,Mandatory,MSA-5,Recovery,Service owner,Pending
+OCCF-0381,Service continuity,Mandatory,MSA-5,Recovery,Service owner,Pending
+OCCF-0382,Service continuity,Mandatory,MSA-5,Recovery,Service owner,Pending
+OCCF-0383,Service continuity,Mandatory,MSA-5,Recovery,Service owner,Pending
+OCCF-0384,Service continuity,Risk-driven,RISK-3,Recovery,Service operations,Pending
+OCCF-0385,Service continuity,Mandatory,MSA-5,Recovery,Service owner,Pending
+OCCF-0386,Service continuity,Risk-driven,RISK-3,Service capacity,Service operations,Pending
+OCCF-0387,Service continuity,Risk-driven,RISK-3,Service capacity,Service operations,Pending
+OCCF-0388,Service continuity,Risk-driven,RISK-3,Service capacity,Service operations,Pending
+OCCF-0389,Service continuity,Risk-driven,RISK-3,Service capacity,Service operations,Pending
+OCCF-0390,Service continuity,Risk-driven,RISK-3,Service capacity,Service operations,Pending
+OCCF-0391,Service continuity,Risk-driven,RISK-3,Service maintenance,Service operations,Pending
+OCCF-0392,Service continuity,Risk-driven,RISK-3,Service maintenance,Service operations,Pending
+OCCF-0393,Service continuity,Risk-driven,RISK-3,Service maintenance,Service operations,Pending
+OCCF-0394,Service continuity,Risk-driven,RISK-3,Service maintenance,Service operations,Pending
+OCCF-0395,Supply chain,Risk-driven,RISK-6,Provider exposure,Vendor management,Pending
+OCCF-0396,Supply chain,Risk-driven,RISK-6,Provider exposure,Vendor management,Pending
+OCCF-0397,Supply chain,Risk-driven,RISK-6,Provider exposure,Vendor management,Pending
+OCCF-0398,Supply chain,Mandatory,DPA-2,Provider exposure,Vendor manager,Pending
+OCCF-0399,Supply chain,Risk-driven,RISK-6,Provider exposure,Vendor management,Pending
+OCCF-0400,Supply chain,Mandatory,DPA-2,Provider exposure,Vendor manager,Pending
+OCCF-0401,Supply chain,Mandatory,PAY-1,Provider exposure,Payments lead,Pending
+OCCF-0402,Supply chain,Risk-driven,RISK-6,Provider exposure,Vendor management,Pending
+OCCF-0403,Supply chain,Risk-driven,RISK-6,Provider exposure,Vendor management,Pending
+OCCF-0404,Supply chain,Mandatory,DPA-2,Provider exposure,Vendor manager,Pending
+OCCF-0405,Supply chain,Risk-driven,RISK-6,Provider exposure,Vendor management,Pending
+OCCF-0406,Supply chain,Risk-driven,RISK-6,Provider exposure,Vendor management,Pending
+OCCF-0407,Supply chain,Mandatory,DPA-2,Provider exposure,Vendor manager,Pending
+OCCF-0408,Supply chain,Mandatory,DPA-2,Provider exposure,Vendor manager,Pending
+OCCF-0409,Supply chain,Mandatory,PAY-1,Provider exposure,Payments lead,Pending
+OCCF-0410,Supply chain,Risk-driven,RISK-6,Provider exposure,Vendor management,Pending
+OCCF-0411,Supply chain,Mandatory,DPA-2,Provider exposure,Vendor manager,Pending
+OCCF-0412,Supply chain,Risk-driven,RISK-6,Provider exposure,Vendor management,Pending
+OCCF-0413,Supply chain,Risk-driven,RISK-6,Provider exposure,Vendor management,Pending
+OCCF-0414,Supply chain,Mandatory,MSA-6,Provider exposure,Incident lead,Pending
+OCCF-0415,Supply chain,Risk-driven,RISK-6,Provider exposure,Vendor management,Pending
+OCCF-0416,Support assistant,Voluntarily adopted,VOL-3,Support automation,AI lead,Pending
+OCCF-0417,Support assistant,Voluntarily adopted,VOL-3,Support automation,AI lead,Pending
+OCCF-0418,Support assistant,Voluntarily adopted,VOL-3,Support automation,AI lead,Pending
+OCCF-0419,Support assistant,Risk-driven,RISK-4,Support automation,Customer Success,Pending
+OCCF-0420,Support assistant,Voluntarily adopted,VOL-3,Support automation,AI lead,Pending
+OCCF-0421,Support assistant,Voluntarily adopted,VOL-3,Support automation,AI lead,Pending
+OCCF-0422,Support assistant,Risk-driven,RISK-4,Support automation,Customer Success,Pending
+OCCF-0423,Support assistant,Mandatory,DPA-3,Support automation,Customer Success,Pending
+OCCF-0424,Support assistant,Mandatory,DPA-3,Support automation,Customer Success,Pending
+OCCF-0425,Support assistant,Mandatory,DPA-3,Support automation,Customer Success,Pending
