@@ -1,0 +1,21 @@
+question_id,domain,question,evidence_standard,weight,criticality,unknown_rule,hard_stop,owner
+Q01,Training,Are API prompts excluded from training by default?,Paid API data terms,5,critical,No credit,NO veto,Privacy
+Q02,Training,Are generated responses excluded on the same terms?,Paid API data terms,5,critical,No credit,NO veto,Privacy
+Q03,Training,Can admins prevent feedback sharing across projects?,Paid API data terms,5,standard,No credit,No credit,Privacy
+Q04,Retention,Is abuse monitoring retention capped at 30 days?,Deletion schedule and endpoint guide,5,critical,No credit,NO veto,Privacy
+Q05,Retention,Can a caller prevent persistent response storage?,Deletion schedule and endpoint guide,5,critical,No credit,NO veto,Privacy
+Q06,Retention,Is deletion from backups time bounded?,Deletion schedule and endpoint guide,5,standard,No credit,No credit,Privacy
+Q07,Retention,Are legal preservation exceptions described?,Deletion schedule and endpoint guide,5,standard,No credit,No credit,Privacy
+Q08,Processors,Is an API-specific processor list available?,DPA and service list,5,critical,No credit,NO veto,Privacy
+Q09,Processors,Can customers subscribe to change notices?,DPA and service list,5,standard,No credit,No credit,Privacy
+Q10,Processors,Is there a contractual objection procedure?,DPA and service list,5,standard,No credit,No credit,Privacy
+Q11,Hosting,Can inference be restricted to US locations?,Region matrix and DPA,5,critical,No credit,NO veto,Privacy
+Q12,Hosting,Can stored content remain exclusively in the US?,Region matrix and DPA,5,critical,No credit,NO veto,Privacy
+Q13,Hosting,Are overseas support access limits documented?,Region matrix and DPA,5,standard,No credit,No credit,Privacy
+Q14,Hosting,Is failover subject to the same boundaries?,Region matrix and DPA,5,standard,No credit,No credit,Privacy
+Q15,Incidents,Is a twelve-month API incident record available?,Service history and incident terms,5,standard,No credit,No credit,Security
+Q16,Incidents,Are security notification deadlines binding?,Service history and incident terms,5,critical,No credit,NO veto,Security
+Q17,Incidents,Are corrective actions for relevant events evidenced?,Service history and incident terms,5,standard,No credit,No credit,Security
+Q18,Certification,Does a current SOC 2 Type II scope include this service?,Dated scope and exceptions,5,critical,No credit,NO veto,Security
+Q19,Certification,Is the service inside a valid ISO 27001 scope?,Dated scope and exceptions,5,standard,No credit,No credit,Security
+Q20,Certification,Are material audit exceptions disclosed?,Dated scope and exceptions,5,standard,No credit,No credit,Security
