@@ -99,3 +99,23 @@ class LegalScreen(unittest.TestCase):
         for left, right in (("A", "B"), (None, None), ("", ""), ("A", None)):
             with self.assertRaisesRegex(ValueError, "tenant"):
                 check_context(left, right)
+
+
+class ScopeIntegrity(unittest.TestCase):
+    def test_exact_review_identifiers(self):
+        for number in (True, 1.0):
+            with self.subTest(number=number), self.assertRaises(ValueError):
+                render((replace(REVIEWS[0], number=number), *REVIEWS[1:]))
+
+    def test_case_context(self):
+        from development.support.workpaper import check_case_context
+
+        check_case_context("A", "A", "case-1", "case-1")
+        for args in (("A", "B", "1", "1"), ("A", "A", "1", "2"),
+                     ("A", "A", "", ""), ("A", "A", None, None),
+                     (" A", " A", "1", "1"), ("A", "A", "1\n", "1\n")):
+            with self.subTest(args=args), self.assertRaises(ValueError):
+                check_case_context(*args)
+
+    def test_scope_exclusions_visible(self):
+        self.assertIn("No payments, account changes or eligibility decisions", render())

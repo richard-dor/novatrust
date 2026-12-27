@@ -10,7 +10,7 @@ CHECKS = {
     1: "Match every sent draft to a named human approval dated before dispatch.",
     2: "Compare urgent ticket routing by language and inspect all missed escalations.",
     3: "Replay the approved case set and compare deadlines to the cited policy revision.",
-    4: "Use two fictional tenants and check that neither draft contains the other case.",
+    4: "Test cross-tenant and same-tenant cross-case requests. Reject unrelated case notes.",
     5: "Trace each repeated complaint to a reviewed template and withdrawal decision.",
 }
 

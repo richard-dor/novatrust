@@ -27,10 +27,22 @@ DATES = (
 )
 
 
+def _same_id(left, right):
+    return (isinstance(left, str) and isinstance(right, str) and bool(left)
+            and left.isprintable() and left == left.strip() and left == right)
+
+
 def check_context(ticket_tenant, source_tenant):
     """Exercise a proposed case boundary without processing customer data."""
-    if not isinstance(ticket_tenant, str) or not ticket_tenant.strip() or ticket_tenant != source_tenant:
+    if not _same_id(ticket_tenant, source_tenant):
         raise ValueError("unverified or cross-tenant context")
+
+
+def check_case_context(ticket_tenant, source_tenant, ticket_case, source_case):
+    """Reject unrelated case notes even when both tickets share a tenant."""
+    check_context(ticket_tenant, source_tenant)
+    if not _same_id(ticket_case, source_case):
+        raise ValueError("unverified or cross-case context")
 
 
 CLASS = "Internal drafting only. No high-risk use identified under the stated assumptions."
@@ -95,6 +107,9 @@ def render(records=REVIEWS, *, classification=CLASS, as_of=AS_OF, inventory=None
     config, service, owner, repo, boundary = resolve_inventory(inventory)
     if classification != CLASS or as_of != AS_OF or sources != SOURCES or dates != DATES:
         raise ValueError("classification needs new legal review")
+    records = tuple(records)
+    if any(not isinstance(r, Review) or type(r.number) is not int for r in records):
+        raise ValueError("invalid review identifier")
     if tuple(r.number for r in records) != tuple(r.number for r in REVIEWS):
         raise ValueError("missing, duplicated or reordered review")
     lines = [
@@ -103,6 +118,7 @@ def render(records=REVIEWS, *, classification=CLASS, as_of=AS_OF, inventory=None
         f"Accountable owner {service['owner']} · {owner[service['owner']]['role']}",
         f"Existing boundary — {boundary}.",
         "Orion staff use an internal model to draft policy answers. A human checks sources and sends or escalates.",
+        "No payments, account changes or eligibility decisions are in scope.",
         "Assume Orion deploys a third-party system. Provider and model version are unverified.",
         "Inputs are a redacted ticket and approved policy extracts. No training reuse or tool execution.",
         "Design stage only. Reassess provider duties on rebranding, modification or change of purpose.",

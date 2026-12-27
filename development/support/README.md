@@ -55,5 +55,7 @@ External standards references stay in the separate workpaper.
 
 The 26 December 2026 exercise uses a supplied review of the EU acts linked
 in the rendered screen. The original timetable is historical. Legal review
-is pending. The tenant comparison tests a proposed precondition only.
+is pending. The check_case_context helper compares fictional tenant and case IDs for
+case notes. It tests a proposed precondition only. It cannot authenticate
+identifiers or inspect a model response.
 It cannot verify isolation in any deployed retrieval service.
