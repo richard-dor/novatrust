@@ -116,8 +116,6 @@ def elements(stream, tag):
 
 def value(cell, strings):
     raw = cell.findtext(NS + "v")
-    if cell.find(NS + "f") is not None:
-        require(raw is not None and raw != "", "missing_formula_cache")
     kind = cell.get("t", "n")
     if kind == "inlineStr":
         return rich(cell)
@@ -157,6 +155,13 @@ def read_workbook(raw):
                         coord and int(coord[2]) == number and coord[1] not in record,
                         "cell_coordinate",
                     )
+                    if cell.find(NS + "f") is not None:
+                        cached = cell.findtext(NS + "v")
+                        if cached is None or cached == "":
+                            record[coord[1]] = {
+                                "formula_cache": "absent" if cached is None else "empty"
+                            }
+                            continue
                     content = value(cell, strings)
                     chars += len(content)
                     require(chars <= MAX_TEXT and len(content) <= 131072, "text_limit")
@@ -232,6 +237,17 @@ def signatures(profile, tables):
     return result
 
 
+def check_required_cells(row, columns):
+    """Never treat an unresolved value as blank or as mapping membership."""
+    for role, col in columns.items():
+        if role in ANNOTATIONS:
+            continue
+        observed = row.get(col, "")
+        if isinstance(observed, dict) and "formula_cache" in observed:
+            require(False, "missing_formula_cache")
+        require(isinstance(observed, str), "reconciliation_cell_error")
+
+
 def reconcile(workbook, profile, tables, populations):
     names, sheets = workbook
     reviewed = signatures(profile, tables)
@@ -273,9 +289,6 @@ def reconcile(workbook, profile, tables, populations):
             "labels": signature,
             "coordinates": {role: f"{col}{number}" for role, col in columns.items()},
         }
-        required_columns = [
-            col for role, col in columns.items() if role not in ANNOTATIONS
-        ]
         seen = set()
         for n, row in sheets[name].items():
             if n <= number or not row:
@@ -283,10 +296,7 @@ def reconcile(workbook, profile, tables, populations):
             if not table:
                 extra.append({"sheet": name, "row": n, "unresolved": row})
                 continue
-            require(
-                all(isinstance(row.get(col, ""), str) for col in required_columns),
-                "reconciliation_cell_error",
-            )
+            check_required_cells(row, columns)
             key = row.get(columns["id"])
             if not key:
                 issue("missing_row_id", name, columns["id"] + str(n), None, None)

@@ -182,8 +182,15 @@ def run(args):
     files = {}
     if args.inventory:
         status = "inventory_only"
+        unresolved = {"absent": 0, "empty": 0}
+        for rows in book[1].values():
+            for row in rows.values():
+                for cell in row.values():
+                    if isinstance(cell, dict) and "formula_cache" in cell:
+                        unresolved[cell["formula_cache"]] += 1
         files["inventory.json"] = {
             "rights": "restricted_local",
+            "unresolved_formula_caches": unresolved,
             "metadata": data.get("metadata"),
             "sheets": book[0],
             "preview": {k: dict(list(v.items())[:100]) for k, v in book[1].items()},

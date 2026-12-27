@@ -56,7 +56,12 @@ duplicate or unsafe member paths, symlinks, encryption, unsupported compression,
 DTD/entity declarations and invalid coordinates. It never follows external
 targets or runs formulas, macros or embedded objects. It reads shared, inline
 and cached scalar values without applying number formats or evaluating links.
-Missing formula caches block the run. OOXML errors retain an `error` key in
+Inventory counts absent and empty formula caches separately across selected
+sheets. The preview marks unresolved cells with a `formula_cache` field.
+Neither state can supply a header or an indexed ID, title, description or
+selected mapping. Required unresolved cells block publication of references.
+Annotation markers stay unresolved. Unselected columns supply no evidence.
+OOXML errors retain an `error` key in
 inventory and unresolved annotations. Errors cannot match header labels.
 An error in an indexed ID, control title, description or selected mapping
 cell stops reconciliation before publication, even in a cached formula. No attempt is made to prove cache freshness.

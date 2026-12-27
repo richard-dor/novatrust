@@ -431,6 +431,46 @@ class Adapter(unittest.TestCase):
             with patch.object(excel, limit, 1), self.assertRaises(Rejected):
                 excel.read_workbook(workbook())
 
+    def test_cache_inventory_counts_beyond_preview(self):
+        rows = sheets()
+        rows[excel.MAIN].extend([["example"]] * 1604)
+
+        def change(parts):
+            key = "xl/worksheets/sheet1.xml"
+            xml = parts[key]
+            for n in range(5, 1611):
+                tag = f'<row r="{n}">'
+                cache = "" if n == 5 else "<v/>"
+                cell = f'<c r="Z{n}"><f>1+1</f>{cache}</c>'
+                xml = xml.replace(tag, tag + cell)
+            parts[key] = xml
+
+        self.args.inventory = True
+        self.write_book(workbook(rows, change))
+        self.assertEqual(scf.run(self.args)["status"], "inventory_only")
+        result = self.output("inventory.json")
+        self.assertEqual(result["unresolved_formula_caches"], {"absent": 1, "empty": 1605})
+        preview = result["preview"][excel.MAIN]
+        self.assertEqual(len(preview), 100)
+        self.assertEqual(preview["5"]["Z"], {"formula_cache": "absent"})
+        self.assertEqual(preview["6"]["Z"], {"formula_cache": "empty"})
+        self.assertNotIn("1+1", json.dumps(result))
+        self.assertFalse((self.args.output / "references.json").exists())
+
+    def test_cache_role_boundaries(self):
+        for state in ("absent", "empty"):
+            marker = {"formula_cache": state}
+            for role in ("id", "title", "description", "map:LAB-PUB"):
+                with self.subTest(state=state, role=role):
+                    with self.assertRaisesRegex(Rejected, "missing_formula_cache"):
+                        excel.check_required_cells({"B": marker}, {role: "B"})
+            excel.check_required_cells({"B": marker}, {"legacy_id": "B"})
+            excel.check_required_cells({"B": marker, "C": "ok"}, {"id": "C"})
+            with self.assertRaises(Rejected):
+                excel.header({1: {"B": marker}}, {"id": "Label"})
+        with self.assertRaisesRegex(Rejected, "reconciliation_cell_error"):
+            excel.check_required_cells({"B": {"error": "#N/A"}}, {"id": "B"})
+
     def test_formula_cache_and_shared_strings(self):
         def change(parts):
             sheet = "xl/worksheets/sheet1.xml"
@@ -446,8 +486,10 @@ class Adapter(unittest.TestCase):
             )
 
         cache = ""
+        row = excel.read_workbook(workbook(change=change))[1][excel.MAIN][6]
+        self.assertEqual(row["B"], {"formula_cache": "absent"})
         with self.assertRaisesRegex(Rejected, "missing_formula_cache"):
-            excel.read_workbook(workbook(change=change))
+            excel.check_required_cells(row, {"id": "B"})
         cache = "<v>LAB-B</v>"
         self.write_book(workbook(change=change))
         self.assertEqual(scf.run(self.args)["status"], "reconciled")

@@ -157,7 +157,11 @@ CPU in seconds) and exit code (negative for termination by signal).
 A signal, exhausted limit or missing measurement blocks acceptance.
 Preserve failure evidence locally and review before retrying.
 
-Review `inventory-01/inventory.json` locally. It contains metadata, sheet
+Review `inventory-01/inventory.json` locally. The `unresolved_formula_caches`
+counts cover all selected rows, including rows beyond the preview. Treat
+absent and empty `formula_cache` markers as unknown. Never use one as a
+header, ID, title, description or mapping. Review unresolved annotations.
+The inventory contains metadata, sheet
 names and up to the first 100 stored rows per selected sheet keyed by row
 number and column letters. Use a local text editor to create
 `$PRIVATE/signatures.json` following the **shape only** of the
