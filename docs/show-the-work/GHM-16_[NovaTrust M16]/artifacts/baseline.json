@@ -1,0 +1,20 @@
+{
+  "M16": {
+    "id": "AWS-B", "date": "2026-12-10", "profile": "aws-exercise", "edition": "v1",
+    "records": [
+      {"asset":"AWS01","rule":"PATCH","result":"fail"},
+      {"asset":"AWS01","rule":"SUPPORT","result":"pass"},
+      {"asset":"AWS02","rule":"PATCH","result":"pass"},
+      {"asset":"AWS02","rule":"SUPPORT","result":"fail"}
+    ]
+  },
+  "M21": {
+    "id": "LAB-B", "date": "2026-12-10", "profile": "linux-exercise", "edition": "v1",
+    "records": [
+      {"asset":"LAB01","rule":"AUDIT","result":"fail"},
+      {"asset":"LAB01","rule":"IDLE","result":"fail"},
+      {"asset":"LAB01","rule":"CLOCK","result":"pass"},
+      {"asset":"LAB01","rule":"ARCHIVE","result":"error"}
+    ]
+  }
+}
