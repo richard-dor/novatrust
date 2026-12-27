@@ -57,6 +57,8 @@ snapshot cannot establish operating effectiveness over a period.
 
 ## M07 | Provisional payment flow
 
+[Online-store scoping exercise and evidence comparison](../capabilities/M07.md)
+
 Assume the customer browser follows a SYS001 redirect to SYS005, submits card
 details there and returns a token to SYS001 on SYS003. Confirm redirects, script
 ownership, callbacks, logs and backups before excluding any component. Include
@@ -116,4 +118,4 @@ Original generic examples only. Installed runtime dependency metadata reports MI
 except typing_extensions (PSF-2.0). No scanner code is bundled. Targeted Git history
 and staged checks cover common key patterns only. Main reported unprotected at
 inspection. Maintainer review of branding, licensing, branch settings, secret
-protection and release authorization remains open. Preserve M15–M30 as unknown.
+protection and release authorization remains open. At that milestone M15–M30 were unknown. See the [current roadmap](../roadmap.md).

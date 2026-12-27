@@ -1,0 +1,35 @@
+[
+  {
+    "synthetic": true,
+    "digest": "959d71ff88c8f5202f8ac87ac15e5d81220bceeff3a7044222166cbc4cf72f08",
+    "as_of": "2026-12-15",
+    "rules": {
+      "CTL04": "BLOCK",
+      "CTL03": "ALLOW",
+      "CTL05": "ALLOW"
+    },
+    "decision": "BLOCK"
+  },
+  {
+    "synthetic": true,
+    "digest": "959d71ff88c8f5202f8ac87ac15e5d81220bceeff3a7044222166cbc4cf72f08",
+    "as_of": "2026-12-15",
+    "rules": {
+      "CTL04": "EXCEPTION",
+      "CTL03": "ALLOW",
+      "CTL05": "ALLOW"
+    },
+    "decision": "EXCEPTION"
+  },
+  {
+    "synthetic": true,
+    "digest": "959d71ff88c8f5202f8ac87ac15e5d81220bceeff3a7044222166cbc4cf72f08",
+    "as_of": "2026-12-16",
+    "rules": {
+      "CTL04": "BLOCK",
+      "CTL03": "ALLOW",
+      "CTL05": "ALLOW"
+    },
+    "decision": "BLOCK"
+  }
+]

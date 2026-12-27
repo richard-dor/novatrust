@@ -1,0 +1,60 @@
+<svg width="545pt" height="131pt"
+ viewBox="0.00 0.00 545.44 131.44" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18.72 112.72)">
+<polygon fill="#f5f8fc" stroke="transparent" points="-18.72,18.72 -18.72,-112.72 526.72,-112.72 526.72,18.72 -18.72,18.72"/>
+
+<g id="node1" class="node">
+
+<path fill="#dceafa" stroke="#dceafa" stroke-width="1.2" d="M141.5,-94C141.5,-94 16.5,-94 16.5,-94 10.5,-94 4.5,-88 4.5,-82 4.5,-82 4.5,-69 4.5,-69 4.5,-63 10.5,-57 16.5,-57 16.5,-57 141.5,-57 141.5,-57 147.5,-57 153.5,-63 153.5,-69 153.5,-69 153.5,-82 153.5,-82 153.5,-88 147.5,-94 141.5,-94"/>
+<text text-anchor="middle" x="79" y="-71.8" font-family="DejaVu Sans" font-size="14.00" fill="#153752">Monthly schedule</text>
+</g>
+
+<g id="node3" class="node">
+
+<path fill="#123556" stroke="#123556" stroke-width="1.2" d="M313,-65C313,-65 207,-65 207,-65 201,-65 195,-59 195,-53 195,-53 195,-40 195,-40 195,-34 201,-28 207,-28 207,-28 313,-28 313,-28 319,-28 325,-34 325,-40 325,-40 325,-53 325,-53 325,-59 319,-65 313,-65"/>
+<text text-anchor="middle" x="260" y="-42.8" font-family="DejaVu Sans" font-size="14.00" fill="#ffffff">Receipt checks</text>
+</g>
+
+<g id="edge1" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M153.58,-63.58C164.71,-61.78 176.17,-59.92 187.26,-58.12"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="187.88,-60.68 194.86,-56.89 187.04,-55.5 187.88,-60.68"/>
+</g>
+
+<g id="node2" class="node">
+
+<path fill="#dceafa" stroke="#dceafa" stroke-width="1.2" d="M146,-37C146,-37 12,-37 12,-37 6,-37 0,-31 0,-25 0,-25 0,-12 0,-12 0,-6 6,0 12,0 12,0 146,0 146,0 152,0 158,-6 158,-12 158,-12 158,-25 158,-25 158,-31 152,-37 146,-37"/>
+<text text-anchor="middle" x="79" y="-14.8" font-family="DejaVu Sans" font-size="14.00" fill="#153752">Evidence snapshot</text>
+</g>
+
+<g id="edge2" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M158.25,-30.74C167.9,-32.25 177.73,-33.79 187.27,-35.28"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="187.05,-37.9 194.86,-36.47 187.86,-32.71 187.05,-37.9"/>
+</g>
+
+<g id="node4" class="node">
+
+<path fill="#d3f3eb" stroke="#d3f3eb" stroke-width="1.2" d="M481.5,-94C481.5,-94 388.5,-94 388.5,-94 382.5,-94 376.5,-88 376.5,-82 376.5,-82 376.5,-69 376.5,-69 376.5,-63 382.5,-57 388.5,-57 388.5,-57 481.5,-57 481.5,-57 487.5,-57 493.5,-63 493.5,-69 493.5,-69 493.5,-82 493.5,-82 493.5,-88 487.5,-94 481.5,-94"/>
+<text text-anchor="middle" x="435" y="-71.8" font-family="DejaVu Sans" font-size="14.00" fill="#07564a">Filed receipts</text>
+</g>
+
+<g id="edge3" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M325.42,-57.3C339.52,-59.66 354.47,-62.17 368.61,-64.54"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="368.54,-67.19 376.37,-65.84 369.41,-62.01 368.54,-67.19"/>
+</g>
+
+<g id="node5" class="node">
+
+<path fill="#ffeac6" stroke="#ffeac6" stroke-width="1.2" d="M496,-37C496,-37 374,-37 374,-37 368,-37 362,-31 362,-25 362,-25 362,-12 362,-12 362,-6 368,0 374,0 374,0 496,0 496,0 502,0 508,-6 508,-12 508,-12 508,-25 508,-25 508,-31 502,-37 496,-37"/>
+<text text-anchor="middle" x="435" y="-14.8" font-family="DejaVu Sans" font-size="14.00" fill="#753f04">Missing evidence</text>
+</g>
+
+<g id="edge4" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M325.42,-36.07C334.91,-34.54 344.78,-32.94 354.54,-31.36"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="354.98,-33.95 361.96,-30.16 354.14,-28.77 354.98,-33.95"/>
+</g>
+</g>
+</svg>
