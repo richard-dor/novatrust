@@ -1,0 +1,13 @@
+{
+  "timestamp": 1797292800,
+  "asset": "arn:aws:s3:::orion-example",
+  "encryption": "aws:kms",
+  "tls_required": true,
+  "access_logging": true,
+  "versioning": "Enabled",
+  "log_retention_days": 30,
+  "replication": "Enabled",
+  "last_restore_age_days": null,
+  "policy_review_age_days": 12,
+  "delete_protection": false
+}

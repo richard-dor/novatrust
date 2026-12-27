@@ -1,0 +1,551 @@
+{
+  "clauses": {
+    "O1": {
+      "customer": "C001",
+      "position": "Approved by Legal",
+      "text": "Revoke departed access and authorize protected accounts."
+    },
+    "O2": {
+      "customer": "C001",
+      "position": "Negotiate processor boundary",
+      "text": "Restrict storage and protect payment transfers."
+    },
+    "O3": {
+      "customer": "C001",
+      "position": "Negotiate retention period",
+      "text": "Retain audit records and test recovery."
+    }
+  },
+  "controls": {
+    "CTL01": {
+      "asset": "SYS002",
+      "iso27001": "A.5.18",
+      "nist80053": "AC-2",
+      "objective": "Disable departed accounts",
+      "pci": "8.2",
+      "risk": "R1",
+      "soc2": "CC6.2",
+      "test": "enabled"
+    },
+    "CTL02": {
+      "asset": "SYS002",
+      "iso27001": "A.8.2",
+      "nist80053": "AC-6",
+      "objective": "Approve privileged accounts",
+      "pci": "7.2",
+      "risk": "R1",
+      "soc2": "CC6.3",
+      "test": "approved"
+    },
+    "CTL03": {
+      "asset": "SYS004",
+      "iso27001": "A.8.24",
+      "nist80053": "SC-28",
+      "objective": "Encrypt evidence at rest",
+      "pci": "3.5",
+      "risk": "R2",
+      "soc2": "CC6.1",
+      "test": "encrypted"
+    },
+    "CTL04": {
+      "asset": "SYS004",
+      "iso27001": "A.8.3",
+      "nist80053": "AC-3",
+      "objective": "Block public evidence access",
+      "pci": "1.3",
+      "risk": "R2",
+      "soc2": "CC6.6",
+      "test": "private"
+    },
+    "CTL05": {
+      "asset": "SYS003",
+      "iso27001": "A.8.15",
+      "nist80053": "AU-12",
+      "objective": "Enable cloud audit logging",
+      "pci": "10.2",
+      "risk": "R3",
+      "soc2": "CC7.2",
+      "test": "logging"
+    },
+    "CTL06": {
+      "asset": "SYS002",
+      "iso27001": "A.8.5",
+      "nist80053": "IA-2",
+      "objective": "Require privileged MFA",
+      "pci": "8.4",
+      "risk": "R1",
+      "soc2": "CC6.1",
+      "test": "mfa"
+    },
+    "CTL07": {
+      "asset": "SYS001",
+      "iso27001": "A.8.24",
+      "nist80053": "SC-8",
+      "objective": "Require TLS to processor",
+      "pci": "4.2",
+      "risk": "R4",
+      "soc2": "CC6.7",
+      "test": "tls"
+    },
+    "CTL08": {
+      "asset": "SYS005",
+      "iso27001": "A.5.22",
+      "nist80053": "SA-9",
+      "objective": "Review processor assurance",
+      "pci": "12.8",
+      "risk": "R4",
+      "soc2": "CC9.2",
+      "test": "reviewed"
+    },
+    "CTL09": {
+      "asset": "SYS001",
+      "iso27001": "A.8.13",
+      "nist80053": "CP-9",
+      "objective": "Test payment restoration",
+      "pci": "12.10",
+      "risk": "R5",
+      "soc2": "CC7.5",
+      "test": "restored"
+    },
+    "CTL10": {
+      "asset": "SYS003",
+      "iso27001": "A.8.15",
+      "nist80053": "AU-11",
+      "objective": "Retain audit history",
+      "pci": "10.5",
+      "risk": "R3",
+      "soc2": "CC7.2",
+      "test": "retained"
+    }
+  },
+  "enterprise": "Orion Dynamics",
+  "exception": {},
+  "proposal": {
+    "asset": "SYS004",
+    "private": false
+  },
+  "ranking": [
+    {
+      "account": "A01",
+      "asset": "SYS002",
+      "control": "CTL01",
+      "date": "2026-12-15",
+      "id": "E11",
+      "modifications": 0,
+      "reliability": "direct",
+      "reviewed": true,
+      "score": 4,
+      "source": "access.SYS002",
+      "value": true
+    },
+    {
+      "asset": "SYS004",
+      "control": "CTL03",
+      "date": "2026-12-15",
+      "id": "E13",
+      "modifications": 0,
+      "reliability": "direct",
+      "reviewed": true,
+      "score": 4,
+      "source": "cloud-config.SYS004",
+      "value": true
+    },
+    {
+      "asset": "SYS004",
+      "control": "CTL04",
+      "date": "2026-12-15",
+      "id": "E14",
+      "modifications": 0,
+      "reliability": "direct",
+      "reviewed": true,
+      "score": 4,
+      "source": "cloud-config.SYS004",
+      "value": false
+    },
+    {
+      "account": "A02",
+      "asset": "SYS002",
+      "control": "CTL06",
+      "date": "2026-12-15",
+      "id": "E16",
+      "modifications": 0,
+      "reliability": "direct",
+      "reviewed": true,
+      "score": 4,
+      "source": "access.SYS002",
+      "value": true
+    },
+    {
+      "asset": "SYS001",
+      "control": "CTL07",
+      "date": "2026-12-15",
+      "id": "E17",
+      "modifications": 0,
+      "reliability": "direct",
+      "reviewed": true,
+      "score": 4,
+      "source": "cloud-config.SYS001",
+      "value": true
+    },
+    {
+      "account": "A01",
+      "asset": "SYS002",
+      "control": "CTL01",
+      "date": "2026-12-14",
+      "id": "E01",
+      "modifications": 0,
+      "reliability": "direct",
+      "reviewed": true,
+      "score": 3,
+      "source": "access.SYS002",
+      "value": true
+    },
+    {
+      "account": "A02",
+      "asset": "SYS002",
+      "control": "CTL02",
+      "date": "2026-12-14",
+      "id": "E02",
+      "modifications": 0,
+      "reliability": "direct",
+      "reviewed": true,
+      "score": 3,
+      "source": "access.SYS002",
+      "value": true
+    },
+    {
+      "asset": "SYS004",
+      "control": "CTL03",
+      "date": "2026-12-14",
+      "id": "E03",
+      "modifications": 0,
+      "reliability": "direct",
+      "reviewed": true,
+      "score": 3,
+      "source": "cloud-config.SYS004",
+      "value": true
+    },
+    {
+      "asset": "SYS003",
+      "control": "CTL05",
+      "date": "2026-12-14",
+      "id": "E05",
+      "modifications": 0,
+      "reliability": "direct",
+      "reviewed": true,
+      "score": 3,
+      "source": "cloud-config.SYS003",
+      "value": true
+    },
+    {
+      "asset": "SYS001",
+      "control": "CTL07",
+      "date": "2026-12-14",
+      "id": "E07",
+      "modifications": 0,
+      "reliability": "direct",
+      "reviewed": true,
+      "score": 3,
+      "source": "cloud-config.SYS001",
+      "value": true
+    },
+    {
+      "asset": "SYS003",
+      "control": "CTL10",
+      "date": "2026-12-14",
+      "id": "E10",
+      "modifications": 0,
+      "reliability": "direct",
+      "reviewed": true,
+      "score": 3,
+      "source": "cloud-config.SYS003",
+      "value": true
+    },
+    {
+      "asset": "SYS003",
+      "control": "CTL05",
+      "date": "2026-12-15",
+      "id": "E15",
+      "modifications": 0,
+      "reliability": "direct",
+      "reviewed": false,
+      "score": 3,
+      "source": "cloud-config.SYS003",
+      "value": true
+    },
+    {
+      "asset": "SYS001",
+      "control": "CTL09",
+      "date": "2026-12-15",
+      "id": "E19",
+      "modifications": 0,
+      "reliability": "attested",
+      "reviewed": true,
+      "score": 3,
+      "source": "cloud-config.SYS001",
+      "value": true
+    },
+    {
+      "asset": "SYS004",
+      "control": "CTL04",
+      "date": "2026-12-14",
+      "id": "E04",
+      "modifications": 0,
+      "reliability": "direct",
+      "reviewed": false,
+      "score": 2,
+      "source": "cloud-config.SYS004",
+      "value": true
+    },
+    {
+      "account": "A02",
+      "asset": "SYS002",
+      "control": "CTL06",
+      "date": "2026-12-14",
+      "id": "E06",
+      "modifications": 0,
+      "reliability": "direct",
+      "reviewed": false,
+      "score": 2,
+      "source": "access.SYS002",
+      "value": true
+    },
+    {
+      "account": "A02",
+      "asset": "SYS002",
+      "control": "CTL02",
+      "date": "2026-12-15",
+      "id": "E12",
+      "modifications": 1,
+      "reliability": "direct",
+      "reviewed": false,
+      "score": 2,
+      "source": "access.SYS002",
+      "value": false
+    },
+    {
+      "asset": "SYS005",
+      "control": "CTL08",
+      "date": "2026-12-14",
+      "id": "E08",
+      "modifications": 1,
+      "reliability": "attested",
+      "reviewed": true,
+      "score": 1,
+      "source": "cloud-config.SYS005",
+      "value": true
+    },
+    {
+      "asset": "SYS001",
+      "control": "CTL09",
+      "date": "2026-12-14",
+      "id": "E09",
+      "modifications": 0,
+      "reliability": "attested",
+      "reviewed": false,
+      "score": 1,
+      "source": "cloud-config.SYS001",
+      "value": true
+    },
+    {
+      "asset": "SYS005",
+      "control": "CTL08",
+      "date": "2026-12-15",
+      "id": "E18",
+      "modifications": 1,
+      "reliability": "attested",
+      "reviewed": false,
+      "score": 1,
+      "source": "cloud-config.SYS005",
+      "value": true
+    },
+    {
+      "asset": "SYS003",
+      "control": "CTL10",
+      "date": "2026-12-15",
+      "id": "E20",
+      "modifications": 0,
+      "reliability": "direct",
+      "reviewed": true,
+      "score": 0,
+      "source": "cloud-config.SYS003",
+      "value": null
+    }
+  ],
+  "results": [
+    {
+      "control": "CTL01",
+      "evidence": "E11",
+      "module": "M03",
+      "observed": true,
+      "owner": "P007",
+      "person": "P012",
+      "receipt": "received",
+      "source": "access.SYS002",
+      "status": "FAIL",
+      "subject": "A01",
+      "test": "enabled",
+      "timestamp": "2026-12-15T23:59:59Z"
+    },
+    {
+      "control": "CTL02",
+      "evidence": "E12",
+      "module": "M03",
+      "observed": false,
+      "owner": "P007",
+      "person": "P005",
+      "receipt": "received",
+      "source": "access.SYS002",
+      "status": "FAIL",
+      "subject": "A02",
+      "test": "approved",
+      "timestamp": "2026-12-15T23:59:59Z"
+    },
+    {
+      "control": "CTL03",
+      "evidence": "E13",
+      "module": "M09",
+      "observed": true,
+      "owner": "P003",
+      "person": null,
+      "receipt": "received",
+      "source": "cloud-config.SYS004",
+      "status": "PASS",
+      "subject": "SYS004",
+      "test": "encrypted",
+      "timestamp": "2026-12-15T23:59:59Z"
+    },
+    {
+      "control": "CTL04",
+      "evidence": "E14",
+      "module": "M09",
+      "observed": false,
+      "owner": "P003",
+      "person": null,
+      "receipt": "received",
+      "source": "cloud-config.SYS004",
+      "status": "FAIL",
+      "subject": "SYS004",
+      "test": "private",
+      "timestamp": "2026-12-15T23:59:59Z"
+    },
+    {
+      "control": "CTL05",
+      "evidence": "E15",
+      "module": "M09",
+      "observed": true,
+      "owner": "P002",
+      "person": null,
+      "receipt": "received",
+      "source": "cloud-config.SYS003",
+      "status": "PASS",
+      "subject": "SYS003",
+      "test": "logging",
+      "timestamp": "2026-12-15T23:59:59Z"
+    },
+    {
+      "control": "CTL06",
+      "evidence": "E16",
+      "module": "M03",
+      "observed": true,
+      "owner": "P007",
+      "person": "P005",
+      "receipt": "received",
+      "source": "access.SYS002",
+      "status": "PASS",
+      "subject": "A02",
+      "test": "mfa",
+      "timestamp": "2026-12-15T23:59:59Z"
+    },
+    {
+      "control": "CTL07",
+      "evidence": "E17",
+      "module": "M09",
+      "observed": true,
+      "owner": "P002",
+      "person": null,
+      "receipt": "received",
+      "source": "cloud-config.SYS001",
+      "status": "PASS",
+      "subject": "SYS001",
+      "test": "tls",
+      "timestamp": "2026-12-15T23:59:59Z"
+    },
+    {
+      "control": "CTL08",
+      "evidence": "E18",
+      "module": "M09",
+      "observed": true,
+      "owner": "P002",
+      "person": null,
+      "receipt": "received",
+      "source": "cloud-config.SYS005",
+      "status": "PASS",
+      "subject": "SYS005",
+      "test": "reviewed",
+      "timestamp": "2026-12-15T23:59:59Z"
+    },
+    {
+      "control": "CTL09",
+      "evidence": "E19",
+      "module": "M09",
+      "observed": true,
+      "owner": "P002",
+      "person": null,
+      "receipt": "received",
+      "source": "cloud-config.SYS001",
+      "status": "PASS",
+      "subject": "SYS001",
+      "test": "restored",
+      "timestamp": "2026-12-15T23:59:59Z"
+    },
+    {
+      "control": "CTL10",
+      "evidence": "E20",
+      "module": "M09",
+      "observed": null,
+      "owner": "P002",
+      "person": null,
+      "receipt": "missing",
+      "source": "cloud-config.SYS003",
+      "status": "UNKNOWN",
+      "subject": "SYS003",
+      "test": "retained",
+      "timestamp": "2026-12-15T23:59:59Z"
+    }
+  ],
+  "risks": {
+    "R1": {
+      "obligation": "O1",
+      "title": "Unauthorized workforce access"
+    },
+    "R2": {
+      "obligation": "O2",
+      "title": "Evidence exposure"
+    },
+    "R3": {
+      "obligation": "O3",
+      "title": "Undetected activity"
+    },
+    "R4": {
+      "obligation": "O2",
+      "title": "Processor compromise"
+    },
+    "R5": {
+      "obligation": "O3",
+      "title": "Payment outage"
+    }
+  },
+  "scanner": {
+    "control": "CTL04",
+    "evidence": "synthetic-001",
+    "module": "M09",
+    "source": "prowler-5.5.0",
+    "status": "FAIL",
+    "subject": "arn:aws:s3:::orion-example",
+    "timestamp": 1797292800
+  },
+  "storage_change": "BLOCK",
+  "synthetic": true,
+  "version": 2
+}
