@@ -19,7 +19,7 @@ I placed a policy check between an MCP client and two local staff tools for the 
 - [One-page agent standard](artifacts/agent-standard.md) and [six-rule crosswalk](artifacts/mapping.md)
 - [Enforcement configuration](../../../development/agent/policy.json) and [MCP server](../../../development/agent/gateway.py)
 - [Client, reviewer prompt and tool counter](../../../development/agent/demo.py) and [tests](../../../development/agent/test_gateway.py)
-- [Observed decisions](artifacts/decisions.jsonl), [seven-case results](artifacts/verification.csv) and [source fingerprints](artifacts/run.md)
+- [Decision and outcome trace](artifacts/decisions.jsonl), [failed tool trace](artifacts/failure.jsonl), [eight-case results](artifacts/verification.csv) and [source fingerprints](artifacts/run.md)
 
 **Run from the repository root** with Python 3.12 and the [isolated demo dependency](../../../development/agent/requirements.txt).
 
@@ -33,7 +33,9 @@ python3.12 -m venv .venv
 
 At the prompt inspect the draft. Type APPROVE within 120 seconds to queue it once. Any other answer stops the run. For the recorded automated scenario use `.venv/bin/python demo.py --simulate` instead. That option simulates a reviewer. The console path was tested with scripted input. Neither run proves a real person's identity.
 
-**Read the result.** Event 1 allowed a read. Event 2 blocked another tenant. Events 3–5 show the same request waiting for approval, entering the queue once and failing on replay. Event 6 tested an unlisted delivery tool, so the SDK can warn about an unknown tool. Event 7 lost its audit sink and blocked the read. The last record comes from the emergency observer.
+**Read the result.** In the simulated run, decisions 1 and 5 authorized a read and an approved queue action. Records 2 and 6 separately confirm success. Records 3, 4, 7 and 8 show a cross-tenant denial, pending approval, blocked replay and blocked delivery. The SDK can warn about the unlisted delivery tool. Record 9 shows an audit outage that prevented dispatch.
+
+**Reproduce a failed tool.** Run `.venv/bin/python demo.py --failure-demo`. The tool raises a synthetic exception. The client receives an MCP error. In this separate trace, decision 1 allows the read and outcome 2 records FAILURE. Match each outcome to its decision using decision_seq within the same trace. No outcome is expected for a blocked or pending action.
 
 ## 4. A picture is worth a thousand words
 

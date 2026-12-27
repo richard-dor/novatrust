@@ -77,3 +77,60 @@ class Controls(unittest.IsolatedAsyncioTestCase):
             config.read_text.side_effect = FileNotFoundError()
             with self.assertRaises(FileNotFoundError):
                 Gateway(self.tools, print)
+
+    async def test_decision_before_dispatch_and_success_after(self):
+        audit = []
+
+        def dispatch(name, rid):
+            self.assertEqual([e["decision"] for e in audit], ["ALLOW"])
+            return "private output"
+
+        self.g = Gateway(dispatch, audit.append)
+        self.assertEqual(await self.invoke("read_excerpt"), "ALLOW")
+        self.assertEqual([r["kind"] for r in audit], ["decision", "outcome"])
+        self.assertEqual(audit[1]["outcome"], "SUCCESS")
+        self.assertEqual(audit[1]["decision_seq"], audit[0]["seq"])
+        self.assertNotIn("private output", str(audit))
+
+    async def test_failure_receipt_and_no_retry_after_side_effect(self):
+        audit = []
+
+        def dispatch(name, rid):
+            self.tools(name, rid)
+            raise RuntimeError("private exception")
+
+        self.g = Gateway(dispatch, audit.append)
+        self.assertEqual(await self.invoke(), "REQUIRE_APPROVAL")
+        self.g.approve("R01", "P016")
+        reply = await self.g.call("queue_draft", dict(SCOPE, request="R01"))
+        self.assertTrue(reply.isError)
+        self.assertEqual(json.loads(reply.content[0].text),
+                         {"decision": "ALLOW", "outcome": "FAILURE"})
+        self.assertEqual(await self.invoke(), "BLOCK")
+        self.assertEqual(len(self.tools.queue), 1)
+        self.assertEqual([r["kind"] for r in audit],
+                         ["decision", "decision", "outcome", "decision"])
+        self.assertEqual(audit[2]["decision_seq"], 2)
+        self.assertEqual(audit[2]["outcome"], "FAILURE")
+        self.assertNotIn("private exception", str(audit)+str(reply))
+
+    async def test_outcome_sink_failure_preserves_success(self):
+        def sink(record):
+            if record["kind"] == "outcome":
+                raise OSError("offline")
+
+        self.g.sink = sink
+        reply = await self.g.call("read_excerpt", dict(SCOPE, request="R01"))
+        self.assertTrue(reply.isError)
+        self.assertEqual(self.g.events[-1]["outcome"], "SUCCESS")
+        self.assertEqual(self.g.events[-1]["channel"], "emergency memory")
+        self.assertEqual(await self.invoke("read_excerpt"), "BLOCK")
+        self.assertEqual(len(self.tools.calls), 1)
+
+    async def test_failure_over_mcp(self):
+        with contextlib.redirect_stdout(io.StringIO()) as buf:
+            await run(failure_demo=True)
+        decision, receipt = map(json.loads, buf.getvalue().splitlines())
+        self.assertEqual(decision["dispatches"], 1)
+        self.assertEqual(receipt["outcome"], "FAILURE")
+        self.assertEqual(receipt["decision_seq"], decision["seq"])

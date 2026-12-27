@@ -77,19 +77,42 @@ class Gateway:
         raw = args.get("request")
         rid = raw if isinstance(raw, str) and raw in {f"R{i:02}" for i in range(1,100)} else None
         decision, rule, reason, reviewer = self.evaluate(name, args, rid)
-        event = dict(at=datetime.now(timezone.utc).isoformat(), seq=len(self.events)+1,
+        event = dict(kind="decision", at=datetime.now(timezone.utc).isoformat(), seq=len(self.events)+1,
                      request=rid, actor=self.actor if self.actor == "P015" else "unknown",
                      action=name if name in TOOLS else "unlisted", policy=self.cfg["revision"],
                      rule=rule, decision=decision, reason=reason, reviewer=reviewer,
                      approval="approval-"+rid if reviewer else None)
-        try:
-            self.sink(event.copy())
-        except OSError:
-            event.update(decision="BLOCK", rule="AG05", reason="audit unavailable",
-                         channel="emergency memory")
-        self.events.append(event)
+        self.record(event)
         result = {"decision": event["decision"]}
         if event["decision"] == "ALLOW":
+            # Consume before dispatch. A failed tool may already have changed state.
             self.used.add(rid)
-            result["value"] = self.dispatch(name, rid)
+            try:
+                result["value"] = self.dispatch(name, rid)
+            except Exception:
+                # Never serialize exception messages, arguments or tool output.
+                result["outcome"] = "FAILURE"
+            else:
+                result["outcome"] = "SUCCESS"
+            receipt = dict(kind="outcome", seq=len(self.events)+1,
+                           at=datetime.now(timezone.utc).isoformat(),
+                           decision_seq=event["seq"], request=rid, action=name,
+                           policy=event["policy"], outcome=result["outcome"])
+            self.record(receipt)
+            if "channel" in receipt:
+                result["audit"] = "emergency memory"
+            if result["outcome"] == "FAILURE" or "channel" in receipt:
+                result.pop("value", None)
+                return types.CallToolResult(isError=True, content=[
+                    types.TextContent(type="text", text=json.dumps(result))])
         return [types.TextContent(type="text", text=json.dumps(result))]
+
+    def record(self, event):
+        try:
+            self.sink(event.copy())
+        except Exception:
+            # Before execution fail closed. Afterwards preserve the actual outcome.
+            if event["kind"] == "decision":
+                event.update(decision="BLOCK", rule="AG05", reason="audit unavailable")
+            event["channel"] = "emergency memory"
+        self.events.append(event)
