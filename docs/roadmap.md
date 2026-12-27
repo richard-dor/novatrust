@@ -1,6 +1,6 @@
 # NovaTrust — Capability roadmap
 
-**Revision:** 1.5 · 2026-12-25 · M01–M14 remain the initial release scope. See [NVT-5 evidence](engineering/nvt-5.md) for current implementation and verification.
+**Revision:** 1.6 · 2026-12-27 · M01–M14 remain the initial release scope. See [NVT-5 evidence](engineering/nvt-5.md) for current implementation and verification.
 
 [AMD-03](decisions/BIP-AMD-03-enterprise-simulation-and-assurance-at-scale.md) introduces the [S1 configuration foundation](architecture/enterprise-blueprint.md)
 before Wave 2. The [public catalog](capabilities/README.md) records current
@@ -36,7 +36,7 @@ Historical scope diagram (December 15 baseline; excludes subsequent backlog inta
 | M22 | Machine-readable system security plan | Fifteen applicable Moderate controls with a matching readable plan | Extended development | Scoped |
 | M23 | Defense subcontract assurance | Clause register, evidence-based scoring and corrective actions | Extended development | Scoped |
 | M24 | AI management system assurance | Support assistant inventory, impact review and control gaps | Extended development | Scoped |
-| M25 | Awaiting requirement | TBD | TBD | Unknown |
+| M25 | Local agent governance | [MCP demo](../development/agent/demo.py) with scoped tools, human approval and failure isolation | Extended development | Implemented |
 | M26 | Awaiting requirement | TBD | TBD | Unknown |
 | M27 | Awaiting requirement | TBD | TBD | Unknown |
 | M28 | Awaiting requirement | TBD | TBD | Unknown |
@@ -45,6 +45,6 @@ Historical scope diagram (December 15 baseline; excludes subsequent backlog inta
 
 Original assignments are not all fully covered. M11–M14 initial depths are proposals retained in the current execution baseline; original targets remain in the [intake](product/GHM-11-14-intake.md). Lifecycle: unknown → scoped → designed → implemented → tested → released.
 
-See [future capability extension map](architecture/future-capability-extension-map.md) for candidate attachment zones. M25–M30 remain undisclosed.
+See [future capability extension map](architecture/future-capability-extension-map.md) for candidate attachment zones. M26–M30 remain undisclosed.
 
 See the [M15–M19 intake](product/GHM-15-19-intake.md) and [M20–M21 intake](product/GHM-20-21-intake.md). Candidate dependencies require separate architecture review.

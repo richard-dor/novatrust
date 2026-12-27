@@ -1,0 +1,22 @@
+{
+  "ACCESS": "The identity lead reviews administrator access quarterly and records decisions in the access register.",
+  "EXIT": "Operations disables departing staff accounts at separation and reconciles the departure list daily.",
+  "MFA": "Administrators must use a second factor for interactive sign-in.",
+  "BACKUP": "The service takes encrypted backups nightly and retains them for 35 days.",
+  "RESTORE": "The resilience team tests restoration quarterly against a four-hour recovery target.",
+  "NETWORK": "The gateway requires TLS 1.2 or newer for customer traffic.",
+  "STORAGE": "Production databases use encryption at rest with managed keys.",
+  "LOGS": "The audit archive retains administrative logs for 180 days.",
+  "ALERT": "The duty engineer investigates missing log delivery within one hour.",
+  "VENDORS": "The procurement lead reviews supplier assurance annually and before onboarding.",
+  "CHANGE": "A second engineer must approve ordinary production changes before integration.",
+  "INCIDENT": "The incident lead runs a tabletop exercise every six months.",
+  "TRAINING": "Security awareness training is required at induction and annually thereafter.",
+  "DELETION": "The application deletes active customer records within 30 days of a verified exit unless a hold applies.",
+  "SUPPORT": "Support access requires a case number and expires after two hours.",
+  "KEYS": "The platform team rotates managed encryption keys annually.",
+  "ISOLATION": "Tenant boundary tests run before each production release.",
+  "PATCH": "The proposed target for critical patch deployment is seven days.",
+  "EXPORT": "An independent reviewer checks evidence exports for sensitive fields before sharing.",
+  "LOCATION": "The fictional service hosts its primary database in Ireland."
+}

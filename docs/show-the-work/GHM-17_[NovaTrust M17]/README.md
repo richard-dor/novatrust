@@ -27,6 +27,7 @@ I ran 50 fictional questions through a phrase-based retriever. Forty drafts have
 **How to check it.** From the [repository](https://github.com/richard-dor/novatrust) root in a fresh Python 3.12 virtual environment, run the following commands with a clean working tree.
 
 ```sh
+git fetch origin refs/pull/24/head
 git checkout --detach f6116235cf02f40415de2f3a8ea041697cb27a8c
 python -m pip install -r requirements-ci.txt
 python -m pip install --no-build-isolation .
