@@ -27,6 +27,7 @@ I generated a fictional 15-control SSP and its text view. A separate Class C com
 **How to check it.** The linked revision predates local corrections. To replay the public subset in a fresh Python 3.12 environment at the repository root, use the commands below. Exact reproduction of the local outputs requires the corrected revision and fresh CI.
 
 ```sh
+git fetch origin refs/pull/32/head
 git checkout --detach 10d5bfe45333f8764b205009bc42406ea2694b19
 python -m pip install -r requirements-ci.txt
 python -m pip install --no-build-isolation .
