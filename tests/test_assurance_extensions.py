@@ -144,3 +144,27 @@ class ClassComparison(unittest.TestCase):
 
         with self.assertRaisesRegex(ValueError, "rules changed"):
             compare(register.SAMPLE)
+
+
+class SourceIntegrity(unittest.TestCase):
+    def test_unselected_profile_change_requires_review(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "schema.json").write_bytes((ssp.HERE / "schema.json").read_bytes())
+            profile = (ssp.HERE / "moderate.txt").read_bytes()
+            (root / "moderate.txt").write_bytes(profile + b"xx-99\n")
+            with patch.object(ssp, "HERE", root), self.assertRaisesRegex(ValueError, "profile"):
+                ssp.validate(ssp.build())
+
+    def test_supplemental_evidence_must_resolve(self):
+        from development.enclave import reconcile
+        with patch.object(reconcile, "RULES", reconcile.RULES[1:]):
+            with self.assertRaisesRegex(ValueError, "supplemental"):
+                ssp.build()
+
+    def test_cui_alone_does_not_resolve_coverage(self):
+        sample = register.SAMPLE.read_text().replace("involves CDI", "involves CUI")
+        rows = register.register(sample)
+        self.assertEqual(rows[0]["decision"], "review scope")
+        self.assertEqual(rows[2]["preaward"], "review coverage")
+        self.assertTrue(rows[2]["review_required"])

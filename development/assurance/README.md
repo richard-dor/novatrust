@@ -60,6 +60,10 @@ identifiers, edition dates and original analysis appear here.
   controlled unclassified information, including the fictional CDI here.
   Carry the substance except (e)(1) and check the appropriate status first.
 
+A CUI label alone leaves CDI classification and assessment coverage unresolved.
+Critical support remains an independent 7012 trigger. These are review prompts
+for the fictional exercise and require human interpretation.
+
 The register is an extract. Its downstream decision is distinct from each
 instrument check and pre-award condition. Missing solicitation terms require
 review even if the award contains them. A plain month does not identify a

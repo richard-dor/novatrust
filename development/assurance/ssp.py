@@ -6,6 +6,7 @@ from pathlib import Path
 from uuid import NAMESPACE_URL, uuid5
 
 from jsonschema import Draft7Validator
+from development.enclave import reconcile
 from novatrust.contracts import DATA, load, reference
 from novatrust.core import verify
 
@@ -31,11 +32,18 @@ def rows():
         if not control["objective"].strip():
             raise ValueError("empty control objective")
         yield control["nist80053"].lower(), key, slot, control["objective"] + " on " + control["asset"] + "."
-    yield "ac-11", "A3", "MD01", "Lock managed payment terminals after 15 idle minutes."
-    yield "au-9", "L4", "AU01", "Restrict log deletion to the audit custodian."
-    yield "au-5", "L3", "AU01", "Alert the duty officer if payment logging stops."
-    yield "au-3", "L2", "AU01", "Record the actor on each payment event."
-    yield "ac-17", "A1", "CA01", "Admit remote staff only from compliant managed devices."
+    bindings = {(key, resource) for key, resource, *_ in reconcile.RULES
+                if resource in reconcile.RESOURCES}
+    for row in (
+        ("ac-11", "A3", "MD01", "Lock managed payment terminals after 15 idle minutes."),
+        ("au-9", "L4", "AU01", "Restrict log deletion to the audit custodian."),
+        ("au-5", "L3", "AU01", "Alert the duty officer if payment logging stops."),
+        ("au-3", "L2", "AU01", "Record the actor on each payment event."),
+        ("ac-17", "A1", "CA01", "Admit remote staff only from compliant managed devices."),
+    ):
+        if row[1:3] not in bindings:
+            raise ValueError("unresolved supplemental evidence reference")
+        yield row
 
 
 def build():
@@ -77,7 +85,10 @@ def validate(document):
     plan = document["system-security-plan"]
     requirements = plan["control-implementation"]["implemented-requirements"]
     ids = [r["control-id"] for r in requirements]
-    moderate = (HERE / "moderate.txt").read_text().splitlines()
+    profile = (HERE / "moderate.txt").read_bytes()
+    if sha256(profile).hexdigest() != "3470e8d0fd729ac0248a724a24cd67c11b72a6c21b52fbf7fd7a402ddcc2ce6d":
+        raise ValueError("Moderate profile changed")
+    moderate = profile.decode().splitlines()
     if len(ids) != 15 or len(set(ids)) != 15 or not set(ids).issubset(moderate):
         raise ValueError("invalid Moderate selection")
     # Only the pinned fictional system is supported. Bind all UUIDs, component

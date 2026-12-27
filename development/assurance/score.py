@@ -28,7 +28,13 @@ def assess(records, *, edition, ssp):
     if ssp != "CEDAR-SSP-1":
         return blocked("missing or unmatched SSP")
     seen = {}
+    try:
+        records = iter(records)
+    except TypeError:
+        return blocked("malformed evidence population")
     for row in records:
+        if not isinstance(row, dict):
+            return blocked("malformed evidence record")
         key = row.get("requirement")
         if row.get("system") != SYSTEM or key not in POPULATION:
             return blocked("outside system or population")

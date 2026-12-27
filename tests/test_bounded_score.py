@@ -46,3 +46,10 @@ class Calculations(unittest.TestCase):
         for state in ["temporary deficiency", "enduring exception", "unknown"]:
             self.assertIn(state, scenario({"3.5.3": state})["blocker"])
         self.assertIsNone(scenario({"3.1.1": "missing"})["score"])
+
+    def test_malformed_input_blocks_score(self):
+        for records in (None, [None], fixture() + [False]):
+            with self.subTest(records=type(records)):
+                result = assess(records, edition=EDITION, ssp="CEDAR-SSP-1")
+                self.assertIsNone(result["score"])
+                self.assertIn("malformed", result["blocker"])

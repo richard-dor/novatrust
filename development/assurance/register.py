@@ -84,8 +84,8 @@ def register(text, *, year=2026, waiver=False, exception=False, authority_curren
             if code == "7012" and solicitation_version == award_version == VARIANT and not unresolved:
                 revision = "Rev 2"
             condition = "not triggered"
-            if code == "7020" and services and data in ("CDI", "uncertain"):
-                condition = ("review coverage" if data == "uncertain" else
+            if code == "7020" and services and data in ("CDI", "CUI", "uncertain"):
+                condition = ("review coverage" if data != "CDI" else
                              "verify assessment" if assessment_months is None else
                              "expired" if assessment_months > window else "within window")
             if code == "7021" and triggers[code] and applicable[code]:
@@ -97,7 +97,8 @@ def register(text, *, year=2026, waiver=False, exception=False, authority_curren
                 decision = "flow"
             else:
                 decision = "no flow"
-            if unresolved or (data == "uncertain" and code in ("7012", "7021")):
+            if (unresolved or (data == "uncertain" and code in ("7012", "7021"))
+                    or (code == "7012" and data == "CUI" and support != "critical")):
                 decision = "review scope"
             output.append(dict(solicitation=sources["Solicitation"], award=sources["Award"],
                                solicitation_version=solicitation_version, award_version=award_version,
