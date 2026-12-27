@@ -1,0 +1,19 @@
+Orion Dynamics · Fictional payment service · partial plan · historical Rev 4
+Payment application, access gateway, managed terminals and audit store. External processor excluded.
+Design targets only. No authorization or assessment.
+
+ac-2 | CTL01 / E01 | Disable departed accounts on SYS002.
+ac-6 | CTL02 / E02 | Approve privileged accounts on SYS002.
+sc-28 | CTL03 / E03 | Encrypt evidence at rest on SYS004.
+ac-3 | CTL04 / E04 | Block public evidence access on SYS004.
+au-12 | CTL05 / E05 | Enable cloud audit logging on SYS003.
+ia-2 | CTL06 / E06 | Require privileged MFA on SYS002.
+sc-8 | CTL07 / E07 | Require TLS to processor on SYS001.
+sa-9 | CTL08 / E08 | Review processor assurance on SYS005.
+cp-9 | CTL09 / E09 | Test payment restoration on SYS001.
+au-11 | CTL10 / E10 | Retain audit history on SYS003.
+ac-11 | A3 / MD01 | Lock managed payment terminals after 15 idle minutes.
+au-9 | L4 / AU01 | Restrict log deletion to the audit custodian.
+au-5 | L3 / AU01 | Alert the duty officer if payment logging stops.
+au-3 | L2 / AU01 | Record the actor on each payment event.
+ac-17 | A1 / CA01 | Admit remote staff only from compliant managed devices.

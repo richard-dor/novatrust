@@ -1,0 +1,431 @@
+[
+  {
+    "base": "AC-02",
+    "rules": {
+      "AC-02": {
+        "force": "MUST",
+        "parameters": []
+      },
+      "AC-02-01": {
+        "force": "MUST",
+        "parameters": []
+      },
+      "AC-02-02": {
+        "force": "MUST",
+        "parameters": []
+      },
+      "AC-02-03": {
+        "force": "MUST",
+        "parameters": []
+      },
+      "AC-02-04": {
+        "force": "MUST",
+        "parameters": []
+      },
+      "AC-02-05": {
+        "force": "MUST",
+        "parameters": []
+      },
+      "AC-02-07": {
+        "force": "MUST",
+        "parameters": []
+      },
+      "AC-02-09": {
+        "force": "MUST",
+        "parameters": []
+      },
+      "AC-02-11": {
+        "force": "MAY",
+        "parameters": []
+      },
+      "AC-02-12": {
+        "force": "MUST",
+        "parameters": []
+      },
+      "AC-02-13": {
+        "force": "MUST",
+        "parameters": []
+      }
+    },
+    "historical_statement": "Disable departed accounts on SYS002.",
+    "reference": "E01",
+    "assessment_slot": "E11",
+    "applicability": "unreviewed",
+    "parameter_fit": "unreviewed",
+    "implementation_fit": "unreviewed"
+  },
+  {
+    "base": "AC-06",
+    "rules": {
+      "AC-06-01": {
+        "force": "MUST",
+        "parameters": [
+          "ac-06.01_odp.02",
+          "ac-06.01_odp.05"
+        ]
+      },
+      "AC-06-02": {
+        "force": "MUST",
+        "parameters": [
+          "ac-06.02_odp"
+        ]
+      },
+      "AC-06-08": {
+        "force": "MAY",
+        "parameters": [
+          "ac-06.08_odp"
+        ]
+      },
+      "AC-06": {
+        "force": "MUST",
+        "parameters": []
+      },
+      "AC-06-03": {
+        "force": "MAY",
+        "parameters": []
+      },
+      "AC-06-05": {
+        "force": "MUST",
+        "parameters": []
+      },
+      "AC-06-07": {
+        "force": "MUST",
+        "parameters": []
+      },
+      "AC-06-09": {
+        "force": "MUST",
+        "parameters": []
+      },
+      "AC-06-10": {
+        "force": "MUST",
+        "parameters": []
+      }
+    },
+    "historical_statement": "Approve privileged accounts on SYS002.",
+    "reference": "E02",
+    "assessment_slot": "E12",
+    "applicability": "unreviewed",
+    "parameter_fit": "unreviewed",
+    "implementation_fit": "unreviewed"
+  },
+  {
+    "base": "SC-28",
+    "rules": {
+      "SC-28": {
+        "force": "MUST",
+        "parameters": []
+      },
+      "SC-28-01": {
+        "force": "MUST",
+        "parameters": []
+      }
+    },
+    "historical_statement": "Encrypt evidence at rest on SYS004.",
+    "reference": "E03",
+    "assessment_slot": "E13",
+    "applicability": "unreviewed",
+    "parameter_fit": "unreviewed",
+    "implementation_fit": "unreviewed"
+  },
+  {
+    "base": "AC-03",
+    "rules": {
+      "AC-03": {
+        "force": "MUST",
+        "parameters": []
+      }
+    },
+    "historical_statement": "Block public evidence access on SYS004.",
+    "reference": "E04",
+    "assessment_slot": "E14",
+    "applicability": "unreviewed",
+    "parameter_fit": "unreviewed",
+    "implementation_fit": "unreviewed"
+  },
+  {
+    "base": "AU-12",
+    "rules": {
+      "AU-12": {
+        "force": "MUST",
+        "parameters": [
+          "au-12_odp.01"
+        ]
+      },
+      "AU-12-01": {
+        "force": "MAY",
+        "parameters": []
+      },
+      "AU-12-03": {
+        "force": "MAY",
+        "parameters": []
+      }
+    },
+    "historical_statement": "Enable cloud audit logging on SYS003.",
+    "reference": "E05",
+    "assessment_slot": "E15",
+    "applicability": "unreviewed",
+    "parameter_fit": "unreviewed",
+    "implementation_fit": "unreviewed"
+  },
+  {
+    "base": "IA-02",
+    "rules": {
+      "IA-02": {
+        "force": "MUST",
+        "parameters": []
+      },
+      "IA-02-01": {
+        "force": "MUST",
+        "parameters": []
+      },
+      "IA-02-02": {
+        "force": "MUST",
+        "parameters": []
+      },
+      "IA-02-08": {
+        "force": "MUST",
+        "parameters": [
+          "ia-02.08_odp"
+        ]
+      },
+      "IA-02-06": {
+        "force": "MUST",
+        "parameters": [
+          "ia-02.06_odp.01",
+          "ia-02.06_odp.02"
+        ]
+      },
+      "IA-02-05": {
+        "force": "MUST",
+        "parameters": []
+      },
+      "IA-02-12": {
+        "force": "MUST",
+        "parameters": []
+      }
+    },
+    "historical_statement": "Require privileged MFA on SYS002.",
+    "reference": "E06",
+    "assessment_slot": "E16",
+    "applicability": "unreviewed",
+    "parameter_fit": "unreviewed",
+    "implementation_fit": "unreviewed"
+  },
+  {
+    "base": "SC-08",
+    "rules": {
+      "SC-08": {
+        "force": "MUST",
+        "parameters": []
+      },
+      "SC-08-01": {
+        "force": "MUST",
+        "parameters": []
+      }
+    },
+    "historical_statement": "Require TLS to processor on SYS001.",
+    "reference": "E07",
+    "assessment_slot": "E17",
+    "applicability": "unreviewed",
+    "parameter_fit": "unreviewed",
+    "implementation_fit": "unreviewed"
+  },
+  {
+    "base": "SA-09",
+    "rules": {
+      "SA-09-05": {
+        "force": "MUST",
+        "parameters": []
+      },
+      "SA-09-02": {
+        "force": "MUST",
+        "parameters": [
+          "sa-09.02_odp"
+        ]
+      },
+      "SA-09": {
+        "force": "MUST",
+        "parameters": []
+      },
+      "SA-09-01": {
+        "force": "MUST",
+        "parameters": []
+      }
+    },
+    "historical_statement": "Review processor assurance on SYS005.",
+    "reference": "E08",
+    "assessment_slot": "E18",
+    "applicability": "unreviewed",
+    "parameter_fit": "unreviewed",
+    "implementation_fit": "unreviewed"
+  },
+  {
+    "base": "CP-09",
+    "rules": {
+      "CP-09": {
+        "force": "MUST",
+        "parameters": []
+      },
+      "CP-09-01": {
+        "force": "MUST",
+        "parameters": []
+      },
+      "CP-09-02": {
+        "force": "MAY",
+        "parameters": []
+      },
+      "CP-09-03": {
+        "force": "MAY",
+        "parameters": []
+      },
+      "CP-09-05": {
+        "force": "MAY",
+        "parameters": []
+      },
+      "CP-09-08": {
+        "force": "MUST",
+        "parameters": []
+      }
+    },
+    "historical_statement": "Test payment restoration on SYS001.",
+    "reference": "E09",
+    "assessment_slot": "E19",
+    "applicability": "unreviewed",
+    "parameter_fit": "unreviewed",
+    "implementation_fit": "unreviewed"
+  },
+  {
+    "base": "AU-11",
+    "rules": {
+      "AU-11": {
+        "force": "MUST",
+        "parameters": []
+      }
+    },
+    "historical_statement": "Retain audit history on SYS003.",
+    "reference": "E10",
+    "assessment_slot": "E20",
+    "applicability": "unreviewed",
+    "parameter_fit": "unreviewed",
+    "implementation_fit": "unreviewed"
+  },
+  {
+    "base": "AC-11",
+    "rules": {
+      "AC-11": {
+        "force": "MUST",
+        "parameters": []
+      },
+      "AC-11-01": {
+        "force": "MUST",
+        "parameters": []
+      }
+    },
+    "historical_statement": "Lock managed payment terminals after 15 idle minutes.",
+    "reference": "MD01",
+    "assessment_slot": null,
+    "applicability": "unreviewed",
+    "parameter_fit": "unreviewed",
+    "implementation_fit": "unreviewed"
+  },
+  {
+    "base": "AU-09",
+    "rules": {
+      "AU-09": {
+        "force": "MUST",
+        "parameters": []
+      },
+      "AU-09-02": {
+        "force": "MAY",
+        "parameters": []
+      },
+      "AU-09-03": {
+        "force": "MAY",
+        "parameters": []
+      },
+      "AU-09-04": {
+        "force": "MUST",
+        "parameters": []
+      }
+    },
+    "historical_statement": "Restrict log deletion to the audit custodian.",
+    "reference": "AU01",
+    "assessment_slot": null,
+    "applicability": "unreviewed",
+    "parameter_fit": "unreviewed",
+    "implementation_fit": "unreviewed"
+  },
+  {
+    "base": "AU-05",
+    "rules": {
+      "AU-05": {
+        "force": "MUST",
+        "parameters": []
+      },
+      "AU-05-01": {
+        "force": "MAY",
+        "parameters": []
+      },
+      "AU-05-02": {
+        "force": "MAY",
+        "parameters": []
+      }
+    },
+    "historical_statement": "Alert the duty officer if payment logging stops.",
+    "reference": "AU01",
+    "assessment_slot": null,
+    "applicability": "unreviewed",
+    "parameter_fit": "unreviewed",
+    "implementation_fit": "unreviewed"
+  },
+  {
+    "base": "AU-03",
+    "rules": {
+      "AU-03": {
+        "force": "MUST",
+        "parameters": []
+      },
+      "AU-03-01": {
+        "force": "MUST",
+        "parameters": []
+      }
+    },
+    "historical_statement": "Record the actor on each payment event.",
+    "reference": "AU01",
+    "assessment_slot": null,
+    "applicability": "unreviewed",
+    "parameter_fit": "unreviewed",
+    "implementation_fit": "unreviewed"
+  },
+  {
+    "base": "AC-17",
+    "rules": {
+      "AC-17": {
+        "force": "MUST",
+        "parameters": []
+      },
+      "AC-17-01": {
+        "force": "MUST",
+        "parameters": []
+      },
+      "AC-17-02": {
+        "force": "MUST",
+        "parameters": []
+      },
+      "AC-17-03": {
+        "force": "MUST",
+        "parameters": []
+      },
+      "AC-17-04": {
+        "force": "MUST",
+        "parameters": []
+      }
+    },
+    "historical_statement": "Admit remote staff only from compliant managed devices.",
+    "reference": "CA01",
+    "assessment_slot": null,
+    "applicability": "unreviewed",
+    "parameter_fit": "unreviewed",
+    "implementation_fit": "unreviewed"
+  }
+]

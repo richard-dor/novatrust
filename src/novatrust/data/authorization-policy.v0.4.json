@@ -1,0 +1,1491 @@
+{
+  "version": "0.4",
+  "status": "accepted",
+  "endpoint_v0_3_accepted_on": "2026-12-16",
+  "organizational_groups": 59,
+  "app_access_groups": 0,
+  "group_strategy": "direct app grants for S1; no implicit grant from organizational membership",
+  "roles": [
+    {
+      "id": "PRODUCTIVITY",
+      "system": "SYS015",
+      "eligible_selectors": [
+        "ALL"
+      ],
+      "actions": [
+        "read_own",
+        "collaborate"
+      ],
+      "scope": "own mailbox and authorized collaboration spaces",
+      "approval": "baseline",
+      "account_class": "employee_user",
+      "resource_owner": "P007",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "ITSM-REQUEST",
+      "system": "SYS013",
+      "eligible_selectors": [
+        "ALL"
+      ],
+      "actions": [
+        "create_request",
+        "read_own"
+      ],
+      "scope": "own requests",
+      "approval": "baseline",
+      "account_class": "employee_user",
+      "resource_owner": "P007",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "EXEC-DASH",
+      "system": "SYS012",
+      "eligible_selectors": [
+        "EXEC"
+      ],
+      "actions": [
+        "read_summary"
+      ],
+      "scope": "approved aggregate risk reports",
+      "approval": "baseline",
+      "account_class": "employee_user",
+      "resource_owner": "P006",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "ENG-PAY-READ",
+      "system": "SYS001",
+      "eligible_selectors": [
+        "PROD/Software Engineering",
+        "PROD/QA & Test Engineering",
+        "PROD/Platform Engineering, SRE & DevOps"
+      ],
+      "actions": [
+        "read_test"
+      ],
+      "scope": "nonproduction synthetic data",
+      "approval": "baseline",
+      "account_class": "employee_user",
+      "resource_owner": "P002",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "ENG-AWS-READ",
+      "system": "SYS003",
+      "eligible_selectors": [
+        "PROD/Platform Engineering, SRE & DevOps"
+      ],
+      "actions": [
+        "read_inventory"
+      ],
+      "scope": "nonproduction inventory only; future federation",
+      "approval": "individual",
+      "account_class": "employee_user",
+      "resource_owner": "P002",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "ENG-EVIDENCE",
+      "system": "SYS004",
+      "eligible_selectors": [
+        "PROD/AI & Automation"
+      ],
+      "actions": [
+        "read_metadata"
+      ],
+      "scope": "assigned collector metadata",
+      "approval": "individual",
+      "account_class": "employee_user",
+      "resource_owner": "P003",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "ENG-ITSM",
+      "system": "SYS013",
+      "eligible_selectors": [
+        "PROD"
+      ],
+      "actions": [
+        "read_assigned",
+        "update_assigned"
+      ],
+      "scope": "assigned engineering tickets",
+      "approval": "baseline",
+      "account_class": "employee_user",
+      "resource_owner": "P007",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "SALES-CRM",
+      "system": "SYS006",
+      "eligible_selectors": [
+        "SALES"
+      ],
+      "actions": [
+        "read_assigned",
+        "update_assigned"
+      ],
+      "scope": "assigned accounts and opportunities",
+      "approval": "baseline",
+      "account_class": "employee_user",
+      "resource_owner": "P013",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "MARKETING",
+      "system": "SYS007",
+      "eligible_selectors": [
+        "SALES/Marketing"
+      ],
+      "actions": [
+        "read_campaign",
+        "update_campaign"
+      ],
+      "scope": "assigned campaigns",
+      "approval": "baseline",
+      "account_class": "employee_user",
+      "resource_owner": "P013",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "CS-CRM",
+      "system": "SYS006",
+      "eligible_selectors": [
+        "CUSTOMER"
+      ],
+      "actions": [
+        "read_assigned",
+        "update_service_fields"
+      ],
+      "scope": "assigned customers; no price approval",
+      "approval": "baseline",
+      "account_class": "employee_user",
+      "resource_owner": "P013",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "CS-SUPPORT",
+      "system": "SYS008",
+      "eligible_selectors": [
+        "CUSTOMER"
+      ],
+      "actions": [
+        "read_assigned",
+        "update_assigned"
+      ],
+      "scope": "assigned support and onboarding cases",
+      "approval": "baseline",
+      "account_class": "employee_user",
+      "resource_owner": "P015",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "CS-CONTRACT",
+      "system": "SYS011",
+      "eligible_selectors": [
+        "CUSTOMER/Renewals & expansion",
+        "CUSTOMER/CS leadership"
+      ],
+      "actions": [
+        "read_approved"
+      ],
+      "scope": "assigned executed contracts",
+      "approval": "individual",
+      "account_class": "employee_user",
+      "resource_owner": "P009",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "SALES-CONTRACT",
+      "system": "SYS011",
+      "eligible_selectors": [
+        "SALES/Account executives",
+        "SALES/Commercial leadership"
+      ],
+      "actions": [
+        "read_assigned",
+        "submit_draft"
+      ],
+      "scope": "assigned commercial contracts",
+      "approval": "individual",
+      "account_class": "employee_user",
+      "resource_owner": "P009",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "OPS-PAY",
+      "system": "SYS001",
+      "eligible_selectors": [
+        "OPERATIONS"
+      ],
+      "actions": [
+        "read_assigned",
+        "investigate"
+      ],
+      "scope": "assigned merchant transactions; masked data",
+      "approval": "baseline",
+      "account_class": "employee_user",
+      "resource_owner": "P002",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "OPS-REFUND-INIT",
+      "system": "SYS001",
+      "eligible_selectors": [
+        "OPERATIONS/Operations staff"
+      ],
+      "actions": [
+        "submit_refund"
+      ],
+      "scope": "assigned transactions; no execution",
+      "approval": "individual",
+      "account_class": "employee_user",
+      "resource_owner": "P002",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "OPS-REFUND-APP",
+      "system": "SYS001",
+      "eligible_selectors": [
+        "OPERATIONS/Operations leadership"
+      ],
+      "actions": [
+        "approve_refund"
+      ],
+      "scope": "assigned requests within delegated limit",
+      "approval": "individual",
+      "account_class": "employee_user",
+      "resource_owner": "P002",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "OPS-PROCESSOR",
+      "system": "SYS005",
+      "eligible_selectors": [
+        "OPERATIONS"
+      ],
+      "actions": [
+        "read_reconciliation"
+      ],
+      "scope": "assigned merchant reconciliation; no settlement instruction",
+      "approval": "individual",
+      "account_class": "employee_user",
+      "resource_owner": "P002",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "FIN-LEDGER",
+      "system": "SYS009",
+      "eligible_selectors": [
+        "FIN"
+      ],
+      "actions": [
+        "read_ledger"
+      ],
+      "scope": "finance ledger and billing",
+      "approval": "baseline",
+      "account_class": "employee_user",
+      "resource_owner": "P008",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "FIN-PREP",
+      "system": "SYS009",
+      "eligible_selectors": [
+        "FIN/Finance staff"
+      ],
+      "actions": [
+        "prepare_entry"
+      ],
+      "scope": "assigned ledger/billing entries",
+      "approval": "individual",
+      "account_class": "employee_user",
+      "resource_owner": "P008",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "FIN-APP",
+      "system": "SYS009",
+      "eligible_selectors": [
+        "FIN/Finance leadership"
+      ],
+      "actions": [
+        "approve_entry"
+      ],
+      "scope": "assigned entries within delegation",
+      "approval": "individual",
+      "account_class": "employee_user",
+      "resource_owner": "P008",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "SEC-ASSURANCE",
+      "system": "SYS012",
+      "eligible_selectors": [
+        "SEC"
+      ],
+      "actions": [
+        "read_assigned",
+        "submit_remediation"
+      ],
+      "scope": "owned controls and remediation",
+      "approval": "baseline",
+      "account_class": "employee_user",
+      "resource_owner": "P006",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "SEC-ITSM",
+      "system": "SYS013",
+      "eligible_selectors": [
+        "SEC"
+      ],
+      "actions": [
+        "read_assigned",
+        "update_assigned"
+      ],
+      "scope": "security incidents and assigned tickets",
+      "approval": "baseline",
+      "account_class": "employee_user",
+      "resource_owner": "P007",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "SEC-POSTURE",
+      "system": "SYS014",
+      "eligible_selectors": [
+        "SEC"
+      ],
+      "actions": [
+        "read_posture"
+      ],
+      "scope": "security posture only; no device actions",
+      "approval": "individual",
+      "account_class": "employee_user",
+      "resource_owner": "P007",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "IT-TICKETS",
+      "system": "SYS013",
+      "eligible_selectors": [
+        "IT"
+      ],
+      "actions": [
+        "read_assigned",
+        "update_assigned"
+      ],
+      "scope": "IT operations tickets",
+      "approval": "baseline",
+      "account_class": "employee_user",
+      "resource_owner": "P007",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "IT-IDENTITY-READ",
+      "system": "SYS002",
+      "eligible_selectors": [
+        "IT"
+      ],
+      "actions": [
+        "read_inventory"
+      ],
+      "scope": "directory inventory; no secrets or role mutation",
+      "approval": "individual",
+      "account_class": "employee_user",
+      "resource_owner": "P007",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "IT-DEVICE-READ",
+      "system": "SYS014",
+      "eligible_selectors": [
+        "IT"
+      ],
+      "actions": [
+        "read_inventory"
+      ],
+      "scope": "device inventory; no remote actions",
+      "approval": "individual",
+      "account_class": "employee_user",
+      "resource_owner": "P007",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "GRC-REVIEW",
+      "system": "SYS012",
+      "eligible_selectors": [
+        "ASSURE"
+      ],
+      "actions": [
+        "read_evidence",
+        "review_control",
+        "create_finding"
+      ],
+      "scope": "assigned assurance scope; no risk acceptance",
+      "approval": "baseline",
+      "account_class": "employee_user",
+      "resource_owner": "P006",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "GRC-EVIDENCE",
+      "system": "SYS004",
+      "eligible_selectors": [
+        "ASSURE"
+      ],
+      "actions": [
+        "read_assigned"
+      ],
+      "scope": "authorized evidence, masked as appropriate",
+      "approval": "individual",
+      "account_class": "employee_user",
+      "resource_owner": "P003",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "GRC-CONTRACT",
+      "system": "SYS011",
+      "eligible_selectors": [
+        "ASSURE/Third-Party Risk Analyst",
+        "ASSURE/CCRO"
+      ],
+      "actions": [
+        "read_approved"
+      ],
+      "scope": "assurance clauses and approved contracts",
+      "approval": "individual",
+      "account_class": "employee_user",
+      "resource_owner": "P009",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "HR-READ",
+      "system": "SYS010",
+      "eligible_selectors": [
+        "HR"
+      ],
+      "actions": [
+        "read_assigned"
+      ],
+      "scope": "assigned HR case fields; sensitive fields separately restricted",
+      "approval": "baseline",
+      "account_class": "employee_user",
+      "resource_owner": "P010",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "HR-CHANGE",
+      "system": "SYS010",
+      "eligible_selectors": [
+        "HR/People Operations & Benefits Specialist"
+      ],
+      "actions": [
+        "prepare_change"
+      ],
+      "scope": "assigned workforce changes",
+      "approval": "individual",
+      "account_class": "employee_user",
+      "resource_owner": "P010",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "HR-APP",
+      "system": "SYS010",
+      "eligible_selectors": [
+        "HR/Head of People"
+      ],
+      "actions": [
+        "approve_change"
+      ],
+      "scope": "assigned changes; no own record",
+      "approval": "individual",
+      "account_class": "employee_user",
+      "resource_owner": "P010",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "LEGAL-CLM",
+      "system": "SYS011",
+      "eligible_selectors": [
+        "LEGAL"
+      ],
+      "actions": [
+        "read_assigned",
+        "review_draft"
+      ],
+      "scope": "assigned contracts and privacy cases",
+      "approval": "baseline",
+      "account_class": "employee_user",
+      "resource_owner": "P009",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "LEGAL-APP",
+      "system": "SYS011",
+      "eligible_selectors": [
+        "LEGAL/Legal & Privacy Counsel"
+      ],
+      "actions": [
+        "approve_legal"
+      ],
+      "scope": "legal approval only; not commercial signature",
+      "approval": "individual",
+      "account_class": "employee_user",
+      "resource_owner": "P009",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "AUDIT-EVIDENCE",
+      "system": "SYS004",
+      "eligible_selectors": [
+        "AUDIT"
+      ],
+      "actions": [
+        "read_assigned"
+      ],
+      "scope": "audit engagement evidence, no collector administration",
+      "approval": "individual",
+      "account_class": "employee_user",
+      "resource_owner": "P003",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "AUDIT-ASSURANCE",
+      "system": "SYS012",
+      "eligible_selectors": [
+        "AUDIT"
+      ],
+      "actions": [
+        "read_assigned"
+      ],
+      "scope": "audit engagement, no second-line decision mutation",
+      "approval": "individual",
+      "account_class": "employee_user",
+      "resource_owner": "P006",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "AUDIT-WORK",
+      "system": "SYS016",
+      "eligible_selectors": [
+        "AUDIT"
+      ],
+      "actions": [
+        "read_assigned",
+        "write_workpaper"
+      ],
+      "scope": "independent audit engagement",
+      "approval": "baseline",
+      "account_class": "employee_user",
+      "resource_owner": "P016",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "CEO-RISK",
+      "system": "SYS012",
+      "eligible_selectors": [
+        "PERSON:P001"
+      ],
+      "actions": [
+        "accept_risk"
+      ],
+      "scope": "explicit delegated residual risk only; no own finding approval",
+      "approval": "individual",
+      "account_class": "employee_user",
+      "resource_owner": "P006",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    },
+    {
+      "id": "AUDIT-RELEASE",
+      "system": "SYS016",
+      "eligible_selectors": [
+        "PERSON:P016"
+      ],
+      "actions": [
+        "approve_audit_report"
+      ],
+      "scope": "independent workpaper review; no own work",
+      "approval": "individual",
+      "account_class": "employee_user",
+      "resource_owner": "P016",
+      "provisioning": "direct app grant; explicit policy binding",
+      "status": "candidate_not_effective"
+    }
+  ],
+  "named_admin_slots": [
+    {
+      "slot": "ADM01",
+      "anchor_person": "P007",
+      "department": "IT",
+      "team": "IT Operations Manager",
+      "role_template": "User Administrator",
+      "scope_template": "tenant",
+      "approver_person_candidates": [
+        "P004",
+        "P002"
+      ],
+      "high_impact": false,
+      "enforcement": "synthetic directory role eligibility",
+      "constraints": "no self approval; valid PAW; approved scope; 30/60 minute bound; native role capability ceiling not equivalent to Orion allowed actions"
+    },
+    {
+      "slot": "ADM02",
+      "anchor_person": null,
+      "department": "IT",
+      "team": "Identity and SaaS Administrator",
+      "role_template": "Privileged Role Administrator",
+      "scope_template": "tenant",
+      "approver_person_candidates": [
+        "P007",
+        "P004"
+      ],
+      "high_impact": true,
+      "enforcement": "synthetic directory role eligibility",
+      "constraints": "no self approval; valid PAW; approved scope; 30/60 minute bound; native role capability ceiling not equivalent to Orion allowed actions"
+    },
+    {
+      "slot": "ADM03",
+      "anchor_person": null,
+      "department": "IT",
+      "team": "Endpoint Management Engineer",
+      "role_template": "Intune Administrator",
+      "scope_template": "tenant",
+      "approver_person_candidates": [
+        "P007",
+        "P004"
+      ],
+      "high_impact": false,
+      "enforcement": "synthetic directory role eligibility",
+      "constraints": "no self approval; valid PAW; approved scope; 30/60 minute bound; native role capability ceiling not equivalent to Orion allowed actions"
+    },
+    {
+      "slot": "ADM04",
+      "anchor_person": null,
+      "department": "IT",
+      "team": "IT Systems Engineer",
+      "role_template": "Exchange Administrator",
+      "scope_template": "tenant",
+      "approver_person_candidates": [
+        "P007",
+        "P004"
+      ],
+      "high_impact": false,
+      "enforcement": "synthetic directory role eligibility",
+      "constraints": "no self approval; valid PAW; approved scope; 30/60 minute bound; native role capability ceiling not equivalent to Orion allowed actions"
+    },
+    {
+      "slot": "ADM05",
+      "anchor_person": null,
+      "department": "IT",
+      "team": "IT Support Specialists",
+      "role_template": "Helpdesk Administrator",
+      "scope_template": "AU-IT-SUPPORT",
+      "approver_person_candidates": [
+        "P007",
+        "P004"
+      ],
+      "high_impact": false,
+      "enforcement": "synthetic directory role eligibility",
+      "constraints": "no self approval; valid PAW; approved scope; 30/60 minute bound; native role capability ceiling not equivalent to Orion allowed actions"
+    },
+    {
+      "slot": "ADM06",
+      "anchor_person": null,
+      "department": "IT",
+      "team": "IT Support Specialists",
+      "role_template": "Helpdesk Administrator",
+      "scope_template": "AU-IT-SUPPORT",
+      "approver_person_candidates": [
+        "P007",
+        "P004"
+      ],
+      "high_impact": false,
+      "enforcement": "synthetic directory role eligibility",
+      "constraints": "no self approval; valid PAW; approved scope; 30/60 minute bound; native role capability ceiling not equivalent to Orion allowed actions"
+    },
+    {
+      "slot": "ADM07",
+      "anchor_person": "P004",
+      "department": "SEC",
+      "team": "CISO",
+      "role_template": "Security Administrator",
+      "scope_template": "tenant",
+      "approver_person_candidates": [
+        "P002",
+        "P001"
+      ],
+      "high_impact": false,
+      "enforcement": "synthetic directory role eligibility",
+      "constraints": "no self approval; valid PAW; approved scope; 30/60 minute bound; native role capability ceiling not equivalent to Orion allowed actions"
+    },
+    {
+      "slot": "ADM08",
+      "anchor_person": "P005",
+      "department": "SEC",
+      "team": "Security staff",
+      "role_template": "Security Administrator",
+      "scope_template": "tenant",
+      "approver_person_candidates": [
+        "P004",
+        "P007"
+      ],
+      "high_impact": false,
+      "enforcement": "synthetic directory role eligibility",
+      "constraints": "no self approval; valid PAW; approved scope; 30/60 minute bound; native role capability ceiling not equivalent to Orion allowed actions"
+    },
+    {
+      "slot": "ADM09",
+      "anchor_person": null,
+      "department": "SEC",
+      "team": "Security staff",
+      "role_template": "Conditional Access Administrator",
+      "scope_template": "tenant",
+      "approver_person_candidates": [
+        "P004",
+        "P007"
+      ],
+      "high_impact": true,
+      "enforcement": "synthetic directory role eligibility",
+      "constraints": "no self approval; valid PAW; approved scope; 30/60 minute bound; native role capability ceiling not equivalent to Orion allowed actions"
+    },
+    {
+      "slot": "ADM10",
+      "anchor_person": null,
+      "department": "SEC",
+      "team": "Security staff",
+      "role_template": "Privileged Role Administrator",
+      "scope_template": "tenant",
+      "approver_person_candidates": [
+        "P004",
+        "P007"
+      ],
+      "high_impact": true,
+      "enforcement": "synthetic directory role eligibility",
+      "constraints": "no self approval; valid PAW; approved scope; 30/60 minute bound; native role capability ceiling not equivalent to Orion allowed actions"
+    },
+    {
+      "slot": "ADM11",
+      "anchor_person": "P002",
+      "department": "PROD",
+      "team": "Architecture & CTO Office",
+      "role_template": "app configuration operator",
+      "scope_template": "APP-ARCH",
+      "approver_person_candidates": [
+        "P004",
+        "P001"
+      ],
+      "high_impact": true,
+      "enforcement": "synthetic application-local configuration privilege; no native PIM app-role claim",
+      "constraints": "no self approval; valid PAW; approved scope; 30/60 minute bound; native role capability ceiling not equivalent to Orion allowed actions"
+    },
+    {
+      "slot": "ADM12",
+      "anchor_person": "P003",
+      "department": "PROD",
+      "team": "AI & Automation",
+      "role_template": "app configuration operator",
+      "scope_template": "APP-AI",
+      "approver_person_candidates": [
+        "P002",
+        "P004"
+      ],
+      "high_impact": true,
+      "enforcement": "synthetic application-local configuration privilege; no native PIM app-role claim",
+      "constraints": "no self approval; valid PAW; approved scope; 30/60 minute bound; native role capability ceiling not equivalent to Orion allowed actions"
+    },
+    {
+      "slot": "ADM13",
+      "anchor_person": null,
+      "department": "PROD",
+      "team": "Platform Engineering, SRE & DevOps",
+      "role_template": "app configuration operator",
+      "scope_template": "APP-PLATFORM",
+      "approver_person_candidates": [
+        "P002",
+        "P004"
+      ],
+      "high_impact": true,
+      "enforcement": "synthetic application-local configuration privilege; no native PIM app-role claim",
+      "constraints": "no self approval; valid PAW; approved scope; 30/60 minute bound; native role capability ceiling not equivalent to Orion allowed actions"
+    }
+  ],
+  "emergency_slots": [
+    "ADM14",
+    "ADM15"
+  ],
+  "nonhuman_slots": [
+    {
+      "slot": "SVC01",
+      "owner": "P007",
+      "resource": "SYS013",
+      "action": "process_assigned_ticket",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 30,
+      "exception_required": true
+    },
+    {
+      "slot": "SVC02",
+      "owner": "P007",
+      "resource": "SYS013",
+      "action": "process_assigned_ticket",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 30,
+      "exception_required": true
+    },
+    {
+      "slot": "SVC03",
+      "owner": "P007",
+      "resource": "SYS013",
+      "action": "process_assigned_ticket",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 30,
+      "exception_required": true
+    },
+    {
+      "slot": "SVC04",
+      "owner": "P007",
+      "resource": "SYS013",
+      "action": "process_assigned_ticket",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 30,
+      "exception_required": true
+    },
+    {
+      "slot": "SVC05",
+      "owner": "P007",
+      "resource": "SYS013",
+      "action": "process_assigned_ticket",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 30,
+      "exception_required": true
+    },
+    {
+      "slot": "SVC06",
+      "owner": "P007",
+      "resource": "SYS015",
+      "action": "sync_assigned_workspace",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 30,
+      "exception_required": true
+    },
+    {
+      "slot": "SVC07",
+      "owner": "P007",
+      "resource": "SYS015",
+      "action": "sync_assigned_workspace",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 30,
+      "exception_required": true
+    },
+    {
+      "slot": "SVC08",
+      "owner": "P007",
+      "resource": "SYS015",
+      "action": "sync_assigned_workspace",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 30,
+      "exception_required": true
+    },
+    {
+      "slot": "SVC09",
+      "owner": "P007",
+      "resource": "SYS015",
+      "action": "sync_assigned_workspace",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 30,
+      "exception_required": true
+    },
+    {
+      "slot": "SVC10",
+      "owner": "P007",
+      "resource": "SYS015",
+      "action": "sync_assigned_workspace",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 30,
+      "exception_required": true
+    },
+    {
+      "slot": "SVC11",
+      "owner": "P015",
+      "resource": "SYS008",
+      "action": "sync_assigned_case",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 30,
+      "exception_required": true
+    },
+    {
+      "slot": "SVC12",
+      "owner": "P015",
+      "resource": "SYS008",
+      "action": "sync_assigned_case",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 30,
+      "exception_required": true
+    },
+    {
+      "slot": "SVC13",
+      "owner": "P015",
+      "resource": "SYS008",
+      "action": "sync_assigned_case",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 30,
+      "exception_required": true
+    },
+    {
+      "slot": "SVC14",
+      "owner": "P015",
+      "resource": "SYS008",
+      "action": "sync_assigned_case",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 30,
+      "exception_required": true
+    },
+    {
+      "slot": "SVC15",
+      "owner": "P015",
+      "resource": "SYS008",
+      "action": "sync_assigned_case",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 30,
+      "exception_required": true
+    },
+    {
+      "slot": "SVC16",
+      "owner": "P008",
+      "resource": "SYS009",
+      "action": "import_assigned_billing",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 30,
+      "exception_required": true
+    },
+    {
+      "slot": "SVC17",
+      "owner": "P008",
+      "resource": "SYS009",
+      "action": "import_assigned_billing",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 30,
+      "exception_required": true
+    },
+    {
+      "slot": "SVC18",
+      "owner": "P008",
+      "resource": "SYS009",
+      "action": "import_assigned_billing",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 30,
+      "exception_required": true
+    },
+    {
+      "slot": "SVC19",
+      "owner": "P008",
+      "resource": "SYS009",
+      "action": "import_assigned_billing",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 30,
+      "exception_required": true
+    },
+    {
+      "slot": "SVC20",
+      "owner": "P008",
+      "resource": "SYS009",
+      "action": "import_assigned_billing",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 30,
+      "exception_required": true
+    },
+    {
+      "slot": "SVC21",
+      "owner": "P013",
+      "resource": "SYS007",
+      "action": "sync_assigned_campaign",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 30,
+      "exception_required": true
+    },
+    {
+      "slot": "SVC22",
+      "owner": "P013",
+      "resource": "SYS007",
+      "action": "sync_assigned_campaign",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 30,
+      "exception_required": true
+    },
+    {
+      "slot": "SVC23",
+      "owner": "P013",
+      "resource": "SYS007",
+      "action": "sync_assigned_campaign",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 30,
+      "exception_required": true
+    },
+    {
+      "slot": "SVC24",
+      "owner": "P013",
+      "resource": "SYS007",
+      "action": "sync_assigned_campaign",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 30,
+      "exception_required": true
+    },
+    {
+      "slot": "SVC25",
+      "owner": "P013",
+      "resource": "SYS007",
+      "action": "sync_assigned_campaign",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 30,
+      "exception_required": true
+    },
+    {
+      "slot": "SVC26",
+      "owner": "P010",
+      "resource": "SYS010",
+      "action": "import_assigned_roster",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 30,
+      "exception_required": true
+    },
+    {
+      "slot": "SVC27",
+      "owner": "P010",
+      "resource": "SYS010",
+      "action": "import_assigned_roster",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 30,
+      "exception_required": true
+    },
+    {
+      "slot": "SVC28",
+      "owner": "P010",
+      "resource": "SYS010",
+      "action": "import_assigned_roster",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 30,
+      "exception_required": true
+    },
+    {
+      "slot": "SVC29",
+      "owner": "P010",
+      "resource": "SYS010",
+      "action": "import_assigned_roster",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 30,
+      "exception_required": true
+    },
+    {
+      "slot": "SVC30",
+      "owner": "P010",
+      "resource": "SYS010",
+      "action": "import_assigned_roster",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 30,
+      "exception_required": true
+    },
+    {
+      "slot": "APP01",
+      "owner": "P003",
+      "resource": "SYS004",
+      "action": "append_assigned_evidence",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 90,
+      "exception_required": false
+    },
+    {
+      "slot": "APP02",
+      "owner": "P003",
+      "resource": "SYS004",
+      "action": "append_assigned_evidence",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 90,
+      "exception_required": false
+    },
+    {
+      "slot": "APP03",
+      "owner": "P003",
+      "resource": "SYS004",
+      "action": "append_assigned_evidence",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 90,
+      "exception_required": false
+    },
+    {
+      "slot": "APP04",
+      "owner": "P003",
+      "resource": "SYS004",
+      "action": "append_assigned_evidence",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 90,
+      "exception_required": false
+    },
+    {
+      "slot": "APP05",
+      "owner": "P003",
+      "resource": "SYS004",
+      "action": "append_assigned_evidence",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 90,
+      "exception_required": false
+    },
+    {
+      "slot": "APP06",
+      "owner": "P006",
+      "resource": "SYS012",
+      "action": "read_assigned_assurance_metadata",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 90,
+      "exception_required": false
+    },
+    {
+      "slot": "APP07",
+      "owner": "P006",
+      "resource": "SYS012",
+      "action": "read_assigned_assurance_metadata",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 90,
+      "exception_required": false
+    },
+    {
+      "slot": "APP08",
+      "owner": "P006",
+      "resource": "SYS012",
+      "action": "read_assigned_assurance_metadata",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 90,
+      "exception_required": false
+    },
+    {
+      "slot": "APP09",
+      "owner": "P006",
+      "resource": "SYS012",
+      "action": "read_assigned_assurance_metadata",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 90,
+      "exception_required": false
+    },
+    {
+      "slot": "APP10",
+      "owner": "P006",
+      "resource": "SYS012",
+      "action": "read_assigned_assurance_metadata",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 90,
+      "exception_required": false
+    },
+    {
+      "slot": "APP11",
+      "owner": "P007",
+      "resource": "SYS013",
+      "action": "create_assigned_ticket",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 90,
+      "exception_required": false
+    },
+    {
+      "slot": "APP12",
+      "owner": "P007",
+      "resource": "SYS013",
+      "action": "create_assigned_ticket",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 90,
+      "exception_required": false
+    },
+    {
+      "slot": "APP13",
+      "owner": "P007",
+      "resource": "SYS013",
+      "action": "create_assigned_ticket",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 90,
+      "exception_required": false
+    },
+    {
+      "slot": "APP14",
+      "owner": "P007",
+      "resource": "SYS013",
+      "action": "create_assigned_ticket",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 90,
+      "exception_required": false
+    },
+    {
+      "slot": "APP15",
+      "owner": "P007",
+      "resource": "SYS013",
+      "action": "create_assigned_ticket",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 90,
+      "exception_required": false
+    },
+    {
+      "slot": "APP16",
+      "owner": "P015",
+      "resource": "SYS008",
+      "action": "sync_assigned_case",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 90,
+      "exception_required": false
+    },
+    {
+      "slot": "APP17",
+      "owner": "P015",
+      "resource": "SYS008",
+      "action": "sync_assigned_case",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 90,
+      "exception_required": false
+    },
+    {
+      "slot": "APP18",
+      "owner": "P015",
+      "resource": "SYS008",
+      "action": "sync_assigned_case",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 90,
+      "exception_required": false
+    },
+    {
+      "slot": "APP19",
+      "owner": "P015",
+      "resource": "SYS008",
+      "action": "sync_assigned_case",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 90,
+      "exception_required": false
+    },
+    {
+      "slot": "APP20",
+      "owner": "P015",
+      "resource": "SYS008",
+      "action": "sync_assigned_case",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 90,
+      "exception_required": false
+    },
+    {
+      "slot": "AGT01",
+      "owner": "P003",
+      "resource": "SYS012",
+      "action": "read_assigned_summary",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 90,
+      "exception_required": false,
+      "delegation_required": true
+    },
+    {
+      "slot": "AGT02",
+      "owner": "P003",
+      "resource": "SYS012",
+      "action": "read_assigned_summary",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 90,
+      "exception_required": false,
+      "delegation_required": true
+    },
+    {
+      "slot": "AGT03",
+      "owner": "P003",
+      "resource": "SYS013",
+      "action": "read_assigned_ticket",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 90,
+      "exception_required": false,
+      "delegation_required": true
+    },
+    {
+      "slot": "AGT04",
+      "owner": "P003",
+      "resource": "SYS013",
+      "action": "read_assigned_ticket",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 90,
+      "exception_required": false,
+      "delegation_required": true
+    },
+    {
+      "slot": "AGT05",
+      "owner": "P003",
+      "resource": "SYS004",
+      "action": "read_approved_metadata",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 90,
+      "exception_required": false,
+      "delegation_required": true
+    },
+    {
+      "slot": "AGT06",
+      "owner": "P003",
+      "resource": "SYS004",
+      "action": "read_approved_metadata",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 90,
+      "exception_required": false,
+      "delegation_required": true
+    },
+    {
+      "slot": "AGT07",
+      "owner": "P003",
+      "resource": "SYS008",
+      "action": "read_assigned_case",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 90,
+      "exception_required": false,
+      "delegation_required": true
+    },
+    {
+      "slot": "AGT08",
+      "owner": "P003",
+      "resource": "SYS008",
+      "action": "read_assigned_case",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 90,
+      "exception_required": false,
+      "delegation_required": true
+    },
+    {
+      "slot": "AGT09",
+      "owner": "P003",
+      "resource": "SYS011",
+      "action": "read_approved_clause",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 90,
+      "exception_required": false,
+      "delegation_required": true
+    },
+    {
+      "slot": "AGT10",
+      "owner": "P003",
+      "resource": "SYS011",
+      "action": "read_approved_clause",
+      "scope": "unique workload or agent partition",
+      "status": "candidate",
+      "review_days": 90,
+      "exception_required": false,
+      "delegation_required": true
+    }
+  ],
+  "guest_policy": {
+    "count": 20,
+    "sponsor_required": true,
+    "maximum_days": 90,
+    "allowed": "explicit named collaboration resource only",
+    "default": "deny"
+  },
+  "sod": [
+    [
+      "OPS-REFUND-INIT",
+      "OPS-REFUND-APP"
+    ],
+    [
+      "FIN-PREP",
+      "FIN-APP"
+    ],
+    [
+      "HR-CHANGE",
+      "HR-APP"
+    ]
+  ],
+  "note": "All selectors define eligibility only, no effective access. Native role scopes and synthetic app actions distinct; no production grants in 003C.",
+  "accepted_on": "2026-12-16"
+}

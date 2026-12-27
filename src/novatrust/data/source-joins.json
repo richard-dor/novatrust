@@ -1,0 +1,27 @@
+{
+  "idp": {
+    "date": "2026-12-15", "count": 4,
+    "rows": [
+      {"subject": "U1", "employee": "P005", "enabled": true, "mfa": true},
+      {"subject": "U2", "employee": "P012", "enabled": false, "mfa": false},
+      {"subject": "U3", "employee": "P007", "enabled": true, "mfa": null},
+      {"subject": "U4", "employee": "P005", "enabled": true, "mfa": true}
+    ]
+  },
+  "github": {
+    "date": "2026-12-15", "count": 3,
+    "rows": [
+      {"repository": "APP", "login": "A1", "subject": "U1", "permission": "admin"},
+      {"repository": "APP", "login": "A2", "subject": "U2", "permission": "read"},
+      {"repository": "DOCS", "login": "A3", "subject": "U3", "permission": "admin"}
+    ]
+  },
+  "aws": {
+    "date": "2026-12-15", "count": 3,
+    "rows": [
+      {"account": "APP", "principal": "A1", "subject": "U4", "role": "administrator"},
+      {"account": "APP", "principal": "A2", "subject": "U3", "role": "reader"},
+      {"account": "REPORTS", "principal": "A3", "subject": "U9", "role": "reader"}
+    ]
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "synthetic": true,
+  "date": "2026-12-15",
+  "tenant": "EXAMPLE",
+  "projection_sha256": "d60d9970596a5244ce1625484e0b18c7f640677ba2895b174a4ed046c6e7e3e5",
+  "rows": [
+    {
+      "policy": {
+        "expected_scope": "staff",
+        "expected_mode": "enabled",
+        "scope": "staff",
+        "mode": "enabled"
+      },
+      "requirement": "A1",
+      "candidate": "3.1.1",
+      "resource": "CA01",
+      "field": "requireCompliantDevice",
+      "operator": "eq",
+      "expected": true,
+      "status": "PASS",
+      "reason": "matches",
+      "observed": true
+    },
+    {
+      "policy": {
+        "expected_scope": "staff",
+        "expected_mode": "enabled",
+        "scope": "staff",
+        "mode": "enabled"
+      },
+      "requirement": "A2",
+      "candidate": "3.1.2",
+      "resource": "CA01",
+      "field": "blockLegacyClients",
+      "operator": "eq",
+      "expected": true,
+      "status": "PASS",
+      "reason": "matches",
+      "observed": true
+    },
+    {
+      "policy": {
+        "expected_scope": "managed",
+        "expected_mode": "enabled",
+        "scope": "managed",
+        "mode": "enabled"
+      },
+      "requirement": "A3",
+      "candidate": "3.1.10",
+      "resource": "MD01",
+      "field": "lockMinutes",
+      "operator": "max",
+      "expected": 15,
+      "status": "FAIL",
+      "reason": "setting differs",
+      "observed": 30
+    },
+    {
+      "policy": {
+        "expected_scope": "managed",
+        "expected_mode": "enabled",
+        "scope": "managed",
+        "mode": "enabled"
+      },
+      "requirement": "A4",
+      "candidate": "3.1.10",
+      "resource": "MD01",
+      "field": "requireUnlock",
+      "operator": "eq",
+      "expected": true,
+      "status": "PASS",
+      "reason": "matches",
+      "observed": true,
+      "lockMinutes": 30
+    },
+    {
+      "policy": {
+        "expected_scope": "tenant",
+        "expected_mode": "enabled",
+        "scope": "tenant",
+        "mode": "enabled"
+      },
+      "requirement": "L1",
+      "candidate": "3.3.1",
+      "resource": "AU01",
+      "field": "retentionDays",
+      "operator": "min",
+      "expected": 180,
+      "status": "PASS",
+      "reason": "matches",
+      "observed": 180
+    },
+    {
+      "policy": {
+        "expected_scope": "tenant",
+        "expected_mode": "enabled",
+        "scope": "tenant",
+        "mode": "enabled"
+      },
+      "requirement": "L2",
+      "candidate": "3.3.2",
+      "resource": "AU01",
+      "field": "recordActor",
+      "operator": "eq",
+      "expected": true,
+      "status": "PASS",
+      "reason": "matches",
+      "observed": true
+    },
+    {
+      "policy": {
+        "expected_scope": "tenant",
+        "expected_mode": "enabled",
+        "scope": "tenant",
+        "mode": "enabled"
+      },
+      "requirement": "L3",
+      "candidate": "3.3.4",
+      "resource": "AU01",
+      "field": "alertOnFailure",
+      "operator": "eq",
+      "expected": true,
+      "status": "UNKNOWN",
+      "reason": "missing observation",
+      "observed": null
+    },
+    {
+      "policy": {
+        "expected_scope": "tenant",
+        "expected_mode": "enabled",
+        "scope": "tenant",
+        "mode": "enabled"
+      },
+      "requirement": "L4",
+      "candidate": "3.3.8",
+      "resource": "AU01",
+      "field": "restrictDeletion",
+      "operator": "eq",
+      "expected": true,
+      "status": "FAIL",
+      "reason": "setting differs",
+      "observed": false
+    }
+  ]
+}

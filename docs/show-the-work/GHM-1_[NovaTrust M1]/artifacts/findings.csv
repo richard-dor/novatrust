@@ -1,0 +1,5 @@
+Finding,Control,Evidence,Owner,Condition,Consequence,Proposed action,Retest,Disposition
+F01,CTL01,E11,P007,Departed user enabled,Former employee may retain access,Disable account and invalidate active sessions,PASS,SAMPLE_RETEST_ONLY
+F02,CTL02,E12,P007,Privileged grant lacks approval,Unreviewed administrative changes possible,Suspend grant until independently authorized,FAIL,OPEN
+F03,CTL04,E14,P003,Storage allows public access,Evidence could be disclosed,Remove public grants and verify effective policy,FAIL,OPEN
+G01,CTL10,E20,P002,Retention sample absent,Historical event retrieval remains unverified,Provide dated configuration and oldest retrievable event,UNKNOWN,EVIDENCE_GAP

@@ -1,0 +1,66 @@
+<svg width="541pt" height="188pt"
+ viewBox="0.00 0.00 541.44 188.44" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18.72 169.72)">
+<polygon fill="#f5f8fc" stroke="transparent" points="-18.72,18.72 -18.72,-169.72 522.72,-169.72 522.72,18.72 -18.72,18.72"/>
+
+<g id="node1" class="node">
+
+<path fill="#dceafa" stroke="#dceafa" stroke-width="1.2" d="M118,-94C118,-94 12,-94 12,-94 6,-94 0,-88 0,-82 0,-82 0,-69 0,-69 0,-63 6,-57 12,-57 12,-57 118,-57 118,-57 124,-57 130,-63 130,-69 130,-69 130,-82 130,-82 130,-88 124,-94 118,-94"/>
+<text text-anchor="middle" x="65" y="-71.8" font-family="DejaVu Sans" font-size="14.00" fill="#153752">Contract terms</text>
+</g>
+
+<g id="node3" class="node">
+
+<path fill="#123556" stroke="#123556" stroke-width="1.2" d="M305,-65C305,-65 179,-65 179,-65 173,-65 167,-59 167,-53 167,-53 167,-40 167,-40 167,-34 173,-28 179,-28 179,-28 305,-28 305,-28 311,-28 317,-34 317,-40 317,-40 317,-53 317,-53 317,-59 311,-65 305,-65"/>
+<text text-anchor="middle" x="242" y="-42.8" font-family="DejaVu Sans" font-size="14.00" fill="#ffffff">Flow&#45;down review</text>
+</g>
+
+<g id="edge1" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M130.17,-64.87C139.65,-63.29 149.53,-61.66 159.31,-60.04"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="159.79,-62.62 166.76,-58.8 158.94,-57.44 159.79,-62.62"/>
+</g>
+
+<g id="node2" class="node">
+
+<path fill="#dceafa" stroke="#dceafa" stroke-width="1.2" d="M114.5,-37C114.5,-37 15.5,-37 15.5,-37 9.5,-37 3.5,-31 3.5,-25 3.5,-25 3.5,-12 3.5,-12 3.5,-6 9.5,0 15.5,0 15.5,0 114.5,0 114.5,0 120.5,0 126.5,-6 126.5,-12 126.5,-12 126.5,-25 126.5,-25 126.5,-31 120.5,-37 114.5,-37"/>
+<text text-anchor="middle" x="65" y="-14.8" font-family="DejaVu Sans" font-size="14.00" fill="#153752">Supplier facts</text>
+</g>
+
+<g id="edge2" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M126.72,-28.21C137.22,-29.9 148.3,-31.67 159.26,-33.42"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="158.99,-36.04 166.81,-34.63 159.82,-30.85 158.99,-36.04"/>
+</g>
+
+<g id="node4" class="node">
+
+<path fill="#d3f3eb" stroke="#d3f3eb" stroke-width="1.2" d="M113,-151C113,-151 17,-151 17,-151 11,-151 5,-145 5,-139 5,-139 5,-126 5,-126 5,-120 11,-114 17,-114 17,-114 113,-114 113,-114 119,-114 125,-120 125,-126 125,-126 125,-139 125,-139 125,-145 119,-151 113,-151"/>
+<text text-anchor="middle" x="65" y="-128.8" font-family="DejaVu Sans" font-size="14.00" fill="#07564a">SSP evidence</text>
+</g>
+
+<g id="node5" class="node">
+
+<path fill="#ffeac6" stroke="#ffeac6" stroke-width="1.2" d="M283.5,-151C283.5,-151 200.5,-151 200.5,-151 194.5,-151 188.5,-145 188.5,-139 188.5,-139 188.5,-126 188.5,-126 188.5,-120 194.5,-114 200.5,-114 200.5,-114 283.5,-114 283.5,-114 289.5,-114 295.5,-120 295.5,-126 295.5,-126 295.5,-139 295.5,-139 295.5,-145 289.5,-151 283.5,-151"/>
+<text text-anchor="middle" x="242" y="-128.8" font-family="DejaVu Sans" font-size="14.00" fill="#753f04">Rev 2 score</text>
+</g>
+
+<g id="edge3" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M125.25,-132.5C143.12,-132.5 162.76,-132.5 180.7,-132.5"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="180.77,-135.13 188.27,-132.5 180.77,-129.88 180.77,-135.13"/>
+</g>
+
+<g id="node6" class="node">
+
+<path fill="#ffeac6" stroke="#ffeac6" stroke-width="1.2" d="M492,-151C492,-151 366,-151 366,-151 360,-151 354,-145 354,-139 354,-139 354,-126 354,-126 354,-120 360,-114 366,-114 366,-114 492,-114 492,-114 498,-114 504,-120 504,-126 504,-126 504,-139 504,-139 504,-145 498,-151 492,-151"/>
+<text text-anchor="middle" x="429" y="-128.8" font-family="DejaVu Sans" font-size="14.00" fill="#753f04">Corrective actions</text>
+</g>
+
+<g id="edge4" class="edge">
+
+<path fill="none" stroke="#53708b" stroke-width="1.6" d="M295.52,-132.5C311.27,-132.5 328.93,-132.5 346.1,-132.5"/>
+<polygon fill="#53708b" stroke="#53708b" stroke-width="1.6" points="346.44,-135.13 353.94,-132.5 346.44,-129.88 346.44,-135.13"/>
+</g>
+</g>
+</svg>
