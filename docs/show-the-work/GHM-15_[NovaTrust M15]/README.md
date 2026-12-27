@@ -26,6 +26,7 @@ I reduced nine synthetic requests to seven proposed owner asks with simulated re
 **How to check it.** From the [repository](https://github.com/richard-dor/novatrust) root in a fresh Python 3.12 virtual environment, run the following commands with a clean working tree.
 
 ```sh
+git fetch origin refs/pull/23/head
 git checkout --detach 07d8f128cb920a8088b39c4c395135ccee016d18
 python -m pip install -r requirements-ci.txt
 python -m pip install --no-build-isolation .

@@ -25,6 +25,7 @@ I ran five synthetic tasks twice. Four receipts were filed and were unchanged on
 **How to check it.** From the [repository](https://github.com/richard-dor/novatrust) root in a fresh Python 3.12 virtual environment, run the following commands with a clean working tree.
 
 ```sh
+git fetch origin refs/pull/25/head
 git checkout --detach 04918f9361e992cc77c527fe79b69e3e0da59695
 python -m pip install -r requirements-ci.txt
 python -m pip install --no-build-isolation .

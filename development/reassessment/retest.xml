@@ -1,0 +1,8 @@
+<TestResult xmlns="http://checklists.nist.gov/xccdf/1.2" id="xccdf_org.example_testresult_LAB-R" end-time="2026-12-15T00:00:00Z" version="v1">
+  <profile idref="xccdf_org.example_profile_linux-exercise"/>
+  <target>LAB01</target>
+  <rule-result idref="xccdf_org.example_rule_AUDIT"><result>pass</result></rule-result>
+  <rule-result idref="xccdf_org.example_rule_IDLE"><result>fail</result></rule-result>
+  <rule-result idref="xccdf_org.example_rule_CLOCK"><result>pass</result></rule-result>
+  <rule-result idref="xccdf_org.example_rule_ARCHIVE"><result>notchecked</result></rule-result>
+</TestResult>
