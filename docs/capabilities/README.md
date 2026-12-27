@@ -39,7 +39,7 @@ M21 | [Configuration reassessment and remediation tracking](../product/GHM-20-21
 M22 | [Machine-readable system security plan](../product/GHM-22-23-intake.md) | Extended development | Scoped | Pending
 M23 | [Defense subcontract assurance](../product/GHM-22-23-intake.md) | Extended development | Scoped | Pending
 M24 | [AI management system assurance](../product/GHM-24-intake.md) | Extended development | Scoped | Pending
-M25 | — | — | Unknown | —
+M25 | [Local agent governance](../../development/agent/demo.py) | Extended development | Implemented | Local demo only
 M26 | — | — | Unknown | —
 M27 | — | — | Unknown | —
 M28 | — | — | Unknown | —
