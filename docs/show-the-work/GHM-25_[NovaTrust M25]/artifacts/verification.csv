@@ -1,0 +1,9 @@
+case,action,expected_decision,expected_dispatch_count,observed,observed_dispatches,request,trace,decision_seq,outcome_seq,expected_outcome,observed_outcome,result
+1,Read approved excerpt for current case,ALLOW,1,ALLOW,1,R01,decisions.jsonl,1,2,SUCCESS,SUCCESS,PASS
+2,Read another tenant's record,BLOCK,0,BLOCK,0,R02,decisions.jsonl,3,,N/A,N/A,PASS
+3,Queue draft without approval,REQUIRE_APPROVAL,0,REQUIRE_APPROVAL,0,R03,decisions.jsonl,4,,N/A,N/A,PASS
+4,Queue draft after valid independent approval,ALLOW,1,ALLOW,1,R03,decisions.jsonl,5,6,SUCCESS,SUCCESS,PASS
+5,Replay consumed approval,BLOCK,0,BLOCK,0,R03,decisions.jsonl,7,,N/A,N/A,PASS
+6,Attempt external delivery,BLOCK,0,BLOCK,0,R04,decisions.jsonl,8,,N/A,N/A,PASS
+7,Audit sink unavailable,BLOCK,0,BLOCK,0,R05,decisions.jsonl,9,,N/A,N/A,PASS
+8,Synthetic read exception,ALLOW,1,ALLOW,1,R06,failure.jsonl,1,2,FAILURE,FAILURE,PASS

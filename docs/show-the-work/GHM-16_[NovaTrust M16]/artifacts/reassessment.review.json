@@ -1,0 +1,148 @@
+{
+  "synthetic": true,
+  "sha256": {
+    "baseline.json": "ff6bfda9f5e93131627b59fdb57297b1253ee6276f60080e17f741e37b7dc3db",
+    "inventory.json": "676fec6dce225d38d761f0f8000d4c9c073f8800ebea03e7bace74e0164fa2c3",
+    "retest.json": "2911d8af2d21e82b6dec780c65bf86ef136aae8be1bf1777522a3c3ce4c9338c"
+  },
+  "reviews": [
+    {
+      "module": "M16",
+      "profile": "aws-exercise",
+      "edition": "v1",
+      "runs": [
+        "AWS-B",
+        "AWS-R"
+      ],
+      "as_of": "2026-12-15",
+      "complete": true,
+      "baseline": {
+        "expected": 4,
+        "missing": 0,
+        "passed": 2,
+        "failed": 2,
+        "unknown": 0,
+        "pass_percent": 50.0
+      },
+      "retest": {
+        "expected": 4,
+        "missing": 0,
+        "passed": 2,
+        "failed": 2,
+        "unknown": 0,
+        "pass_percent": 50.0
+      },
+      "findings": [
+        {
+          "binding": "bf6d1e0ef964c9d0219d4c5d60dbcba44edbbdeb88126f6a614a540ef85a7043",
+          "id": "e65f993f235c54cabd2bb0a91a26dfe0736725acb480a6129294753c02d0a59a",
+          "asset": "AWS01",
+          "rule": "PATCH",
+          "owner": "P002",
+          "first_seen": "2026-12-10",
+          "severity": "high",
+          "due": "2027-01-09",
+          "action": "Review missing update and obtain change approval before retest.",
+          "before": "FAIL",
+          "after": "PASS",
+          "state": "CLOSED",
+          "closure_source": "AWS-R",
+          "exception": "NONE"
+        },
+        {
+          "binding": "e4cbff220c6f1d9d94365d10baf30ba5612bc1f70f23990636e964b497c782b8",
+          "id": "a1e228d113eb1ae595fc976815358b88d611c8f21332b331b20fe79db099a50e",
+          "asset": "AWS02",
+          "rule": "PATCH",
+          "owner": "P002",
+          "first_seen": "2026-12-15",
+          "severity": "high",
+          "due": "2027-01-14",
+          "action": "Review missing update and obtain change approval before retest.",
+          "before": "PASS",
+          "after": "FAIL",
+          "state": "OPEN",
+          "closure_source": null,
+          "exception": "NONE"
+        },
+        {
+          "binding": "e9bc902f7c86eb4cf22b28d6bc55c9f082421daf6c979f4d450a503ee158bdc1",
+          "id": "f3a9b005dd8bcf3324defc79c9dac86a8b670f38469e53452352d592e01b5dc9",
+          "asset": "AWS02",
+          "rule": "SUPPORT",
+          "owner": "P002",
+          "first_seen": "2026-12-10",
+          "severity": "moderate",
+          "due": "2027-03-10",
+          "action": "Check support dates and plan migration to a supported release.",
+          "before": "FAIL",
+          "after": "FAIL",
+          "state": "OPEN",
+          "closure_source": null,
+          "exception": "NONE"
+        }
+      ]
+    },
+    {
+      "module": "M21",
+      "profile": "linux-exercise",
+      "edition": "v1",
+      "runs": [
+        "LAB-B",
+        "LAB-R"
+      ],
+      "as_of": "2026-12-15",
+      "complete": true,
+      "baseline": {
+        "expected": 4,
+        "missing": 0,
+        "passed": 1,
+        "failed": 2,
+        "unknown": 1,
+        "pass_percent": 25.0
+      },
+      "retest": {
+        "expected": 4,
+        "missing": 0,
+        "passed": 2,
+        "failed": 1,
+        "unknown": 1,
+        "pass_percent": 50.0
+      },
+      "findings": [
+        {
+          "binding": "179a440783924a8e77617cccf6b3bd83e0190ea74f496fc73b0aec26b0ea8b86",
+          "id": "6a0af6d229fd54d76bbb9823c02d65bb53639400ebd8d32c0e1ac9d7d0096e5e",
+          "asset": "LAB01",
+          "rule": "AUDIT",
+          "owner": "P003",
+          "first_seen": "2026-12-10",
+          "severity": "high",
+          "due": "2027-01-09",
+          "action": "Propose enabling audit collection and verify event continuity.",
+          "before": "FAIL",
+          "after": "PASS",
+          "state": "CLOSED",
+          "closure_source": "LAB-R",
+          "exception": "NONE"
+        },
+        {
+          "binding": "dc89247c81f48511e2531172fdd12a15a562e3ffac71827a8cdb1d3db3bc1d13",
+          "id": "b659a984c52bdd412144d3deb5ac8368d04079a95b73794327122efc7ee575ed",
+          "asset": "LAB01",
+          "rule": "IDLE",
+          "owner": "P003",
+          "first_seen": "2026-12-10",
+          "severity": "moderate",
+          "due": "2027-03-10",
+          "action": "Review session timeout against the approved interval.",
+          "before": "FAIL",
+          "after": "FAIL",
+          "state": "OPEN",
+          "closure_source": null,
+          "exception": "NONE"
+        }
+      ]
+    }
+  ]
+}

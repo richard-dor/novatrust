@@ -1,0 +1,246 @@
+{
+  "scenario": "synthetic supplement",
+  "ranking": [
+    {
+      "id": "E11",
+      "presence": "OBSERVED",
+      "record_sha256": "d6a66aff79afa5da2d5f5167644cf88b8ec719edc3e0b569094ffc3deca6ffa7",
+      "control": "CTL01",
+      "source": "access.SYS002",
+      "date": "2026-12-15",
+      "score": 4,
+      "gaps": []
+    },
+    {
+      "id": "E13",
+      "presence": "OBSERVED",
+      "record_sha256": "a74af6210b9dc5337a20d69232835fadd399747c63352fbd2293556737f34dea",
+      "control": "CTL03",
+      "source": "cloud-config.SYS004",
+      "date": "2026-12-15",
+      "score": 4,
+      "gaps": []
+    },
+    {
+      "id": "E14",
+      "presence": "OBSERVED",
+      "record_sha256": "51dba4c13689c05d081418a931722d91707516180affcb0c062db8457cc0683c",
+      "control": "CTL04",
+      "source": "cloud-config.SYS004",
+      "date": "2026-12-15",
+      "score": 4,
+      "gaps": []
+    },
+    {
+      "id": "E16",
+      "presence": "OBSERVED",
+      "record_sha256": "85d6e268b315abba6be038f947aa193453142782779c982d4e851f77b6a04159",
+      "control": "CTL06",
+      "source": "access.SYS002",
+      "date": "2026-12-15",
+      "score": 4,
+      "gaps": []
+    },
+    {
+      "id": "E17",
+      "presence": "OBSERVED",
+      "record_sha256": "707ad57009d8bd61aa433ccb78a95c0f19cb302f3e83402a945f661a91e1b68f",
+      "control": "CTL07",
+      "source": "cloud-config.SYS001",
+      "date": "2026-12-15",
+      "score": 4,
+      "gaps": []
+    },
+    {
+      "id": "E01",
+      "presence": "OBSERVED",
+      "record_sha256": "cfe93c3eb3aebc3e7f5779890abed72e676b4bc5600204968d1cc76511c4889d",
+      "control": "CTL01",
+      "source": "access.SYS002",
+      "date": "2026-12-14",
+      "score": 3,
+      "gaps": [
+        "stale"
+      ]
+    },
+    {
+      "id": "E02",
+      "presence": "OBSERVED",
+      "record_sha256": "439eddf3e0d86798fe1eac5f13a50126db3fcab0938202e9988615f5798cf7c3",
+      "control": "CTL02",
+      "source": "access.SYS002",
+      "date": "2026-12-14",
+      "score": 3,
+      "gaps": [
+        "stale"
+      ]
+    },
+    {
+      "id": "E03",
+      "presence": "OBSERVED",
+      "record_sha256": "dd7c890c1fdecb3a2d6ee8a24c612cff9127494c5f948b2e63130d9bcf387181",
+      "control": "CTL03",
+      "source": "cloud-config.SYS004",
+      "date": "2026-12-14",
+      "score": 3,
+      "gaps": [
+        "stale"
+      ]
+    },
+    {
+      "id": "E05",
+      "presence": "OBSERVED",
+      "record_sha256": "144d0111e1cbbeecd4e42a6089e9f281a8154c11dd275258fa201f1ed8d3ba77",
+      "control": "CTL05",
+      "source": "cloud-config.SYS003",
+      "date": "2026-12-14",
+      "score": 3,
+      "gaps": [
+        "stale"
+      ]
+    },
+    {
+      "id": "E07",
+      "presence": "OBSERVED",
+      "record_sha256": "c7a204d3384cf04876b060ae3cd9d59c8411a2a82df5d95cf7de928199083206",
+      "control": "CTL07",
+      "source": "cloud-config.SYS001",
+      "date": "2026-12-14",
+      "score": 3,
+      "gaps": [
+        "stale"
+      ]
+    },
+    {
+      "id": "E10",
+      "presence": "OBSERVED",
+      "record_sha256": "6a99e8b983a29e0f2c510b2d1d1e630840a25ab0f98629d2ec1314d8569a7c47",
+      "control": "CTL10",
+      "source": "cloud-config.SYS003",
+      "date": "2026-12-14",
+      "score": 3,
+      "gaps": [
+        "stale"
+      ]
+    },
+    {
+      "id": "E15",
+      "presence": "OBSERVED",
+      "record_sha256": "db0af8c6178b157aff51e5d2d88259f0237a70540651b7248c6ba3ced15bc8ba",
+      "control": "CTL05",
+      "source": "cloud-config.SYS003",
+      "date": "2026-12-15",
+      "score": 3,
+      "gaps": [
+        "unreviewed"
+      ]
+    },
+    {
+      "id": "E19",
+      "presence": "OBSERVED",
+      "record_sha256": "4566e693306f3b7dfa9782882479c33ffd372fad719d2a8d6c12287599d08f12",
+      "control": "CTL09",
+      "source": "cloud-config.SYS001",
+      "date": "2026-12-15",
+      "score": 3,
+      "gaps": [
+        "indirect or unknown source"
+      ]
+    },
+    {
+      "id": "E04",
+      "presence": "OBSERVED",
+      "record_sha256": "7f733508cf877604295f480c0e4b54d669df05f4b5c7911f764fa46c8a43d27d",
+      "control": "CTL04",
+      "source": "cloud-config.SYS004",
+      "date": "2026-12-14",
+      "score": 2,
+      "gaps": [
+        "stale",
+        "unreviewed"
+      ]
+    },
+    {
+      "id": "E06",
+      "presence": "OBSERVED",
+      "record_sha256": "6710cc26292314b2e78eaf5af9ed59fd7dcc0103b01b178bb7f62b4bd357ccd8",
+      "control": "CTL06",
+      "source": "access.SYS002",
+      "date": "2026-12-14",
+      "score": 2,
+      "gaps": [
+        "stale",
+        "unreviewed"
+      ]
+    },
+    {
+      "id": "E12",
+      "presence": "OBSERVED",
+      "record_sha256": "c88e11504607ac78c55f922789e31eb3c6124b331c1c63d8ab06d75d1872aa0f",
+      "control": "CTL02",
+      "source": "access.SYS002",
+      "date": "2026-12-15",
+      "score": 2,
+      "gaps": [
+        "unreviewed",
+        "modified or unknown history"
+      ]
+    },
+    {
+      "id": "E08",
+      "presence": "OBSERVED",
+      "record_sha256": "74732e106b2961513de784fb64ae8d219d5fa654ce16be6a33171e2c290aaf7a",
+      "control": "CTL08",
+      "source": "cloud-config.SYS005",
+      "date": "2026-12-14",
+      "score": 1,
+      "gaps": [
+        "stale",
+        "indirect or unknown source",
+        "modified or unknown history"
+      ]
+    },
+    {
+      "id": "E09",
+      "presence": "OBSERVED",
+      "record_sha256": "8974f58432a51e288f1e5e85b797a972b590f101aa95f992d29ab120a7a0b6fa",
+      "control": "CTL09",
+      "source": "cloud-config.SYS001",
+      "date": "2026-12-14",
+      "score": 1,
+      "gaps": [
+        "stale",
+        "unreviewed",
+        "indirect or unknown source"
+      ]
+    },
+    {
+      "id": "E18",
+      "presence": "OBSERVED",
+      "record_sha256": "5f89e3f9e71c5112aed3bddb48f1e4d8d09baeef43a6d7e3c6f785fb813d53c8",
+      "control": "CTL08",
+      "source": "cloud-config.SYS005",
+      "date": "2026-12-15",
+      "score": 1,
+      "gaps": [
+        "unreviewed",
+        "indirect or unknown source",
+        "modified or unknown history"
+      ]
+    },
+    {
+      "id": "E20",
+      "presence": "OBSERVED",
+      "record_sha256": "6733f2fe8d125aadc8a8106726006502deeb4032f0abddfc8e5b5173a2dc35b4",
+      "control": "CTL10",
+      "source": "cloud-config.SYS003",
+      "date": "2026-12-15",
+      "score": 1,
+      "gaps": [
+        "unreviewed",
+        "indirect or unknown source",
+        "modified or unknown history"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "synthetic": true,
+  "as_of": "2026-12-15",
+  "catalog_version": 2,
+  "direction": "local_control_to_candidate_reference",
+  "applicability": "UNDETERMINED",
+  "equivalence": "NOT_ASSESSED",
+  "distinct_controls": 10,
+  "candidate_links": 40,
+  "distinct_targets": 36,
+  "target_receipts": {
+    "all": 32,
+    "some": 2,
+    "none": 2
+  },
+  "collection_gaps": [
+    {
+      "framework": "iso27001",
+      "reference": "A.8.15",
+      "current_controls": [
+        "CTL05"
+      ],
+      "outstanding": [
+        {
+          "control": "CTL10",
+          "sample": "E20",
+          "receipt": "missing"
+        }
+      ]
+    },
+    {
+      "framework": "nist80053",
+      "reference": "AU-11",
+      "current_controls": [],
+      "outstanding": [
+        {
+          "control": "CTL10",
+          "sample": "E20",
+          "receipt": "missing"
+        }
+      ]
+    },
+    {
+      "framework": "pci",
+      "reference": "10.5",
+      "current_controls": [],
+      "outstanding": [
+        {
+          "control": "CTL10",
+          "sample": "E20",
+          "receipt": "missing"
+        }
+      ]
+    },
+    {
+      "framework": "soc2",
+      "reference": "CC7.2",
+      "current_controls": [
+        "CTL05"
+      ],
+      "outstanding": [
+        {
+          "control": "CTL10",
+          "sample": "E20",
+          "receipt": "missing"
+        }
+      ]
+    }
+  ],
+  "current_observations": 9,
+  "reviewed_links": 0,
+  "verified_reuse": 0,
+  "repeated_targets": [
+    {
+      "framework": "iso27001",
+      "reference": "A.8.15",
+      "controls": [
+        "CTL05",
+        "CTL10"
+      ]
+    },
+    {
+      "framework": "iso27001",
+      "reference": "A.8.24",
+      "controls": [
+        "CTL03",
+        "CTL07"
+      ]
+    },
+    {
+      "framework": "soc2",
+      "reference": "CC6.1",
+      "controls": [
+        "CTL03",
+        "CTL06"
+      ]
+    },
+    {
+      "framework": "soc2",
+      "reference": "CC7.2",
+      "controls": [
+        "CTL05",
+        "CTL10"
+      ]
+    }
+  ],
+  "matrix": [
+    {
+      "control": "CTL01",
+      "objective": "Disable departed accounts",
+      "asset": "SYS002",
+      "owner": "P007",
+      "test": "enabled",
+      "candidate_targets": {
+        "soc2": "CC6.2",
+        "iso27001": "A.5.18",
+        "nist80053": "AC-2",
+        "pci": "8.2"
+      },
+      "sample": "E11",
+      "receipt": "received",
+      "local_result": "FAIL"
+    },
+    {
+      "control": "CTL02",
+      "objective": "Approve privileged accounts",
+      "asset": "SYS002",
+      "owner": "P007",
+      "test": "approved",
+      "candidate_targets": {
+        "soc2": "CC6.3",
+        "iso27001": "A.8.2",
+        "nist80053": "AC-6",
+        "pci": "7.2"
+      },
+      "sample": "E12",
+      "receipt": "received",
+      "local_result": "FAIL"
+    },
+    {
+      "control": "CTL03",
+      "objective": "Encrypt evidence at rest",
+      "asset": "SYS004",
+      "owner": "P003",
+      "test": "encrypted",
+      "candidate_targets": {
+        "soc2": "CC6.1",
+        "iso27001": "A.8.24",
+        "nist80053": "SC-28",
+        "pci": "3.5"
+      },
+      "sample": "E13",
+      "receipt": "received",
+      "local_result": "PASS"
+    },
+    {
+      "control": "CTL04",
+      "objective": "Block public evidence access",
+      "asset": "SYS004",
+      "owner": "P003",
+      "test": "private",
+      "candidate_targets": {
+        "soc2": "CC6.6",
+        "iso27001": "A.8.3",
+        "nist80053": "AC-3",
+        "pci": "1.3"
+      },
+      "sample": "E14",
+      "receipt": "received",
+      "local_result": "FAIL"
+    },
+    {
+      "control": "CTL05",
+      "objective": "Enable cloud audit logging",
+      "asset": "SYS003",
+      "owner": "P002",
+      "test": "logging",
+      "candidate_targets": {
+        "soc2": "CC7.2",
+        "iso27001": "A.8.15",
+        "nist80053": "AU-12",
+        "pci": "10.2"
+      },
+      "sample": "E15",
+      "receipt": "received",
+      "local_result": "PASS"
+    },
+    {
+      "control": "CTL06",
+      "objective": "Require privileged MFA",
+      "asset": "SYS002",
+      "owner": "P007",
+      "test": "mfa",
+      "candidate_targets": {
+        "soc2": "CC6.1",
+        "iso27001": "A.8.5",
+        "nist80053": "IA-2",
+        "pci": "8.4"
+      },
+      "sample": "E16",
+      "receipt": "received",
+      "local_result": "PASS"
+    },
+    {
+      "control": "CTL07",
+      "objective": "Require TLS to processor",
+      "asset": "SYS001",
+      "owner": "P002",
+      "test": "tls",
+      "candidate_targets": {
+        "soc2": "CC6.7",
+        "iso27001": "A.8.24",
+        "nist80053": "SC-8",
+        "pci": "4.2"
+      },
+      "sample": "E17",
+      "receipt": "received",
+      "local_result": "PASS"
+    },
+    {
+      "control": "CTL08",
+      "objective": "Review processor assurance",
+      "asset": "SYS005",
+      "owner": "P002",
+      "test": "reviewed",
+      "candidate_targets": {
+        "soc2": "CC9.2",
+        "iso27001": "A.5.22",
+        "nist80053": "SA-9",
+        "pci": "12.8"
+      },
+      "sample": "E18",
+      "receipt": "received",
+      "local_result": "PASS"
+    },
+    {
+      "control": "CTL09",
+      "objective": "Test payment restoration",
+      "asset": "SYS001",
+      "owner": "P002",
+      "test": "restored",
+      "candidate_targets": {
+        "soc2": "CC7.5",
+        "iso27001": "A.8.13",
+        "nist80053": "CP-9",
+        "pci": "12.10"
+      },
+      "sample": "E19",
+      "receipt": "received",
+      "local_result": "PASS"
+    },
+    {
+      "control": "CTL10",
+      "objective": "Retain audit history",
+      "asset": "SYS003",
+      "owner": "P002",
+      "test": "retained",
+      "candidate_targets": {
+        "soc2": "CC7.2",
+        "iso27001": "A.8.15",
+        "nist80053": "AU-11",
+        "pci": "10.5"
+      },
+      "sample": "E20",
+      "receipt": "missing",
+      "local_result": "UNKNOWN"
+    }
+  ]
+}
