@@ -45,14 +45,14 @@ You can start in a browser. All examples use synthetic data. No cloud account or
 
 ## What you can work with
 
-The right column maps each group of guides to the original Get Hired Month (GHM) projects. See the [verification notes](docs/capabilities/verification.md) for the scope of each exercise.
+Open a module to review the work and its supporting evidence. The final column identifies the corresponding Get Hired Month projects. See the [verification notes](docs/capabilities/verification.md) for the scope of each exercise.
 
-| Domain | Guides and exercises | GHM projects |
+| Domains | Modules | Get Hired Month Reference |
 |---|---|---|
-| Assurance fundamentals | [M01 ITGC testing](docs/capabilities/M01.md) · [M02 SOC 2 readiness](docs/capabilities/M02.md) · [M03 Access reviews](docs/capabilities/M03.md) · [M04 Evidence requests](docs/capabilities/M04.md) · [M05 Risk register](docs/capabilities/M05.md) | #01–05 |
-| Business decisions | [M06 Cyber risk memo](docs/capabilities/M06.md) · [M07 Payment scoping](docs/capabilities/M07.md) · [M08 Contract terms](docs/capabilities/M08.md) | #06–08 |
-| Controls and monitoring | [M09 Offline monitoring](docs/capabilities/M09.md) · [M10 Control catalog](docs/capabilities/M10.md) · [M11 Common controls](data/occf/README.md) | #09–11 |
-| Engineering | [M12 Policy simulation](docs/capabilities/M12.md) · [M13 Cross-source checks](docs/capabilities/M13.md) · [M14 Evidence quality](docs/capabilities/M14.md) | #12–14 |
+| Assurance fundamentals | [M01 ITGC testing](docs/show-the-work/GHM-1_%5BNovaTrust%20M1%5D/README.md) · [M02 SOC 2 readiness](docs/show-the-work/GHM-2_%5BNovaTrust%20M2%5D/README.md) · [M03 Access reviews](docs/show-the-work/GHM-3_%5BNovaTrust%20M3%5D/README.md) · [M04 Evidence requests](docs/show-the-work/GHM-4_%5BNovaTrust%20M4%5D/README.md) · [M05 Risk register](docs/show-the-work/GHM-5_%5BNovaTrust%20M5%5D/README.md) | #01–05 |
+| Business decisions | [M06 Cyber risk memo](docs/show-the-work/GHM-6_%5BNovaTrust%20M6%5D/README.md) · [M07 Payment scoping](docs/show-the-work/GHM-7_%5BNovaTrust%20M7%5D/README.md) · [M08 Contract terms](docs/show-the-work/GHM-8_%5BNovaTrust%20M8%5D/README.md) | #06–08 |
+| Controls and monitoring | [M09 Offline monitoring](docs/show-the-work/GHM-9_%5BNovaTrust%20M9%5D/README.md) · [M10 Control catalog](docs/show-the-work/GHM-10_%5BNovaTrust%20M10%5D/README.md) · [M11 Common controls](docs/show-the-work/GHM-11_%5BNovaTrust%20M11%5D/README.md) | #09–11 |
+| Engineering | [M12 Policy simulation](docs/show-the-work/GHM-12_%5BNovaTrust%20M12%5D/README.md) · [M13 Cross-source checks](docs/show-the-work/GHM-13_%5BNovaTrust%20M13%5D/README.md) · [M14 Evidence quality](docs/show-the-work/GHM-14_%5BNovaTrust%20M14%5D/README.md) | #12–14 |
 
 ## Orion Common Control Framework
 

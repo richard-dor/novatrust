@@ -1,53 +1,74 @@
-# GHM 4 · NovaTrust M4 | Auditor evidence requests
+# Audit Evidence Requests and Quality Review
 
-*Synthetic portfolio exercise · Public baseline*
+**NovaTrust · M04 · Get Hired Month #04** | [Original job posting](https://jobs.lever.co/hive/9e1ec9b1-a82a-47e9-9574-211efe142642)
 
-## 1. Name the job
+*Audit coordination · Evidence integrity · Resubmission*
 
-**Hive, Security Compliance Analyst**  
-[Original job posting](https://jobs.lever.co/hive/9e1ec9b1-a82a-47e9-9574-211efe142642)  
-Get Hired Month · Project 4
+A departure record was ready for an auditor precisely because it documented a failure clearly. Another record needed replacement before anyone could rely on it. This review separates the quality of the submission from the performance of the control.
 
-## 2. What the job asks for
+[Read the workpaper](artifacts/workpaper.md) · [Deliverables and evidence](#05-deliverables-and-evidence) · [NovaTrust](https://github.com/richard-dor/novatrust)
 
-Coordinate audit requests and check that evidence is complete, accurate and ready for an auditor.
+## 01. Professional context
 
-## 3. What I built
+**Hive · Security Compliance Analyst.** The GRC Engineering Club’s Get Hired Month project draws on this role. The assignment is to coordinate audit requests and check that evidence is complete, accurate and ready for an auditor.
 
-I assembled a 40-request snapshot and applied quality checks to E11, E12 and E15. E11 was ready to submit even though its control failed.
+The case uses synthetic records from Orion Dynamics, a fictional payments company. The employer supplied no operational data.
 
-- [Three QA examples and resubmission](artifacts/workpaper.md)
-- [40-request tracker and QA decisions](artifacts/requests.json)
-- [Sample register](artifacts/requests.csv)
-- [Verification tests](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/tests/test_requests.py)
-- [Implementation](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/src/novatrust/requests.py)
+## 02. Business problem and requirements
 
-**Evidence boundary.** The snapshot demonstrates three reviews. Owner submission and auditor receipt are simulated.
+An audit coordinator needs to know which requests are missing, which submissions can be relied on and which control failures need a separate owner. A single completed checkbox cannot answer all three questions.
 
-**How to check it.** From the [repository](https://github.com/richard-dor/novatrust) root in a fresh Python 3.12 virtual environment, run the following commands with a clean working tree.
+## 03. Solution overview
+
+I prepared a 40-request snapshot and a detailed review of three submissions. A smaller register preserves the underlying control observations. A replacement exercise shows what happens when the owner supplies a cleaner copy.
+
+## 04. Architecture and design decisions
+
+![40 requests → 4 quality checks → 5 ready to submit. E11 passes evidence review while its control fails.](artifacts/system.svg)
+
+The request tracks collection and review. The control result tracks what happened. Keeping those decisions separate allows a reviewer to accept evidence of a failure without accidentally closing the failure itself.
+
+## 05. Deliverables and evidence
+
+| Artifact | What to inspect |
+| --- | --- |
+| [Audit request quality review](artifacts/workpaper.md) | Find E11, E12 and E15 in the workpaper. |
+| [requests.csv](artifacts/requests.csv) | Compare the request population and quality decisions |
+| [requests.json](artifacts/requests.json) | Compare the request population and quality decisions |
+| [Verification tests](https://github.com/richard-dor/novatrust/blob/d9033bb3927e010fc9552292056f839f0948bc3c/tests/test_requests.py) | Inspect the checks on the reference example |
+| [Implementation](https://github.com/richard-dor/novatrust/blob/d9033bb3927e010fc9552292056f839f0948bc3c/src/novatrust/requests.py) | Follow the decision logic |
+
+## 06. How to explore and reproduce
+
+**In a browser.** Find E11, E12 and E15 in the workpaper. Compare the quality decisions with the control outcomes, then inspect the request identifiers in the 40-row export.
+
+**With Python.** Use Git, Python 3.12 and a POSIX shell. The commands below create a fresh checkout of the [reviewed revision](https://github.com/richard-dor/novatrust/commit/d9033bb3927e010fc9552292056f839f0948bc3c). Installation requires internet access. The review runs locally without cloud credentials.
 
 ```sh
-git checkout --detach b9dd118bf67602433a164e45bc2fdca11582b310
+git clone https://github.com/richard-dor/novatrust.git
+cd novatrust
+git checkout --detach d9033bb3927e010fc9552292056f839f0948bc3c
+python3.12 -m venv .venv
+. .venv/bin/activate
 python -m pip install -r requirements-ci.txt
-python -m pip install --no-build-isolation .
-python -m novatrust.requests
-python -m unittest discover -s tests -p 'test_requests.py'
+python -m pip install --no-build-isolation --no-deps .
 ```
 
-Reviewed source · [b9dd118b](https://github.com/richard-dor/novatrust/commit/b9dd118bf67602433a164e45bc2fdca11582b310)
+Run the reference checks from the repository root. These verify the underlying example. The written recommendations require human review.
 
-## 4. A picture is worth a thousand words
+~~~sh
+python -m novatrust.requests
+python -m unittest discover -s tests -p 'test_requests.py'
+~~~
 
-![Auditor requests · Owner submissions · Evidence QA · Return for correction · Escalate finding](artifacts/system.svg)
+## 07. Results and business value
 
-## 5. Defensible business value
+Five requests were ready, three rejected, one pending and 31 missing. The coordinator can direct follow-up to missing items while assurance staff investigate supported failures separately.
 
-The coordinator can separate a request for a better export from a control failure that needs escalation.
+## 08. Production considerations
 
-## 6. Real-world production considerations
+Use authenticated submissions, versioned receipts and independent review. Verify scope and redaction before release. The owner submissions and auditor receipt here are simulated.
 
-Add restricted storage, receipt dates and reviewer identity. Preserve rejected versions alongside replacements.
+## 09. Lessons learned
 
-## 7. Lessons learned
-
-E15 passed its control but still needed review. One status field would have hidden that distinction.
+The most useful example was E11. Rejecting it because access had failed would have discarded the strongest record of the problem.

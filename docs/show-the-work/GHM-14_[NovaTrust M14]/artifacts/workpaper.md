@@ -1,61 +1,42 @@
-# M14 · Evidence quality for assurance reviewers
+# Evidence quality and reviewer decisions
 
-A reviewer needs to distinguish a reliable report of a failure from a weak
-claim of success. An evidence owner needs to know what to collect again.
-The [reference scenario](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/docs/engineering/nvt-5.md) has 19 observations and a
-missing retention result. The [supplement](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/src/novatrust/trust.py)
-replaces only that slot in memory with a fictional negative observation.
+**Product decision.** Present the quality of a record alongside the control finding. A high score can give a reviewer confidence that a control failed. E11 earns all four points and documents an access failure.
 
-## Review workflow
+## Scoring model
 
-1. First check coverage. A missing value scores zero with a missing flag.
-   Reject invalid source, subject, control or future date before ranking.
-2. Inspect the weakest records first by reading from the bottom. Each present
-   value earns one point each for collection on 2026-12-15, review, direct
-   collection and zero declared edits. Ties sort by ascending evidence ID.
-3. Route gaps to the source owner for recollection or review. Keep the
-   separate control result even when evidence earns all four points.
+For each expected evidence position, award one point each for a current date (15 December 2026), completed review, direct collection and zero edits. A missing record (ABSENT) and a record without an observation (NO_VALUE) both earn zero. Request collection for the first and clarification from the source owner for the second.
 
-```mermaid
-erDiagram
-    CONTROL ||--o{ SLOT : requires
-    SLOT ||--o| OBSERVATION : holds
-    SOURCE ||--o{ OBSERVATION : declares
-    ASSET ||--o{ OBSERVATION : concerns
-    SLOT ||--|| RANKED_ROW : produces
-```
+## Review queue · synthetic supplement
 
-From the repository root with project dependencies installed, run
+| ID | Control | Source | Score / 4 | Gaps |
+| --- | --- | --- | --- | --- |
+| E11 | CTL01 | access.SYS002 | 4 | None |
+| E13 | CTL03 | cloud-config.SYS004 | 4 | None |
+| E14 | CTL04 | cloud-config.SYS004 | 4 | None |
+| E16 | CTL06 | access.SYS002 | 4 | None |
+| E17 | CTL07 | cloud-config.SYS001 | 4 | None |
+| E01 | CTL01 | access.SYS002 | 3 | stale |
+| E02 | CTL02 | access.SYS002 | 3 | stale |
+| E03 | CTL03 | cloud-config.SYS004 | 3 | stale |
+| E05 | CTL05 | cloud-config.SYS003 | 3 | stale |
+| E07 | CTL07 | cloud-config.SYS001 | 3 | stale |
+| E10 | CTL10 | cloud-config.SYS003 | 3 | stale |
+| E15 | CTL05 | cloud-config.SYS003 | 3 | unreviewed |
+| E19 | CTL09 | cloud-config.SYS001 | 3 | indirect or unknown source |
+| E04 | CTL04 | cloud-config.SYS004 | 2 | stale, unreviewed |
+| E06 | CTL06 | access.SYS002 | 2 | stale, unreviewed |
+| E12 | CTL02 | access.SYS002 | 2 | unreviewed, modified or unknown history |
+| E08 | CTL08 | cloud-config.SYS005 | 1 | stale, indirect or unknown source, modified or unknown history |
+| E09 | CTL09 | cloud-config.SYS001 | 1 | stale, unreviewed, indirect or unknown source |
+| E18 | CTL08 | cloud-config.SYS005 | 1 | unreviewed, indirect or unknown source, modified or unknown history |
+| E20 | CTL10 | cloud-config.SYS003 | 1 | unreviewed, indirect or unknown source, modified or unknown history |
 
-```sh
-PYTHONPATH=src python -m novatrust.trust
-PYTHONPATH=src python -m unittest discover -s tests -p test_trust.py
-```
+## Challenge the ranking
 
-## Trace the source record
+E09 earns one point for zero edits. Its prior date, attestation and missing review explain the other three gaps. In the [baseline workbook](../../GHM-1_%5BNovaTrust%20M1%5D/artifacts/workbook.csv) E20 lacks a usable value. In this [supplement](trust.json), a current negative observation earns one point. Keep the scenarios separate when reporting quality.
 
-ABSENT means the slot has no record. Request collection. NO_VALUE means a
-record exists but supplies no observation. Ask its source owner to explain
-the gap. Both score zero. OBSERVED includes negative observations. Compare
-record_sha256 for the same slot across runs to detect changes even when
-the score stays constant. It covers the slot ID and full input record in
-a compact JSON array with sorted object keys. An absent slot has no digest.
-This comparison assumes an independently retained reference copy.
+## Retain the decision
 
-## Lessons learned
+Link the control and expected position to the observation, source, asset, reviewer and collection time. Compare the record digest with an independently retained copy when investigating a change. Record the reviewer’s conclusion and the next evidence request separately. The supplied metadata is synthetic and has no independent attestation.
 
-The first hand calculation gave E09 two points. Its date is prior, it is
-unreviewed and attested, so only zero edits earns credit. The corrected
-[fixture expectations](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/tests/test_trust.py) distinguish all 20 positions
-even with reversed input. E20 earns one point for freshness despite a
-negative value. Missing E20 in the original still earns zero.
-
-## What I would do differently in production
-
-Source owners should sign immutable collection records. Reviewers should
-verify signatures, timestamps and replay protection before trusting declared
-history. Key rotation and retention add operational cost. Test rejection
-of forged and replayed records before enabling automated routing.
-
-Delivery and verification are partial at synthetic depth. Provenance is
-declared, independent review is pending and shipping is blocked.
+[Return to M14](../README.md)

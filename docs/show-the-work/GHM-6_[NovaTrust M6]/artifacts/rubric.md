@@ -1,11 +1,8 @@
-# M06 · Comparative disclosure rubric
+# Public filing comparison worksheet
 
-Use a matched fiscal window. Preserve each issuer name, filing date,
-accession, exact section, URL, amendment history and review cutoff.
-Start with Form 10-K Item 1C. Reconcile incident disclosures and amendments
-including relevant Form 8-K Item 1.05 records through the cutoff. Record
-what was searched even if no report was located. Never infer that no
-incident occurred from silence.
+**Research status — No verified pair of issuer filings. Both score columns remain open.**
+
+Select issuers with comparable financial periods. For each, record the legal entity, form, filing date, accession, exact section, URL, amendments and cutoff. Begin with the cybersecurity disclosures in Form 10-K Item 1C. Reconcile relevant updates, including incident disclosures in Form 8-K Item 1.05 where available.
 
 | Dimension | Evidence sought | Issuer A | Issuer B |
 |---|---|---|---|
@@ -16,16 +13,10 @@ incident occurred from silence.
 | Incident response | Decision timeline, effects and subsequent corrections | Pending | Pending |
 | Recovery | Demonstrated recovery or quantified interruption impact | Pending | Pending |
 
-Score disclosure specificity only. Use 0 for an explicit statement that the
-practice is absent, 1 for a general description, 2 for a named process with
-accountability and 3 for supporting dated results. Mark unavailable or
-ambiguous evidence unknown. Never convert unknown to zero. For each score
-record a source locator, a paraphrased fact, a separate inference and the
-next verification question.
+## Scoring instructions
 
-Compare only dimensions supported for both issuers. Report the matched
-count out of six and each total out of three times that count. With no
-matched dimensions, withhold comparison. Do not treat disclosure detail
-as control effectiveness or apply an automatic premium adjustment.
+Use zero only for explicit absence, one for a general statement, two for a named process with accountability and three for a dated result. Leave unavailable or ambiguous evidence unknown. Preserve the source locator, observed fact, analyst inference and follow-up question separately.
 
-Current disposition is unassessed. No primary filing pair has been verified.
+Compare only dimensions with adequate evidence for both companies. Report the matched count out of six and each score out of three times the matched count. With zero matched dimensions, withhold the ranking. A detailed disclosure can support a research question but cannot establish operating effectiveness or a pricing adjustment.
+
+[Return to M06](../README.md)

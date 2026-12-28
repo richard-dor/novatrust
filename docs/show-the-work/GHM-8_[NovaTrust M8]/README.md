@@ -1,49 +1,70 @@
-# GHM 8 · NovaTrust M8 | Security contract terms
+# Negotiating Security Commitments
 
-*Synthetic portfolio exercise · Public baseline*
+**NovaTrust · M08 · Get Hired Month #08** | [Original job posting](https://remoteok.com/remote-jobs/remote-staff-compliance-engineer-livekit-1138183)
 
-## 1. Name the job
+*Customer assurance · Contract review · Legal escalation*
 
-**LiveKit, Staff Compliance Engineer**  
-[Original job posting](https://remoteok.com/remote-jobs/remote-staff-compliance-engineer-livekit-1138183)  
-Get Hired Month · Project 8
+A customer asks for unlimited log retention and direct access to security records. Agreeing could create obligations Orion cannot meet without compromising other customers’ information. The playbook gives sales a way to keep the renewal moving while legal and technical owners assess the request.
 
-## 2. What the job asks for
+[Read the workpaper](artifacts/workpaper.md) · [Deliverables and evidence](#05-deliverables-and-evidence) · [NovaTrust](https://github.com/richard-dor/novatrust)
 
-Give sales usable responses to customer security terms and clear routes for exceptions.
+## 01. Professional context
 
-## 3. What I built
+**LiveKit · Staff Compliance Engineer.** The GRC Engineering Club’s Get Hired Month project draws on this role. The assignment is to give sales usable responses to customer security terms and clear routes for exceptions.
 
-I drafted 15 negotiating positions and redlined fictional terms on log access, retention and related duties with reasons for each fallback.
+The case uses synthetic records from Orion Dynamics, a fictional payments company. The employer supplied no operational data.
 
-- [Sales playbook, redlines and rationale](artifacts/workpaper.md)
-- [Verification tests](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/tests/test_playbook.py)
+## 02. Business problem and requirements
 
-**Evidence boundary.** The playbook and redlines are training examples pending legal approval.
+Sales needs to distinguish wording it can discuss from commitments that require technical validation, counsel review or an authorized exception. The differences matter most under a renewal deadline.
 
-**How to check it.** From the [repository](https://github.com/richard-dor/novatrust) root in a fresh Python 3.12 virtual environment, run the following commands with a clean working tree.
+## 03. Solution overview
+
+I prepared 15 proposed negotiating positions and two worked redlines. Each position identifies an opening response, a fallback, a reason to stop and an accountable reviewer.
+
+## 04. Architecture and design decisions
+
+![15 positions → 2 worked redlines → Owner and legal review. Retention duration and access rights require different evidence.](artifacts/system.svg)
+
+A single clause can combine several decisions. Retention concerns duration and storage. Audit access concerns disclosure and tenant isolation. Separating them lets the correct owner verify each promise.
+
+## 05. Deliverables and evidence
+
+| Artifact | What to inspect |
+| --- | --- |
+| [Security terms negotiation playbook](artifacts/workpaper.md) | Compare S06 with S09. |
+| [Verification tests](https://github.com/richard-dor/novatrust/blob/d9033bb3927e010fc9552292056f839f0948bc3c/tests/test_playbook.py) | Inspect the checks on the reference example |
+
+## 06. How to explore and reproduce
+
+**In a browser.** Compare S06 with S09. Then read the first redline and identify the missing schedule and isolation evidence. Repeat with recovery and incident notice in the second example.
+
+**With Python.** Use Git, Python 3.12 and a POSIX shell. The commands below create a fresh checkout of the [reviewed revision](https://github.com/richard-dor/novatrust/commit/d9033bb3927e010fc9552292056f839f0948bc3c). Installation requires internet access. The review runs locally without cloud credentials.
 
 ```sh
-git checkout --detach b9dd118bf67602433a164e45bc2fdca11582b310
+git clone https://github.com/richard-dor/novatrust.git
+cd novatrust
+git checkout --detach d9033bb3927e010fc9552292056f839f0948bc3c
+python3.12 -m venv .venv
+. .venv/bin/activate
 python -m pip install -r requirements-ci.txt
-python -m pip install --no-build-isolation .
-python -m unittest discover -s tests -p 'test_playbook.py'
+python -m pip install --no-build-isolation --no-deps .
 ```
 
-Reviewed source · [b9dd118b](https://github.com/richard-dor/novatrust/commit/b9dd118bf67602433a164e45bc2fdca11582b310)
+Run the reference checks from the repository root. These verify the underlying example. The written recommendations require human review.
 
-## 4. A picture is worth a thousand words
+~~~sh
+python -m unittest discover -s tests -p 'test_playbook.py'
+~~~
 
-![Customer terms · Service commitments · Clause review · Approved fallback · Legal escalation](artifacts/system.svg)
+## 07. Results and business value
 
-## 5. Defensible business value
+The account team can route four disputed terms to specific decision makers and explain what evidence would permit a response. The sample language has no legal approval.
 
-Sales can distinguish a standard evidence response from a promise requiring finance or legal review.
+## 08. Production considerations
 
-## 6. Real-world production considerations
+Reconcile each commitment with the service description, applicable law and obligations already in force. Keep customer drafts in the restricted deal record and require counsel and authorized signatory review.
 
-Bind each fallback to current service capabilities, approved schedules and an escalation owner. Retire outdated wording.
+## 09. Lessons learned
 
-## 7. Lessons learned
-
-A promise to retain logs and a promise to restore service need different evidence. I would negotiate them separately.
+I found that a small wording change could create a new technical obligation. Asking which record would prove performance exposed vague promises before they reached signature.

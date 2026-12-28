@@ -1,17 +1,12 @@
-# M05 · Enterprise Risk Register
+# Enterprise risk assessment
 
-The risk committee needs to decide which exposures should delay customer
-onboarding. This GHM register interpretation connects five fictional risk
-scenarios to assets, obligations, owners, findings and suggested treatments.
+**Orion Dynamics · Risk committee · Twelve-month outlook**
 
-**[Read the synthetic register](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/docs/capabilities/samples/risks.md)** · [CSV](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/docs/capabilities/samples/risks.csv) · [People and assets](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/src/novatrust/data/orion.json)
+The two immediate priorities are public access to evidence and unauthorized workforce access. The [register](risks.csv) records the five scenarios, affected assets, owners and baseline findings. The ratings are ordinal judgments for this exercise. They do not estimate monetary loss.
 
-## Rate a scenario
+## Rating method
 
-Assume a twelve-month horizon and assess the most credible consequence.
-Inherent risk assumes existing safeguards are absent. Current residual risk
-credits only assumed existing safeguards, before proposed treatments.
-All numbers are illustrative judgments without incident frequency or loss data.
+Multiply likelihood by impact. Estimate inherent exposure without controls, then credit only the effects supported by current evidence. Exclude proposed changes and the separate simulated retest.
 
 Score | Likelihood | Impact
 ---|---|---
@@ -21,40 +16,16 @@ Score | Likelihood | Impact
 4 | Likely given a known weakness | Material interruption or unauthorized changes
 5 | Expected repeatedly without safeguards | Severe disclosure or widespread settlement harm
 
-Multiply likelihood by impact. Prioritize critical (16–25) immediately,
-high (10–15) within a week, moderate (5–9) within a month and low (1–4)
-at quarterly review. These are proposed triage windows.
+## Treatment order
 
-## Review the evidence and choose treatment
+| Scenario | Inherent → residual | Basis and next decision |
+|---|---|---|
+| R2 · Evidence exposure | 20 → 20 | Encryption does not remove the public read path. Require effective access restrictions immediately. |
+| R1 · Workforce access | 20 → 16 | Multifactor authentication reduces one route to misuse. It cannot authorize the grant or remove departed users. |
+| R3 · Investigation gaps | 16 → 12 | Logging exists. Verify the oldest retrievable event before relying on history. |
+| R4 · Payment processor | 15 → 10 | Transport and supplier review reduce exposure. Verify the authenticity of payment callbacks. |
+| R5 · Service interruption | 12 → 8 | A restore test supports recovery planning. Measure elapsed recovery time against the settlement deadline. |
 
-Use the [baseline findings](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/docs/capabilities/samples/workbook.md) and [evidence requests](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/docs/capabilities/samples/requests.md)
-by control and evidence ID. Check the corresponding [obligation](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/src/novatrust/data/catalog.json).
-Do not count the separate stale drill or the simulated retest as baseline evidence.
+Proposed escalation windows are immediate for scores 16–25, within a week for 10–15, within a month for 5–9 and quarterly for 1–4. Owners should provide evidence of treatment before requesting a revised rating.
 
-- **R1** receives partial likelihood credit for MFA. The [two access findings](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/docs/capabilities/samples/access.md)
-  keep it critical. Closing A01 alone leaves A02 unresolved.
-- **R2** retains its full rating. Public access can expose readable objects
-  even when the storage layer encrypts data at rest.
-- **R3** receives limited credit for logging. E20 remains missing, so
-  retention earns no credit. P004 owns exposure while P002 supplies evidence.
-- **R4** assumes transport protection and provider oversight reduce likelihood.
-  Neither proves that callbacks are authenticated.
-- **R5** assumes restore testing helps recovery. Obtain measured recovery
-  times before reducing impact.
-
-Owners should record treatment, target date and proof in a working copy.
-Consider avoiding the activity or transferring defined losses when mitigation
-is insufficient. P006 retests and recommends revised ratings. Only P001 can
-accept residual exposure in this scenario. Record the rationale, compensating
-actions, expiry and reopening triggers. Escalate critical exposure before
-onboarding. Reopen decisions after incidents, material changes or expiry.
-No sample rating constitutes approval.
-
-After [installation](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/README.md), run `python scripts/generate_wave.py`.
-The generator joins the shared catalog to evaluation results and adds explicit
-scenario judgments. [Verification](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/docs/capabilities/verification.md) checks joins and arithmetic.
-Independent risk calibration and formal acceptance remain outstanding.
-
-[Readiness kit](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/docs/capabilities/M02.md) · [PBC workflow](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/docs/capabilities/M04.md) · [Catalog](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/docs/capabilities/README.md)
-
-[Supplemental property valuation brief and decision exercise](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/docs/capabilities/valuation.md)
+[Return to M05](../README.md)

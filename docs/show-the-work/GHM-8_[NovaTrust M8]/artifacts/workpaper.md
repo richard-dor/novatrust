@@ -1,28 +1,10 @@
-# M08 · Sales guide to security terms
+# Security terms negotiation playbook
 
-A fictional customer asks Orion to accept a security addendum before
-renewal. Use this exercise to identify commitments the service can support.
-All language below is original training material. No outside agreement was
-copied or reviewed. These are proposed positions without legal approval.
+**Decision for the deal team.** Keep the renewal open until the service owner substantiates the commitments and Legal approves the final language. The positions below apply to a fictional customer negotiation.
 
-## Triage during a renewal
+## Route a proposed change
 
-1. Record the clause ID, service, data categories, affected providers,
-   deadline and customer wording in the restricted deal record.
-2. Ask the named owner for evidence of delivery. Use the opening position
-   only after confirmation. Any fallback needs the named owner's written
-   approval and counsel review. A stop condition pauses negotiation of that
-   term until counsel and the owner agree on a replacement.
-3. Compare the final revision against the decision record. Escalate any
-   changed term again. Only an authorized signatory can bind the company.
-
-Suggested reply when scope is uncertain
-
-> We can explain our controls and review the requested evidence with you.
-> Please identify the service, records and time period you need covered.
-> Our service owner and counsel will confirm what we can commit to in writing.
-
-## Negotiating positions
+Sales records the customer’s wording, service, deadline and commercial impact. The named owner compares the request with the service’s documented capability. If the opening position is rejected, check the fallback with the owner. A stop condition suspends negotiation of that term until Legal and the accountable risk owner resolve it.
 
 ID | Term | Opening position | Fallback | Stop condition | Approval owner
 ---|---|---|---|---|---
@@ -42,13 +24,7 @@ S13 | Subprocessors | Give notice of material changes | Offer an objection proce
 S14 | Liability | Use negotiated aggregate limits | Request a separate capped security limit | Unlimited liability without risk review | Finance lead
 S15 | Assurance claims | Describe current scope and period exactly | Provide an approved remediation update | Assert certification without evidence | Assurance lead
 
-The [reference obligations](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/src/novatrust/data/catalog.json) inform
-S01–S02 (O1), S03–S05 (O2) and S06–S07 (O3). Their existing dispositions
-apply only to that catalog. S08–S15 are additional exercise scenarios.
-Counsel must check statutory duties and conflicting notification clocks
-before accepting any timetable.
-
-## Redline exercise · fictional customer draft
+## Two proposed redlines
 
 **S06 and S09**
 
@@ -71,17 +47,8 @@ An alert may precede any evidence of impact. Separate the initial notice
 from the final analysis. Request drill results and a notice matrix from
 both owners. Do not sign with missing schedules.
 
-## What I would do differently in production
+## Record the agreement
 
-Counsel should bind each approval to the contract revision, jurisdiction
-and expiry. Restrict customer drafts and scan the signed copy for changes.
-This adds review time but catches a fallback copied into an unrelated deal.
+For each negotiated term retain the clause ID, original request, final text, evidence link, approver, decision date and next review date. Assign each continuing obligation to a service owner and schedule a review before renewal. Both examples remain proposals.
 
-## Lessons learned
-
-O3 combines retention and recovery. Splitting them makes two different
-evidence owners visible. Run
-`python -m unittest discover -s tests -p test_playbook.py` from the root
-to check coverage and references. Delivery and verification are partial.
-Review against an authorized public sample, counsel approval and shipping
-remain outstanding.
+[Return to M08](../README.md)
