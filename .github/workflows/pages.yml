@@ -1,0 +1,45 @@
+name: Publish reviewed explorer
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Exact approved main commit SHA (40 characters)
+        required: true
+        type: string
+
+permissions: {}
+concurrency:
+  group: novatrust-pages
+  cancel-in-progress: false
+
+jobs:
+  package:
+    if: github.repository == 'richard-dor/novatrust' && github.ref == 'refs/heads/main' && github.ref_protected && inputs.revision == github.sha
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest discover -s infra/pages -v
+      - run: python3 -B infra/pages/package.py
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _pages
+          retention-days: 1
+
+  publish:
+    needs: package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
