@@ -1,11 +1,25 @@
-const fs=require('fs'),assert=require('assert'),html=fs.readFileSync('explorer.html','utf8'),map={},location={hash:''},window={scrollTo(){}},nav=[0,1,2,3].map(()=>({setAttribute(){}})),document={querySelectorAll:()=>nav,getElementById(id){assert(html.includes('id='+id)||html.includes('id="'+id+'"'));return map[id]??={value:id==='scope'?'All scopes':'',setAttribute(){}}},createElement(){return {click(){}}}}
-eval(html.split('<script>')[1].split('</script>')[0]+`
-assert.equal(items.length,30);assert.equal(rows.length,10);
-assert.equal(items.filter(x=>x[2]==="Initial"&&x[3].includes("Accepted synthetic MVP")).length,14);assert(items[10][3].includes("Orion control decisions"));assert(html.includes("M01–M14 accepted for the synthetic enterprise"));
-for(let j=0;j<4;j++)view(j)
-for(let j=0;j<9;j++){diagram(j);assert($('node').innerHTML.includes(nodes[j][2]))}
-for(let j=0;j<10;j++){i=j;for(let u=0;u<4;u++){k=u;mode(0);assert($('stats').innerHTML.includes('6 PASS'));mode(1);assert($('stats').innerHTML.includes('7 PASS'))}}
-for(let [g,n] of [['Initial',14],['Extended',13],['Reserved',3]]){$('scope').value=g;catalog();assert.equal($('total').textContent,n+' matches')}
-assert.equal(items[26][2],"Extended");assert(items[26][3].startsWith("Scoped"));assert(items[26][4].includes("#m27-review-design"));
-download('json');download('md');console.log('OK',edges.length,items.length,rows.length)
-`)
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm')
+const html=fs.readFileSync('explorer.html','utf8'),script=html.split('<script>')[1].split('</script>')[0]
+new vm.Script(script)
+const data=vm.runInNewContext(script.split("$('query').addEventListener")[0]+';({pages,rows,meta,nodes,edges,groups,questions})')
+let {pages,rows,meta,nodes,edges,groups,questions}=data
+assert.equal(meta.length,30);assert.equal(questions.length,13)
+assert.equal(nodes.length,9);assert.equal(edges.length,10)
+assert.equal(rows.length,10);assert.equal(rows.filter(r=>r[6]==='PASS').length,6);assert.equal(rows.filter(r=>r[7]==='PASS').length,7)
+assert.equal(Object.keys(pages).length,56)
+for(let [j,[id,title]] of meta.entries()){
+ assert.equal(id,'M'+String(j+1).padStart(2,'0'))
+ if(j<27)assert(Object.values(groups).some(g=>g[2].includes(j+1)))
+ if(j<14){
+ let doc=pages[id.toLowerCase()]
+ assert(doc.includes('Original job posting'))
+ assert.equal((doc.match(/<h2/g)||[]).length,9)
+ assert(pages.readme.includes('href="#'+id+'"'))
+ }}
+for(let doc of Object.values(pages))for(let [,link] of doc.matchAll(/href="#([^"]+)"/g)){
+ let key=link.toLowerCase().replace(/-evidence$/,'')
+ assert(Object.hasOwn(pages,key)||['home','flow','map','catalog'].includes(key)||meta.some(m=>m[0].toLowerCase()===key),link)
+}
+assert(pages['m11-occf-xlsx'].includes('download="OCCF.xlsx"'))
+assert(!html.includes('<script src='))
+console.log('PASS: 30 roadmap slots, 27 named modules, 14 case studies, offline links, 9 architecture nodes, 10 checks.')

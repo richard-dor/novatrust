@@ -2,7 +2,7 @@
 
 # NovaTrust — An Enterprise Assurance System
 
-NovaTrust is an open-source enterprise assurance system for **governance, risk management, and compliance as code (GRC-as-Code)**. It translates business obligations into controls that teams can test and connects each risk decision to the evidence behind it. That gives executives, engineers and auditors a shared basis for judging where safeguards work and where the business remains exposed.
+NovaTrust is an open-source enterprise assurance system for governance, risk management, and compliance as code (GRC-as-Code). It translates business obligations into controls that teams can test and connects each risk decision to the evidence behind it. That gives executives, engineers and auditors a shared basis for judging where safeguards work and where the business remains exposed.
 
 [Orion Dynamics](docs/scenario/orion-dynamics.md), a fictional payments company, provides the enterprise setting. Its teams work from the same systems, contracts and operating records. When engineering uncovers a control gap, risk leaders can assess the exposure, legal counsel can reconsider a contractual commitment, and auditors can trace the decision back to its source.
 
@@ -18,9 +18,9 @@ I am building NovaTrust around one question. What if all the Club’s projects t
 
 ## NovaTrust architecture
 
-NovaTrust connects an enterprise’s commitments to the evidence that demonstrates its ability to honor them. A shared control model translates legal and regulatory obligations, contractual commitments, internal policies and risk appetite into **measurable management system objectives that drive continual improvement, strengthen assurance and build trust.**
+NovaTrust connects an enterprise’s commitments to the evidence that demonstrates its ability to honor them. A shared control model translates legal and regulatory obligations, contractual commitments, internal policies and risk appetite into measurable management system objectives that drive continual improvement, strengthen assurance and build trust.
 
-By connecting operational evidence with control performance, NovaTrust enables security, engineering, legal, risk and business teams to assess exposure, make informed decisions, prioritize remediation and **evaluate the effectiveness of enterprise governance.**
+By connecting operational evidence with control performance, NovaTrust enables security, engineering, legal, risk and business teams to assess exposure, make informed decisions, prioritize remediation and evaluate the effectiveness of enterprise governance.
 
 ![NovaTrust architecture. Business obligations and operating records feed a shared control model. Policy and testing produce evidence for assurance and risk decisions. The lower tiers distinguish development work from future plans.](docs/assets/visuals/architecture-map.svg)
 
@@ -60,7 +60,7 @@ The **Orion Common Control Framework (OCCF)** is Orion’s register of which saf
 
 For example, two reviewers might both ask how Orion removes access when someone leaves. Start with the same access review. Check whether the systems, people and dates match both requests before reusing the evidence. If the scope differs, record what still needs testing.
 
-The public register contains **425 inclusion decisions** across nine operating areas. Orion classified 100 as mandatory, adopted 44 voluntarily and selected 281 in response to risk. All 425 await individual review. The register tracks scope. Test results are recorded separately.
+The public register contains 425 inclusion decisions across nine operating areas. Orion classified 100 as mandatory, adopted 44 voluntarily and selected 281 in response to risk. All 425 await individual review. The register tracks scope. Test results are recorded separately.
 
 [Open the OCCF workbook](data/occf/OCCF.xlsx) · [Browse the register as CSV](data/occf/occf.csv) · [How to read the decisions](data/occf/README.md)
 
