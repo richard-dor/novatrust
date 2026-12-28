@@ -1,14 +1,26 @@
 ![NovaTrust — Enterprise assurance, from evidence to retest](docs/assets/visuals/nova.gif)
 
-# NovaTrust
+# NovaTrust — An Enterprise Assurance System
 
-**Can you prove that a departed employee lost access?** Follow the evidence at Orion Dynamics, a fictional payment company. NovaTrust runs ten local control checks and shows exactly what changes when you disable one account.
+NovaTrust is an open-source GRC engineering lab for auditors, security engineers and anyone learning how to test controls. Follow a customer assurance request through [Orion Dynamics](docs/scenario/orion-dynamics.md), a fictional payments company. Inspect the evidence, challenge the findings and see what changes after a fix.
 
-[Inspect access findings](docs/capabilities/samples/access.md) · [Browse capabilities](docs/capabilities/README.md) · [Open the testing workbook](docs/capabilities/samples/workbook.md) · [Offline explorer](docs/assets/visuals/explorer.html)
+**[14 capabilities](docs/capabilities/README.md) · [425 control decisions](data/occf/README.md) · [30 roadmap targets](docs/roadmap.md) · [MIT](LICENSE)**
 
-**M01–M14 accepted at synthetic MVP depth** · Python 3.12+ · Synthetic data · No live remediation or production deployment
+## Start here
 
-## One fix, one changed result
+**[Explore the architecture](docs/assets/diagrams/architecture.svg)** · **[Open the testing workbook](docs/capabilities/samples/workbook.md)** · **[Get OCCF.xlsx](data/occf/OCCF.xlsx)**
+
+You can start in a browser. All examples use synthetic data. No cloud account or credentials are needed.
+
+1. **Explore in your browser.** Open the [interactive explorer](docs/assets/visuals/explorer.html) on GitHub and choose **Download raw file**. Open the saved HTML and select **Retest A01**.
+2. **Use the workpapers.** Compare the [access findings](docs/capabilities/samples/access.md) with the [evidence requests](docs/capabilities/samples/requests.md) and [risk register](docs/capabilities/samples/risks.md). The CSV files are in the [samples folder](https://github.com/richard-dor/novatrust/tree/main/docs/capabilities/samples).
+3. **Run with Python 3.12+.** Follow the commands below to execute ten checks, disable a departed employee’s account in memory and compare the results.
+
+> **Community Preview** · Use the individual files above today. **Code → Download ZIP** gives you the source tree. The separate Community Preview ZIP with **START-HERE.html** is awaiting release.
+
+## Operation Customer Trust
+
+A customer asks whether former employees can still sign in. The access review finds an active account for a departed employee and another account with unapproved privileges. Disable the first account, then check what you can honestly report back.
 
 ![A01 retest changes CTL01 only. Six passes become seven, three failures become two, one unknown remains.](docs/assets/visuals/retest.gif)
 
@@ -19,23 +31,25 @@
 | E14 · Public evidence access | FAIL | FAIL | Public evidence access still fails its check. |
 | E20 · Audit history | UNKNOWN | UNKNOWN | The available evidence cannot establish a pass. |
 
-Open **Offline explorer** above, choose **Download raw file** on GitHub, then open the saved HTML locally. Select a control to trace the evidence request, inspect its test and export a JSON or Markdown record. The explorer replays published samples. Run the CLI below to reproduce the assessment.
 
-## Explore the system
+**Six passes become seven.** Two failures and one unknown remain. Follow [E11 in the workbook](docs/capabilities/samples/workbook.md) to see why fixing one account leaves the other findings open.
 
-| Start with | What you can inspect |
+## What you can work with
+
+| Area | Guides and exercises |
 |---|---|
-| [Orion Dynamics](docs/scenario/orion-dynamics.md) | The fictional enterprise and its operating assumptions |
-| [Evidence requests](docs/capabilities/samples/requests.md) | What an assessor needs to collect |
-| [Risk register](docs/capabilities/samples/risks.md) | How findings inform risk decisions |
-| [SOC 2 readiness kit](docs/capabilities/M02.md) | Readiness artifacts and limitations |
-| [OCCF register](data/occf/README.md) | Spreadsheet-only OCCF design accepted. All 425 individual control reviews remain separate and pending. |
+| Assurance fundamentals | [M01 ITGC testing](docs/capabilities/M01.md) · [M02 SOC 2 readiness](docs/capabilities/M02.md) · [M03 Access reviews](docs/capabilities/M03.md) · [M04 Evidence requests](docs/capabilities/M04.md) · [M05 Risk register](docs/capabilities/M05.md) |
+| Business decisions | [M06 Cyber risk memo](docs/capabilities/M06.md) · [M07 Payment scoping](docs/capabilities/M07.md) · [M08 Contract terms](docs/capabilities/M08.md) |
+| Controls and monitoring | [M09 Offline monitoring](docs/capabilities/M09.md) · [M10 Control catalog](docs/capabilities/M10.md) · [M11 Common controls](data/occf/README.md) |
+| Engineering | [M12 Policy simulation](docs/capabilities/M12.md) · [M13 Cross-source checks](docs/capabilities/M13.md) · [M14 Evidence quality](docs/capabilities/M14.md) |
 
-**28 December 2026 · [M01–M14 accepted at synthetic MVP depth](docs/capabilities/verification.md).** The 30 targets include 14 initial capabilities, 12 extended exercises or proposals and four reserved slots. M26 has an offline vendor questionnaire exercise. Acceptance covers synthetic examples only. Formal release remains on hold.
+**Orion Common Control Framework (OCCF)** is spreadsheet-only. Open the [public workbook](data/occf/OCCF.xlsx) or [CSV](data/occf/occf.csv). Filter by owner or scope, then use the **Basis** tab to investigate why a control was selected. All 425 decisions await individual review.
+
+**[M01–M14 accepted at synthetic MVP depth](docs/capabilities/verification.md).** Acceptance covers the exercises above. It establishes no real-world compliance, live monitoring or production enforcement. Of 30 roadmap targets, 12 more are extended work and four are reserved. Formal release remains on hold.
 
 ## Run Operation Customer Trust
 
-Use Python 3.12+ from the checkout root. The following commands use a POSIX shell.
+Download and extract the source tree from **Code → Download ZIP**, or clone this repository. From the folder containing pyproject.toml, use Python 3.12+. The following commands use a POSIX shell.
 
 ```sh
 python -m venv .venv
@@ -68,15 +82,15 @@ assumptions, framework mappings, scanner contract and remaining release gates.
 
 [Target architecture diagram](docs/assets/diagrams/architecture.svg) · Planned relationships, separate from the runnable scenario.
 
-## Validate the S1 enterprise blueprint
+### Validate the S1 enterprise blueprint
 
-After installing with the commands below, run `python -m novatrust.blueprint`
+After installing with the commands above, run `python -m novatrust.blueprint`
 to reconcile the [synthetic S1 configuration](src/novatrust/data/orion-enterprise-blueprint.v1.json).
 The [003A interface and architecture](docs/architecture/enterprise-blueprint.md)
 describe the approved business model and outstanding assumptions. S1 validation
 is separate from the S0 assurance demonstration and creates no estate.
 
-## Validate common control contracts
+### Validate common control contracts
 
 After installation, run `python -m novatrust.control_catalog --export-summary`
 for a synthetic example of one objective with two implementations. See the
