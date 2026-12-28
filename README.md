@@ -18,7 +18,7 @@ I am building NovaTrust around one question. What if all the Club’s projects t
 
 ## NovaTrust architecture
 
-NovaTrust organizes assurance around a shared control model. Business obligations define what needs protection. Operational records show what happened. Controls connect the two, and the evidence behind each finding informs risk decisions, remediation and the next review.
+NovaTrust connects the commitments an enterprise makes to the evidence that shows whether it can keep them. A shared control model translates contractual obligations, regulatory requirements and risk decisions into safeguards that teams can test against operational records. When a control falls short, teams can trace the gap to the commitments it affects, prioritize corrective action and verify that the fix worked.
 
 ![NovaTrust architecture. Business obligations and operating records feed a shared control model. Policy and testing produce evidence for assurance and risk decisions. The lower tiers distinguish development work from future plans.](docs/assets/visuals/architecture-map.svg)
 

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1060" height="824" viewBox="0 0 1060 824" role="img" aria-labelledby="title desc">
-<title id="title">NovaTrust enterprise architecture</title><desc id="desc">Obligations and operational data connect through common controls to testing, evidence and business decisions. Fourteen capabilities are available with synthetic data, twelve are in development and four are reserved.</desc>
+<title id="title">NovaTrust enterprise architecture</title><desc id="desc">Obligations and operational data connect through common controls to testing, evidence and business decisions. Fourteen capabilities are available with synthetic data, thirteen are in development and three are reserved.</desc>
 <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#071428"/><stop offset="1" stop-color="#112839"/></linearGradient><pattern id="dot" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#98ceef" opacity=".11"/></pattern>
 <style>text{font-family:Arial,sans-serif}.line,.signal{stroke:#428294;stroke-width:3;fill:none}.signal{stroke:#72fbd8;stroke-dasharray:14 86;animation:flow 3s linear infinite}@keyframes flow{to{stroke-dashoffset:-100}}@media(prefers-reduced-motion:reduce){.signal{display:none}}</style></defs>
 <rect width="1060" height="824" rx="18" fill="url(#bg)"/><rect width="1060" height="824" fill="url(#dot)"/>
@@ -41,16 +41,16 @@
 <text x="299" y="480" font-size="17" font-weight="700" fill="#69eed0">Evidence →</text>
 <text x="573" y="480" font-size="17" font-weight="700" fill="#69eed0">Review and refine</text>
 <rect x="36" y="529" width="988" height="175" rx="13" fill="#c5afff" fill-opacity=".06" stroke="#c5afff" stroke-opacity=".55"/>
-<text x="58" y="566" font-size="19" font-weight="700" fill="#c5afff">IN DEVELOPMENT    M15–M26</text>
+<text x="58" y="566" font-size="19" font-weight="700" fill="#c5afff">IN DEVELOPMENT    M15–M27</text>
 <text x="58" y="609" font-size="23" font-weight="700" fill="#edf7ff">Audit and operations</text>
 <text x="58" y="646" font-size="20" font-weight="400" fill="#bad3eb">Evidence reuse, monitoring,</text>
 <text x="58" y="675" font-size="20" font-weight="400" fill="#bad3eb">responses and change review</text>
 <text x="395" y="609" font-size="23" font-weight="700" fill="#edf7ff">Security programs</text>
-<text x="395" y="646" font-size="20" font-weight="400" fill="#bad3eb">Plans, configurations and</text>
-<text x="395" y="675" font-size="20" font-weight="400" fill="#bad3eb">supplier assurance</text>
+<text x="395" y="646" font-size="20" font-weight="400" fill="#bad3eb">Plan reviews, configuration</text>
+<text x="395" y="675" font-size="20" font-weight="400" fill="#bad3eb">and supplier assurance</text>
 <text x="720" y="609" font-size="23" font-weight="700" fill="#edf7ff">AI governance</text>
-<text x="720" y="646" font-size="20" font-weight="400" fill="#bad3eb">Management systems,</text>
-<text x="720" y="675" font-size="20" font-weight="400" fill="#bad3eb">agents and vendor risk</text>
+<text x="720" y="646" font-size="20" font-weight="400" fill="#bad3eb">AI oversight, agent controls</text>
+<text x="720" y="675" font-size="20" font-weight="400" fill="#bad3eb">and vendor assessments</text>
 <rect x="36" y="727" width="988" height="67" rx="13" fill="#bad3eb" fill-opacity=".06" stroke="#bad3eb" stroke-opacity=".55"/>
-<text x="58" y="768" font-size="19" font-weight="700" fill="#bad3eb">RESERVED    M27–M30</text>
-<text x="395" y="768" font-size="21" font-weight="400" fill="#edf7ff">Four future capabilities awaiting definition</text></svg>
+<text x="58" y="768" font-size="19" font-weight="700" fill="#bad3eb">RESERVED    M28–M30</text>
+<text x="395" y="768" font-size="21" font-weight="400" fill="#edf7ff">Three future capabilities awaiting definition</text></svg>
