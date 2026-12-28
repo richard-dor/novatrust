@@ -7,6 +7,7 @@ import sys
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from urllib.parse import unquote
 
 from novatrust.contracts import DATA, load
 from scripts.generate_wave import SAMPLES, generate
@@ -178,7 +179,7 @@ class Wave(unittest.TestCase):
             for href in re.findall(r"\]\(([^)]+)\)", page.read_text()):
                 if "://" in href or href.startswith("#"):
                     continue
-                target = (page.parent / href.split("#")[0]).resolve()
+                target = (page.parent / unquote(href.split("#")[0])).resolve()
                 self.assertTrue(
                     target.is_relative_to(ROOT) and target.is_file(), (page, href)
                 )
