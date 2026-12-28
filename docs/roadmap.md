@@ -1,6 +1,6 @@
 # NovaTrust — Capability roadmap
 
-**Revision:** 1.6 · 2026-12-27 · M01–M14 remain the initial release scope. See [NVT-5 evidence](engineering/nvt-5.md) for current implementation and verification.
+**Revision:** 1.7 · 2026-12-28 · M01–M14 remain the initial release scope. All fourteen have [synthetic MVP acceptance](capabilities/verification.md). Formal release remains on hold. See [NVT-5 evidence](engineering/nvt-5.md) for current implementation and verification.
 
 [AMD-03](decisions/BIP-AMD-03-enterprise-simulation-and-assurance-at-scale.md) introduces the [S1 configuration foundation](architecture/enterprise-blueprint.md)
 before Wave 2. The [public catalog](capabilities/README.md) records current
@@ -17,15 +17,15 @@ Historical scope diagram (December 15 baseline; excludes subsequent backlog inta
 | M03 | Access review | Synthetic HR/access reconciliation; departed and unapproved privilege | Executable | Accepted synthetic MVP |
 | M04 | PBC tracker | Generate evidence register including missing | Generated | Accepted synthetic MVP |
 | M05 | Risk register | Five risks linked to obligations, assets and controls | Data | Accepted synthetic MVP |
-| M06 | Cyber risk memo | Synthetic underwriting-style memo; no SEC analysis | Documentation | Scoped; unverified |
-| M07 | PCI/SOC 2 overlap | Payment flow, provisional scope and mappings; no validated SAQ | Documentation | Scoped; unverified |
-| M08 | Contract terms | Three original clauses, approvals and links | Data | Scoped; unverified |
-| M09 | Cloud monitoring | Synthetic checks and Prowler adapter; no live two-week monitoring | Executable | Scoped; unverified |
-| M10 | Control catalog | Ten JSON controls, schema, CI and readable catalog | Executable | Scoped; unverified |
-| M11 | Common control framework | Map existing ten controls across applicable frameworks; deduplication | Proposed initial mapping | Scoped; unverified |
-| M12 | Policy-as-code | One preventive check, owner/expiry exception; blocked/valid/expired tests | Proposed initial executable | Scoped; unverified |
-| M13 | Compliance data engineering | Normalize synthetic sources and demonstrate one joined check | Proposed initial executable | Scoped; unverified |
-| M14 | Evidence trust | Spec, model and transparent ranking of 20 synthetic evidence items | Proposed initial executable | Scoped; unverified |
+| M06 | Cyber risk memo | Synthetic underwriting-style memo; no SEC analysis | Documentation | Accepted synthetic MVP |
+| M07 | PCI/SOC 2 overlap | Payment flow, provisional scope and mappings; no validated SAQ | Documentation | Accepted synthetic MVP |
+| M08 | Contract terms | Three original clauses, approvals and links | Data | Accepted synthetic MVP |
+| M09 | Cloud monitoring | Synthetic checks and Prowler adapter; no live two-week monitoring | Executable | Accepted synthetic MVP |
+| M10 | Control catalog | Ten JSON controls, schema, CI and readable catalog | Executable | Accepted synthetic MVP |
+| M11 | Common control framework | OCCF design, with individual control reviews tracked separately | Spreadsheet | Accepted synthetic MVP |
+| M12 | Policy-as-code | One preventive check, owner/expiry exception; blocked/valid/expired tests | Synthetic executable | Accepted synthetic MVP |
+| M13 | Compliance data engineering | Normalize synthetic sources and demonstrate one joined check | Synthetic executable | Accepted synthetic MVP |
+| M14 | Evidence trust | Spec, model and transparent ranking of 20 synthetic evidence items | Synthetic executable | Accepted synthetic MVP |
 | M15 | Unified audit evidence requests | Reviewed evidence reuse by scope, period, owner and freshness; measured reduction and lineage | Extended development | Scoped |
 | M16 | Continuous monitoring and remediation | Two synthetic runs; inventory, findings, policy deadlines and verified closure | Extended development | Scoped |
 | M17 | Grounded customer assurance responses | 50 original questions independently graded; citations, abstention and human approval | Extended development | Scoped |

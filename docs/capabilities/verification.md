@@ -1,4 +1,16 @@
-# Wave 1 verification and assignment boundaries
+# M01–M14 acceptance and verification
+
+On 28 December 2026 the maintainer confirmed all three waves at synthetic MVP depth. NVT-ACC-001 examined [e058dbbc](https://github.com/richard-dor/novatrust/commit/e058dbbc6006ef607ccb7aa5e3d64661294b7501) and the separate OCCF workbook. Acceptance covers the capabilities below. Full assignment completion, scale evaluation, integrated CI verification and release authorization remain separate.
+
+- **M01–M05** · Eight Markdown and CSV samples reproduced exactly. Remediation moved one of ten outcomes from FAIL to PASS. One UNKNOWN remained.
+- **M06–M08** · Fictional underwriting, provisional payment scoping and training clauses. These exercises establish no legal or compliance conclusions.
+- **M09–M10** · Offline Prowler 5.5.0 fixture validated against py-ocsf-models 0.3.1 with Pydantic 1.10.21. The adapter accepted two valid projections and rejected twelve invalid inputs. No live monitoring. Catalog structure passed. Mappings remain draft.
+- **M11** · The private spreadsheet defines OCCF. Design acceptance leaves all 425 individual control decisions pending at this checkpoint.
+- **M12–M14** · Simulated block, exception and expiry, five offline cross-source checks and a 20-slot ranking with a synthetic supplement. Live enforcement and authenticated provenance remain unverified.
+
+Targeted isolated runs passed 44 Wave 2 tests and 18 Wave 3 tests. These runs used selected files and do not establish a clean installation or release readiness.
+
+## Wave 1 assignment boundaries
 
 [Capability catalog](README.md) · [Original scope decision](../decisions/BIP-BOOT-06-mvp-specification.md) · [Engine contract](../engineering/nvt-5.md)
 
