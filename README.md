@@ -24,9 +24,9 @@ NovaTrust organizes assurance around a shared control model. Business obligation
 
 **Available today · M01–M14.** Fourteen capabilities share Orion’s business context. Teams can scope obligations, design controls, check access and configuration, assess evidence quality and document risk. The [system design](docs/architecture/logical-architecture.md) shows how the modules fit together. The [data architecture](docs/architecture/data-architecture.md) shows how to trace evidence to its source.
 
-**In development · M15–M26.** Work spans audit evidence reuse, continuous monitoring, customer assurance, change management, security plans, supplier risk and artificial intelligence governance. M15–M24 have defined scopes. [Agent governance](development/agent/demo.py) and [AI vendor assessment](development/vendor/README.md) have local exercises outside the first 14.
+**In development · M15–M27.** Work spans audit evidence reuse, continuous monitoring, customer assurance, change management, security plans, supplier risk and artificial intelligence governance. M15–M24 have defined scopes. [Agent governance](development/agent/demo.py) and [AI vendor assessment](development/vendor/README.md) have local exercises outside the first 14. [M27](docs/roadmap.md#m27-review-design) will compare AI-assisted reviews of 30 System Security Plan statements with independent human assessments to identify when a reviewer must intervene.
 
-**Coming later · M27–M30.** Four places remain open on the roadmap. Their requirements have yet to be defined.
+**Coming later · M28–M30.** Three roadmap slots remain open pending requirements.
 
 ## Start here
 
