@@ -20,10 +20,10 @@ def frame(i,hero):
  for x in range(12,1152,24):
   for y in range(12,im.height,24):d.point((x,y),'#32516b')
  if hero:
-  label(45,48,'G R C   E N G I N E E R I N G   /   C O M M O N S',15,mint)
+  label(45,48,'GOVERNANCE   /   RISK MANAGEMENT   /   COMPLIANCE',17,mint)
   label(40,132,'NovaTrust',85)
-  label(46,207,'Enterprise assurance, from evidence to retest.',24,ice,False)
-  label(46,281,'ORION DYNAMICS     /     SYNTHETIC LAB',16,soft)
+  label(46,207,'Enterprise trust & assurance, engineered as code.',22,ice,False)
+  label(46,281,'ORION DYNAMICS     /     GRC-AS-CODE',16,soft)
   for j,c in enumerate([blue,'#b69cff',mint]):
    y=207-j*54+round(6*m.sin(6.28*t+j));x=849
    wire([(593,y+45),(673,y+45),(742,y+9)],t*2+j/3,c)
@@ -34,7 +34,7 @@ def frame(i,hero):
    for r in [32,61,89]:
     d.line([(x-r,y),(x,y+r*.46),(x+r,y),(x,y-r*.46),(x-r,y)],fill=c,width=1)
    d.ellipse((841,y-8,857,y+8),fill=c)
-  label(746,302,'COLLECT   /   TEST   /   RETEST',14,mint)
+  label(704,302,'DESIGN   /   IMPLEMENT   /   ASSURE',16,mint)
  else:
   after=i>=24
   label(32,36,'01    /    BASELINE' if not after else '02    /    RETEST',16,mint)
