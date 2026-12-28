@@ -158,7 +158,17 @@ class Wave(unittest.TestCase):
             "M25 | [Local agent governance](../../development/agent/demo.py)"
             " | Extended development | Implemented | Local demo only", catalog.splitlines()
         )
-        for i in range(26, 31):
+        for i, target in ((26, "../roadmap.md"), (27, "../roadmap.md#m27-review-design")):
+            rows = [r for r in roadmap.splitlines() if r.startswith(f"| M{i} |")]
+            self.assertEqual(len(rows), 1)
+            self.assertTrue(rows[0].endswith("| Extended development | Scoped |"))
+            name = rows[0].split(" | ")[1]
+            self.assertNotEqual(name, "Awaiting requirement")
+            self.assertIn(
+                f"M{i} | [{name}]({target}) | Extended development | Scoped | Pending",
+                catalog.splitlines(),
+            )
+        for i in range(28, 31):
             self.assertIn(f"| M{i} | Awaiting requirement | TBD | TBD | Unknown |",
                           roadmap.splitlines())
             self.assertIn(f"M{i} | — | — | Unknown | —", catalog)
