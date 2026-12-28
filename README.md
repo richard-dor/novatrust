@@ -1,4 +1,4 @@
-![NovaTrust — Enterprise assurance, from evidence to retest](docs/assets/visuals/nova.gif)
+![NovaTrust — Enterprise trust & assurance, engineered as code](docs/assets/visuals/nova.gif)
 
 # NovaTrust — An Enterprise Assurance System
 
@@ -11,6 +11,8 @@ NovaTrust is an open-source enterprise assurance system for **governance, risk m
 I am building NovaTrust around one question. What if all the Club’s projects took place inside the same company, and evidence from one project became the starting point for the next?
 
 **[14 capabilities](docs/capabilities/README.md) · [425 control decisions](data/occf/README.md) · [30 roadmap targets](docs/roadmap.md) · [MIT license](LICENSE)**
+
+> **Plug and play, not prompt and pray!**
 
 **Project status.** The first 14 capabilities have been accepted for the synthetic demonstration. The [roadmap](docs/roadmap.md) covers 30 targets in total. No live monitoring, production enforcement or certification is claimed.
 
