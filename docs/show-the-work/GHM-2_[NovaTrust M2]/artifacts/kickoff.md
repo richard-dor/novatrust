@@ -1,41 +1,25 @@
-# Shift Orchard · Security kickoff
+# Security readiness kickoff
 
-### 0–1 minute · What can sales say?
+**Shift Orchard · Five-minute leadership briefing**
 
-We can share a readiness plan. We have no auditor report. Ask the customer
-which period they need and whether a design assessment would help. Record
-the answer before promising a date. Sales owns that conversation.
+## Minute 1 · Agree the customer response
 
----
+“We can share our security readiness plan and discuss the proposed scope. We do not have an issued SOC 2 report.” Sales will confirm whether the customer requires a report on design or evidence of operation over a period.
 
-### 1–2 minutes · Follow one roster
+## Minute 2 · Follow one roster
 
-Trace a name from the browser through the API to storage and backup. Which
-support staff can read it? What reaches email? Mark each transfer on the
-boundary diagram. Operations will bring the provider responsibility lists.
+Trace a staff name from upload through storage, backup and email. Ask which support roles can see the record and which providers handle it. Operations will identify the division of responsibility.
 
----
+## Minute 3 · Examine a departure
 
-### 2–3 minutes · Demonstrate a control
+For an administrator leaving today, compare the departure time with key removal and session termination. Obtain the dated export. A policy alone cannot demonstrate that access ended.
 
-Start with an administrator leaving today. Compare the exit time with
-session revocation and key removal. An incomplete export leaves a question
-open. A late revocation is a finding even if the export is perfect. Assign
-the follow-up to Operations and schedule a second check.
+## Minute 4 · Commit to the plan
 
----
+Each control owner will demonstrate the design and supply the named record. The assurance lead will evaluate each sample independently. The [tracker](tracker.csv) identifies the sequence.
 
-### 3–4 minutes · Review evidence safely
+## Minute 5 · Record the decision
 
-Show the collection date, system, owner and population count. Keep originals
-restricted. Remove roster names from review copies. Ask another reviewer to
-reconcile a sample. Log missing records and disagreements in the tracker.
+Ask the founders to approve the proposed boundary, designate owners and agree who can authorize the renewal response. Record unresolved decisions and schedule the day-30 review. No commitment is assumed from attendance.
 
----
-
-### 4–5 minutes · Decide on day 30
-
-Review each open gap and identify any design that still cannot be demonstrated.
-The director can defer assessment. Record the decision and the next review.
-If a period is required, agree start and end dates with the auditor and keep
-the collection process running. Invite questions about the proposed boundary.
+[Return to M02](../README.md)

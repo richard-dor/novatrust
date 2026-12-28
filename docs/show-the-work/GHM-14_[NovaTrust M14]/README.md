@@ -1,52 +1,73 @@
-# GHM 14 · NovaTrust M14 | Evidence quality
+# Evidence Quality and Reviewer Priorities
 
-*Synthetic portfolio exercise · Public baseline*
+**NovaTrust · M14 · Get Hired Month #14** | [Original job posting](https://jobs.ashbyhq.com/openai/2893060b-3795-4780-b538-48bb7d52254b)
 
-## 1. Name the job
+*Evidence design · Data provenance · Assurance judgment*
 
-**OpenAI, Technical Product Manager, GRC Systems**  
-[Original job posting](https://jobs.ashbyhq.com/openai/2893060b-3795-4780-b538-48bb7d52254b)  
-Get Hired Month · Project 14
+A reliable record can show a control failed. A weak record can report success. Orion’s review queue separates evidence quality from the control outcome so reviewers know when to investigate a failure and when to collect better records.
 
-## 2. What the job asks for
+[Read the workpaper](artifacts/workpaper.md) · [Deliverables and evidence](#05-deliverables-and-evidence) · [NovaTrust](https://github.com/richard-dor/novatrust)
 
-Specify an evidence product and rank records by trustworthiness while preserving the underlying control result.
+## 01. Professional context
 
-## 3. What I built
+**OpenAI · Technical Product Manager, GRC Systems.** The GRC Engineering Club’s Get Hired Month project draws on this role. The assignment is to specify an evidence product and rank records by trustworthiness while preserving the underlying control result.
 
-I built a 20-slot ranking prototype. It compares a missing E20 with an observed negative value and records provenance separately from the verdict.
+The case uses synthetic records from Orion Dynamics, a fictional payments company. The employer supplied no operational data.
 
-- [Evidence product brief and entity diagram](artifacts/workpaper.md)
-- [Ranked evidence and provenance](artifacts/trust.json)
-- [Verification tests](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/tests/test_trust.py)
-- [Implementation](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/src/novatrust/trust.py)
+## 02. Business problem and requirements
 
-**Evidence boundary.** The design brief, entity view and prototype are inspectable. Scoring weights still need independent calibration.
+An assurance reviewer needs to distinguish a missing record from an incomplete one and decide which records to revisit first. An evidence owner needs a specific reason for each request.
 
-**How to check it.** From the [repository](https://github.com/richard-dor/novatrust) root in a fresh Python 3.12 virtual environment, run the following commands with a clean working tree.
+## 03. Solution overview
+
+I built a scoring example for 20 evidence positions. It records the source, observation date, quality gaps and a fingerprint of each record. A synthetic supplement shows how a negative observation differs from missing evidence.
+
+## 04. Architecture and design decisions
+
+![20 evidence positions → 4 quality criteria → Prioritized review. A strong record can document a failed control.](artifacts/system.svg)
+
+Four checks describe evidence quality. None awards a point for a favorable control outcome. A record fingerprint helps detect a change even if the quality score stays the same.
+
+## 05. Deliverables and evidence
+
+| Artifact | What to inspect |
+| --- | --- |
+| [Evidence quality and reviewer decisions](artifacts/workpaper.md) | Compare E11 with E20 in the review queue. |
+| [trust.json](artifacts/trust.json) | Compare the scores with the recorded gaps |
+| [Verification tests](https://github.com/richard-dor/novatrust/blob/d9033bb3927e010fc9552292056f839f0948bc3c/tests/test_trust.py) | Inspect the checks on the reference example |
+| [Implementation](https://github.com/richard-dor/novatrust/blob/d9033bb3927e010fc9552292056f839f0948bc3c/src/novatrust/trust.py) | Follow the decision logic |
+
+## 06. How to explore and reproduce
+
+**In a browser.** Compare E11 with E20 in the review queue. Then open the baseline test workbook and check whether a retention observation existed before the supplement was introduced.
+
+**With Python.** Use Git, Python 3.12 and a POSIX shell. The commands below create a fresh checkout of the [reviewed revision](https://github.com/richard-dor/novatrust/commit/d9033bb3927e010fc9552292056f839f0948bc3c). Installation requires internet access. The review runs locally without cloud credentials.
 
 ```sh
-git checkout --detach b9dd118bf67602433a164e45bc2fdca11582b310
+git clone https://github.com/richard-dor/novatrust.git
+cd novatrust
+git checkout --detach d9033bb3927e010fc9552292056f839f0948bc3c
+python3.12 -m venv .venv
+. .venv/bin/activate
 python -m pip install -r requirements-ci.txt
-python -m pip install --no-build-isolation .
-python -m novatrust.trust
-python -m unittest discover -s tests -p 'test_trust.py'
+python -m pip install --no-build-isolation --no-deps .
 ```
 
-Reviewed source · [b9dd118b](https://github.com/richard-dor/novatrust/commit/b9dd118bf67602433a164e45bc2fdca11582b310)
+Run the reference checks from the repository root. These verify the underlying example. The written recommendations require human review.
 
-## 4. A picture is worth a thousand words
+~~~sh
+python -m novatrust.trust
+python -m unittest discover -s tests -p 'test_trust.py'
+~~~
 
-![Control · Evidence request · Observation · Provenance score · Control result](artifacts/system.svg)
+## 07. Results and business value
 
-## 5. Defensible business value
+E11 earns all four quality points even though the departure control failed. The supplemental E20 record earns one point. The distinction directs reviewers toward a control investigation in one case and a better source record in the other.
 
-An analyst can prioritize reliable failure evidence for remediation and send missing observations back to collection.
+## 08. Production considerations
 
-## 6. Real-world production considerations
+Calibrate the weights against independently reviewed examples. Retain source versions and reviewer decisions under controlled access. The prototype has no validated threshold for automated acceptance.
 
-Authenticate collectors, retain original bytes and compare the ranking with blind reviewer judgments before using it for triage.
+## 09. Lessons learned
 
-## 7. Lessons learned
-
-A trustworthy report of failure can deserve a high score. I kept evidence quality separate from control success.
+My first calculation gave E09 two points. Its date was earlier than the cutoff and the source was indirect and unreviewed. Only the absence of edits earned a point. Writing down each condition made the error visible.

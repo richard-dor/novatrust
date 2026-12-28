@@ -1,31 +1,12 @@
-# M02 · Security readiness for a scheduling service
+# Security policy register for approval
 
-Shift Orchard is a fictional team of 40 people. Engineering employs 20,
-support 8, sales 6, operations 4 and leadership 2. Customers upload staff
-names and shift preferences. The service stores rosters and sends email
-notifications. The sales lead needs a defensible answer before a renewal.
+**Shift Orchard · Proposed security baseline · Management approval outstanding**
 
-**Target Type 1 first.** Management can evaluate the description and design
-of controls as of day 30. There is no period of operating evidence to support
-Type 2. If the customer requires operating effectiveness, disclose the gap,
-negotiate a period with an independent auditor and retain populations from
-day one. No report has been issued.
+The proposed boundary covers the scheduling application, application programming interface, production accounts, roster database, backups, deployment pipeline, workforce identity and support console. Review hosting and email provider responsibilities separately. Reconsider payroll if it supplies workforce identity data.
 
-Scope covers Security for the application, API, production accounts, roster
-database, backups, deployment pipeline, staff identity and support console.
-The email and hosting providers operate outside the proposed boundary.
-Evaluate their reports, carve-outs and customer obligations before agreeing
-that treatment. Corporate payroll is excluded unless it provides identity
-data used in scope. Confirm these assumptions with the auditor.
+## Decisions for management
 
-## Proposed policy register
-
-These ten policies apply to production and supporting access from approval.
-The security lead reviews them annually and after material incidents.
-Record deviations with affected IDs, risk, compensating control, responsible
-owner and expiry. Require director approval before reliance, then retest at
-expiry. Escalate breaches immediately to the security lead. Store originals
-in a restricted audit folder. Share only reviewed, redacted copies.
+Approve each control owner and confirm that the proposed time limits are achievable. The customer’s deadlines and the company’s operating capacity must be reconciled before adoption. The candidate references below guide discussion with the auditor.
 
 Policy | Control | Candidate | Accountable owner | Required action | Evidence
 ---|---|---|---|---|---
@@ -40,21 +21,10 @@ Suppliers | CTL08 | CC9.2 | Operations | Review hosting and email assurance befo
 Recovery | CTL09 | CC7.5 | Platform | Restore an isolated roster quarterly and reconcile counts within four hours | Restore timeline and reconciliation
 Retention | CTL10 | CC7.2 | Security | Keep audit events for 180 days and verify the oldest retrievable day monthly | Lifecycle configuration and dated query
 
-Use the [30-day tracker](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/docs/capabilities/saas/tracker.csv) and [kickoff slides](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/docs/capabilities/saas/kickoff.md) with
-[speaker notes](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/docs/capabilities/saas/notes.md).
-Control IDs reuse the [reference register](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/docs/capabilities/samples/requests.md) as
-design prompts. Orion observations cannot substantiate Shift Orchard.
+## Exceptions and oversight
 
-## What I would do differently in production
+The security lead should review the register annually and after material incidents. Record any deviation with its scope, risk, compensating action, owner and expiry. Obtain director approval, then retest at expiry. Escalate a breach immediately. Keep original records in controlled storage and disclose only reviewed, redacted copies.
 
-Have the security lead verify each system boundary against real data flows.
-An auditor should challenge coverage before expensive collection begins.
-Sample contractor exits and emergency grants to expose hidden dependencies.
+Approval record — accountable director, decision, effective date and next review date remain open.
 
-## Lessons learned
-
-CTL05 and CTL10 share a candidate criterion but need different evidence.
-A delivery alert cannot establish retention. Run
-`python -m unittest discover -s tests -p test_readiness.py` from the root
-to check mappings and the 30-day sequence. Content and verification are
-partial. Policy approval, recording, audit and shipping are outstanding.
+[Return to M02](../README.md)

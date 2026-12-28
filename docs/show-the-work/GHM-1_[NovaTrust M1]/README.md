@@ -1,53 +1,74 @@
-# GHM 1 · NovaTrust M1 | IT general controls
+# Testing IT General Controls
 
-*Synthetic portfolio exercise · Public baseline*
+**NovaTrust · M01 · Get Hired Month #01** | [Original job posting](https://speedrun-talent-network.com/jobs/it-compliance-specialist-i-jabil-1920a477)
 
-## 1. Name the job
+*Control testing · Sampling · Exception management*
 
-**Jabil, IT Compliance Specialist I**  
-[Original job posting](https://speedrun-talent-network.com/jobs/it-compliance-specialist-i-jabil-1920a477)  
-Get Hired Month · Project 1
+Disabling one former employee’s account changed one test result. It left a privileged grant without approval, a public read path and a gap in audit history. The testing workbook shows why a successful retest can coexist with an open assurance decision.
 
-## 2. What the job asks for
+[Read the workpaper](artifacts/workpaper.md) · [Deliverables and evidence](#05-deliverables-and-evidence) · [NovaTrust](https://github.com/richard-dor/novatrust)
 
-Test whether IT controls work, document failures and define repeatable pass criteria.
+## 01. Professional context
 
-## 3. What I built
+**Jabil · IT Compliance Specialist I.** The GRC Engineering Club’s Get Hired Month project draws on this role. The assignment is to test whether IT controls work, document failures and define repeatable pass criteria.
 
-I paired ten control procedures with targeted samples. The synthetic retest cleared the departed account while the unapproved privilege stayed open.
+The case uses synthetic records from Orion Dynamics, a fictional payments company. The employer supplied no operational data.
 
-- [Test procedures and retest](artifacts/workpaper.md)
-- [Testing workbook](artifacts/workbook.csv)
-- [Sampling plan](artifacts/sampling.csv)
-- [Findings and exception log](artifacts/findings.csv)
-- [Raw synthetic results](artifacts/results.json)
-- [Verification tests](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/tests/test_itgc_workpaper.py)
+## 02. Business problem and requirements
 
-**Evidence boundary.** Two Linux benchmark tests and their raw host results are still missing. The Orion results cover a different environment.
+An assurance lead has to decide what can be reported after a fix. That requires a testable expectation for each control, a reason for selecting the sample and a way to distinguish a failed test from evidence that never arrived.
 
-**How to check it.** From the [repository](https://github.com/richard-dor/novatrust) root in a fresh Python 3.12 virtual environment, run the following commands with a clean working tree.
+## 03. Solution overview
+
+I paired ten control procedures with the records needed to repeat each check. The findings log preserves the original exceptions alongside the simulated retest, so the reviewer can identify exactly which conclusion changed.
+
+## 04. Architecture and design decisions
+
+![10 selected tests → Compare E11 twice → 3 unresolved items. One corrected account changes one conclusion.](artifacts/system.svg)
+
+An enabled flag has no meaning without the subject and the expected state. For a former operator, the expected value is false. For audit logging, it is true. Each test makes that distinction explicit before considering the observation.
+
+## 05. Deliverables and evidence
+
+| Artifact | What to inspect |
+| --- | --- |
+| [Control testing workpaper](artifacts/workpaper.md) | Follow CTL01 from the sampling plan to evidence E11 and finding F01. |
+| [findings.csv](artifacts/findings.csv) | Trace each exception through the retest |
+| [results.json](artifacts/results.json) | Compare recorded outcomes with the workbook |
+| [sampling.csv](artifacts/sampling.csv) | Check the selection rationale and population |
+| [workbook.csv](artifacts/workbook.csv) | Inspect criteria, evidence and outcomes for all ten checks |
+| [Verification tests](https://github.com/richard-dor/novatrust/blob/d9033bb3927e010fc9552292056f839f0948bc3c/tests/test_itgc_workpaper.py) | Inspect the checks on the reference example |
+
+## 06. How to explore and reproduce
+
+**In a browser.** Follow CTL01 from the sampling plan to evidence E11 and finding F01. Compare both result columns, then repeat with CTL10. The latter has no retention observation to test.
+
+**With Python.** Use Git, Python 3.12 and a POSIX shell. The commands below create a fresh checkout of the [reviewed revision](https://github.com/richard-dor/novatrust/commit/d9033bb3927e010fc9552292056f839f0948bc3c). Installation requires internet access. The review runs locally without cloud credentials.
 
 ```sh
-git checkout --detach b9dd118bf67602433a164e45bc2fdca11582b310
+git clone https://github.com/richard-dor/novatrust.git
+cd novatrust
+git checkout --detach d9033bb3927e010fc9552292056f839f0948bc3c
+python3.12 -m venv .venv
+. .venv/bin/activate
 python -m pip install -r requirements-ci.txt
-python -m pip install --no-build-isolation .
-python -m unittest discover -s tests -p 'test_itgc_workpaper.py'
+python -m pip install --no-build-isolation --no-deps .
 ```
 
-Reviewed source · [b9dd118b](https://github.com/richard-dor/novatrust/commit/b9dd118bf67602433a164e45bc2fdca11582b310)
+Run the reference checks from the repository root. These verify the underlying example. The written recommendations require human review.
 
-## 4. A picture is worth a thousand words
+~~~sh
+python -m unittest discover -s tests -p 'test_itgc_workpaper.py'
+~~~
 
-![Control catalog · Evidence receipts · ITGC tests · Findings log · Retest queue](artifacts/system.svg)
+## 07. Results and business value
 
-## 5. Defensible business value
+Six passes became seven. Two failures and one unknown remained. The reviewer can narrow follow-up to three unresolved conditions while retaining F01 as a sample retest.
 
-An auditor can follow F01 from evidence E11 to a retest without reopening the other nine decisions.
+## 08. Production considerations
 
-## 6. Real-world production considerations
+Obtain the complete control population, justify sample sizes and retain original host outputs. The two requested Linux benchmark tests and their raw host results are outside this example.
 
-Reconcile the complete population first. Record host versions and sampling rationale, then have a second tester repeat the exception.
+## 09. Lessons learned
 
-## 7. Lessons learned
-
-One sample gave me a useful test of the rule. It gave me no basis to estimate the failure rate across the company.
+I could show exactly which account changed. I could not infer how often departures were missed across the company. That distinction belongs alongside the result, where a reviewer might otherwise extrapolate.

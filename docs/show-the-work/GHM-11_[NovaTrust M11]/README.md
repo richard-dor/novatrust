@@ -1,52 +1,53 @@
-# GHM 11 · NovaTrust M11 | Common control framework
+# Orion Common Control Framework
 
-*Synthetic portfolio exercise · Public baseline*
+**NovaTrust · M11 · Get Hired Month #11** | [Original job posting](https://speedrun-talent-network.com/jobs/security-compliance-lead-plaid-4a4fd836) · [Related posting · Anthropic](https://job-boards.greenhouse.io/anthropic/jobs/5436826008)
 
-## 1. Name the job
+*Control selection · Accountability · Evidence reuse*
 
-**Plaid, Security Compliance Lead**  
-[Original job posting](https://speedrun-talent-network.com/jobs/security-compliance-lead-plaid-4a4fd836) · [Related posting · Anthropic](https://job-boards.greenhouse.io/anthropic/jobs/5436826008)  
-Get Hired Month · Project 11
+Which controls belong in Orion’s assurance program, and why? The Orion Common Control Framework (OCCF) records 425 proposed inclusion decisions across nine operating areas. Every decision still awaits individual review.
 
-## 2. What the job asks for
+[Read the workpaper](artifacts/workpaper.md) · [Deliverables and evidence](#05-deliverables-and-evidence) · [NovaTrust](https://github.com/richard-dor/novatrust)
 
-Identify where a control test could serve several frameworks without overstating coverage.
+## 01. Professional context
 
-## 3. What I built
+**Plaid · Security Compliance Lead.** The GRC Engineering Club’s Get Hired Month project draws on this role. The assignment is to identify where a control test could serve several frameworks without overstating coverage.
 
-I traced ten controls through 40 candidate links to 36 distinct targets. Nine current observations cover all linked inputs for 32 targets.
+The case uses synthetic records from Orion Dynamics, a fictional payments company. The employer supplied no operational data.
 
-- [Coverage summary and reuse limits](artifacts/workpaper.md)
-- [Directional evidence matrix](artifacts/crosswalk.json)
-- [Verification tests](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/tests/test_crosswalk.py)
-- [Implementation](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/src/novatrust/crosswalk.py)
+## 02. Business problem and requirements
 
-**Evidence boundary.** The requested 40 distinct reviewed controls are not delivered. Verified reuse remains zero.
+An assurance team receiving overlapping requests needs to identify the relevant control, its scope and its owner before deciding whether a previous test can be used again. The first decision is whether the control belongs in scope.
 
-**How to check it.** From the [repository](https://github.com/richard-dor/novatrust) root in a fresh Python 3.12 virtual environment, run the following commands with a clean working tree.
+## 03. Solution overview
 
-```sh
-git checkout --detach b9dd118bf67602433a164e45bc2fdca11582b310
-python -m pip install -r requirements-ci.txt
-python -m pip install --no-build-isolation .
-python -m novatrust.crosswalk
-python -m unittest discover -s tests -p 'test_crosswalk.py'
-```
+I organized Orion’s selection decisions in a workbook. Its Register connects each identifier to an operating area, a reason for inclusion, a risk area, an owner role and a review status. The Basis sheet explains the rationale behind each selection category.
 
-Reviewed source · [b9dd118b](https://github.com/richard-dor/novatrust/commit/b9dd118bf67602433a164e45bc2fdca11582b310)
+## 04. Architecture and design decisions
 
-## 4. A picture is worth a thousand words
+![9 operating areas → 425 decisions → 425 pending reviews. An inclusion decision is not a test result.](artifacts/system.svg)
 
-![Control catalog · Evidence slots · Crosswalk · Shared requests · Coverage gaps](artifacts/system.svg)
+The workbook separates a decision to include a control from a judgment about its effectiveness. The accompanying CSV is a portable copy of the register. The workbook remains the source of record.
 
-## 5. Defensible business value
+## 05. Deliverables and evidence
 
-A single request for E20 can address four collection gaps while each framework retains its own assessment.
+| Artifact | What to inspect |
+| --- | --- |
+| [Orion Common Control Framework · Selection review](artifacts/workpaper.md) | Open the workbook and select Register. |
+| [OCCF workbook](../../../data/occf/OCCF.xlsx) | Inspect Dashboard, Register and Basis |
+| [Public register](../../../data/occf/occf.csv) | Inspect all 425 inclusion decisions |
 
-## 6. Real-world production considerations
+## 06. How to explore and reproduce
 
-Compare periods, system boundaries, population and test procedures before approving shared evidence.
+**In the workbook.** Open the workbook and select Register. Find OCCF-0001 and follow RISK-2 to Basis. Compare it with OCCF-0002, then filter the review status. The public extract contains the same seven fields.
 
-## 7. Lessons learned
+## 07. Results and business value
 
-I counted the links first. Counting unique targets showed why a dense matrix can still leave gaps.
+The register distinguishes 100 mandatory, 44 voluntarily adopted and 281 risk-driven decisions. No individual decision has been approved. The register cannot support a claim of verified testing or cross-framework reuse.
+
+## 08. Production considerations
+
+Confirm the obligation, scope and owner for each selected control. Before reusing evidence, compare assessment periods, populations and test criteria. The original project’s multi-framework reuse objective remains open.
+
+## 09. Lessons learned
+
+I found that a selection count was easy to mistake for assurance coverage. Separating the reason for inclusion from review status makes it possible to discuss the size of the program honestly.

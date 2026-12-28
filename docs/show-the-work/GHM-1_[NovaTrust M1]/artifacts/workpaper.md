@@ -1,44 +1,28 @@
-# M01 · ITGC Testing Kit
+# Control testing workpaper
 
-An assurance analyst needs a consistent way to sample IT general controls,
-record exceptions and show what changed after remediation. This interpretation
-of the GHM testing exercise pairs manual procedures with ten executable checks.
+**Orion Dynamics · 15 December 2026 · Assurance review**
 
-**[Open the testing workbook](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/docs/capabilities/samples/workbook.md)** · [Download CSV](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/docs/capabilities/samples/workbook.csv) · [Request evidence](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/docs/capabilities/M04.md)
+**Recommendation — Keep two exceptions and one evidence request open.** A simulated account correction resolves the selected departure test. The outstanding issues concern administrative approval, public access to evidence and the ability to retrieve historical logs.
 
-## Conduct a review
+## Test design
 
-1. Save a working copy of the CSV. Record the reviewer, assessment window,
-   population source and rationale for each sample. Use the asset and control
-   IDs to find the subject and owner in the [request register](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/docs/capabilities/samples/requests.md).
-2. Request the named artifact and perform the manual procedure. Record the
-   observed condition and a reference to the dated original. The included
-   values simulate those observations. The engine cannot inspect raw tickets,
-   logs or endpoint configurations.
-3. Compare the observation with the objective. Record PASS for a met condition,
-   FAIL for a contrary observation and UNKNOWN when evidence is absent or stale.
-   Invalid structure stops the run. Escalate unresolved findings to the owner
-   and assess the associated [risk](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/docs/capabilities/M05.md).
-4. Retain the initial result. Reperform the same procedure after the owner
-   submits new evidence. Record reviewer, date and disposition separately.
+The unit of examination is a specific control and subject at the cutoff. The [selection plan](sampling.csv) pairs each of ten targeted records with a reason for selection and the expected value. Selection favors consequential failures. It does not support a population failure estimate.
 
-## Replay the automated example
+For each row, compare the expected state with the observed state. Record Pass for agreement, Fail for disagreement and Unknown when the required observation is missing. CTL01 expects an enabled flag of false because the subject has left the company. CTL05 expects logging to be true. Applying one Boolean test to both would misclassify a result.
 
-After [installation](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/README.md), run from the checkout root.
+## Review of exceptions
 
-```sh
-novatrust
-novatrust --remediate --output outputs/after
-```
+| Item | Baseline | Retest | Evidence needed before closure |
+|---|---|---|---|
+| F01 · E11 | Fail | Pass in sample | Departure time, session invalidation and a new account export |
+| F02 · E12 | Fail | Fail | Prior authorization for the grant or independently verified removal |
+| F03 · E14 | Fail | Fail | Effective permissions and a denied anonymous read test |
+| G01 · E20 | Unknown | Unknown | Approved retention window and oldest retrievable event |
 
-Open `results.json` in each printed directory. In the first run, E11 shows
-A01 still enabled for departed P012. The second run simulates disabling A01
-in memory. CTL01 moves from FAIL to PASS. The remaining nine results stay
-unchanged, including the missing retention record. See the [access review](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/docs/capabilities/M03.md).
+The [workbook](workbook.csv) shows the six unchanged passes. The [findings log](findings.csv) identifies the accountable people. Only the state of account A01 changed in the retest. The original [baseline output](results.json) remains separate from the simulated correction.
 
-The shared [evaluator](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/src/novatrust/core.py) processes one subject per
-control at a fixed date. [Verification](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/docs/capabilities/verification.md) checks both workbook
-columns against CLI execution. Population sampling and independent sign-off
-remain manual. [Catalog](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/docs/capabilities/README.md)
+## Review decision
 
-[Sampling decisions, findings and open storage exception](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/docs/capabilities/itgc/README.md)
+Route F01 and F02 to identity operations, F03 to the storage owner and G01 to the logging owner. The assurance reviewer should compare new records with the original subjects and dates before changing a disposition. The sample contains no Linux host benchmark results or independent sign-off.
+
+[Return to M01](../README.md)

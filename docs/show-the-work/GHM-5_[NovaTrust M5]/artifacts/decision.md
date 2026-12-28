@@ -1,7 +1,16 @@
-# Onboarding decision | Orion Dynamics
+# Customer onboarding decision
 
-**Hold onboarding pending evidence of restricted storage access.** R2 remains at 20/25. Encryption is present, but access settings still permit exposure. P003 should restrict access and return an independent verification of effective permissions.
+**To the Orion risk committee · Recommendation pending authorization**
 
-P007 should also resolve R1 (16/25) by reconciling departures and privileged grants. Missing history evidence keeps R3 unresolved. P006 should retest before the committee revisits these decisions.
+Hold onboarding until the storage owner demonstrates restricted access. The current evidence shows that the store is encrypted and permits public reads. R2 remains critical at 20 out of 25.
 
-Only P001 can accept residual exposure in this fictional scenario. No acceptance or review date has been recorded.
+| Accountable party | Condition for reconsideration |
+|---|---|
+| P003 · Storage | Remove public access and demonstrate the effective policy independently. |
+| P007 · Identity | Reconcile departures and verify approval of administrative grants. |
+| P004 · Investigation | Agree the required log window and obtain the oldest event from P002. |
+| P006 · Assurance | Retest the affected conditions and report unresolved exposure. |
+
+P001 is the designated risk authority in this scenario. Any decision to proceed with remaining exposure should record the business rationale, compensating actions, named owner and expiry. No signature, acceptance or review date has been recorded.
+
+[Return to M05](../README.md)

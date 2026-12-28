@@ -1,52 +1,73 @@
-# GHM 12 · NovaTrust M12 | Storage policy gate
+# Policy Checks for Storage Changes
 
-*Synthetic portfolio exercise · Public baseline*
+**NovaTrust · M12 · Get Hired Month #12** | [Original job posting](https://job-boards.greenhouse.io/xai/jobs/5198194007)
 
-## 1. Name the job
+*Policy as code · Change review · Exception expiry*
 
-**XAI, Security Engineer, GRC Fintech and Financial Services**  
-[Original job posting](https://job-boards.greenhouse.io/xai/jobs/5198194007)  
-Get Hired Month · Project 12
+A proposed storage change permits public reads. The policy blocks it, permits a narrow exception for one day and blocks the same proposal again when the exception expires. The underlying configuration never changes.
 
-## 2. What the job asks for
+[Read the workpaper](artifacts/workpaper.md) · [Deliverables and evidence](#05-deliverables-and-evidence) · [NovaTrust](https://github.com/richard-dor/novatrust)
 
-Apply policy before a proposed deployment and prove how a time-limited exception behaves.
+## 01. Professional context
 
-## 3. What I built
+**XAI · Security Engineer, GRC Fintech and Financial Services.** The GRC Engineering Club’s Get Hired Month project draws on this role. The assignment is to apply policy before a proposed deployment and prove how a time-limited exception behaves.
 
-I replayed a public storage proposal through a block, a narrowly scoped fictional exception and a renewed block at expiry.
+The case uses synthetic records from Orion Dynamics, a fictional payments company. The employer supplied no operational data.
 
-- [Change policy and expiry sequence](artifacts/workpaper.md)
-- [Three change decisions](artifacts/plan.json)
-- [Verification tests](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/tests/test_plan.py)
-- [Implementation](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/src/novatrust/plan.py)
+## 02. Business problem and requirements
 
-**Evidence boundary.** The local evaluator demonstrates the sequence. No real blocked PR, independent approval or enforced deployment gate is evidenced.
+A change reviewer must distinguish a compliant proposal from a temporary decision to tolerate a specific deviation. A stale exception must not authorize a later deployment.
 
-**How to check it.** From the [repository](https://github.com/richard-dor/novatrust) root in a fresh Python 3.12 virtual environment, run the following commands with a clean working tree.
+## 03. Solution overview
+
+I evaluated one fictional proposal against rules for visibility, encryption and logging. Three results show the original block, a time-limited exception and the block after expiry.
+
+## 04. Architecture and design decisions
+
+![Public read proposed → One-day exception → Block reinstated. Expiry changes the decision without changing the proposal.](artifacts/system.svg)
+
+The exception applies to a particular proposal and rule. Encryption and logging remain mandatory throughout. Binding the decision to the proposal prevents an unrelated change from inheriting the same exception.
+
+## 05. Deliverables and evidence
+
+| Artifact | What to inspect |
+| --- | --- |
+| [Storage change decision record](artifacts/workpaper.md) | Compare the three decision records. |
+| [plan.json](artifacts/plan.json) | Check rule outcomes and the proposal digest at each date |
+| [Verification tests](https://github.com/richard-dor/novatrust/blob/d9033bb3927e010fc9552292056f839f0948bc3c/tests/test_plan.py) | Inspect the checks on the reference example |
+| [Implementation](https://github.com/richard-dor/novatrust/blob/d9033bb3927e010fc9552292056f839f0948bc3c/src/novatrust/plan.py) | Follow the decision logic |
+
+## 06. How to explore and reproduce
+
+**In a browser.** Compare the three decision records. Check the proposal digest, CTL04 result and assessment date. Then inspect CTL03 and CTL05 to confirm that their outcomes remain unchanged.
+
+**With Python.** Use Git, Python 3.12 and a POSIX shell. The commands below create a fresh checkout of the [reviewed revision](https://github.com/richard-dor/novatrust/commit/d9033bb3927e010fc9552292056f839f0948bc3c). Installation requires internet access. The review runs locally without cloud credentials.
 
 ```sh
-git checkout --detach b9dd118bf67602433a164e45bc2fdca11582b310
+git clone https://github.com/richard-dor/novatrust.git
+cd novatrust
+git checkout --detach d9033bb3927e010fc9552292056f839f0948bc3c
+python3.12 -m venv .venv
+. .venv/bin/activate
 python -m pip install -r requirements-ci.txt
-python -m pip install --no-build-isolation .
-python -m novatrust.plan
-python -m unittest discover -s tests -p 'test_plan.py'
+python -m pip install --no-build-isolation --no-deps .
 ```
 
-Reviewed source · [b9dd118b](https://github.com/richard-dor/novatrust/commit/b9dd118bf67602433a164e45bc2fdca11582b310)
+Run the reference checks from the repository root. These verify the underlying example. The written recommendations require human review.
 
-## 4. A picture is worth a thousand words
+~~~sh
+python -m novatrust.plan
+python -m unittest discover -s tests -p 'test_plan.py'
+~~~
 
-![Storage proposal · Dated exception · Policy evaluation · Block change · Scoped exception](artifacts/system.svg)
+## 07. Results and business value
 
-## 5. Defensible business value
+The exception changes the decision for one rule on 15 December. On 16 December it no longer applies. No cloud resource was modified and no deployment was authorized.
 
-Owners can see exactly when a temporary decision stops permitting the change.
+## 08. Production considerations
 
-## 6. Real-world production considerations
+Bind approvals to authenticated identities, a trusted clock, the target account and the exact deployment plan. Recheck at deployment time. The local simulation does not establish that a real pull request was blocked.
 
-Bind decisions to the plan digest and authoritative time. Have CI enforce the outcome rather than trusting a demo process exit code.
+## 09. Lessons learned
 
-## 7. Lessons learned
-
-The demonstration exits successfully even when the policy blocks. A pipeline that checks only the exit code would make the wrong decision.
+A successful program exit only told me the simulation ran. A delivery pipeline would have to read the decision and enforce it before a block could protect an environment.

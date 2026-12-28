@@ -1,102 +1,48 @@
-# M03 · Access Review Automation
+# Quarterly access review workpaper
 
-IT Operations and Assurance need to identify accounts retained after departure
-and privileged access without approval. This GHM access review interpretation
-uses an HR join and two additional tests on the privileged sample.
+**Orion Dynamics · 15 December 2026 · Synthetic human accounts**
 
-**[Findings and remediation report](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/docs/capabilities/samples/access.md)** · [CSV](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/docs/capabilities/samples/access.csv) · [Synthetic HR and account inventory](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/src/novatrust/data/orion.json)
+**Conclusion — Keep the review open.** Four accounts require investigation. The supplied totals reconcile across all three systems. No system has a recorded reviewer, decision or sign-off date.
 
-## Read the inventory
+[Findings](findings.md) · [Review sheets](packets.md) · [Source output](quarterly.json) · [Case study](../README.md)
 
-Entity | Key | Relationship and interpretation
----|---|---
-HR person | P ID | Role, manager, active employment flag and reserved example address
-Directory account | A ID | One person reference and a privileged flag on SYS002
-Access observation | E ID | Account, asset, source, control, date and observed Boolean
-Review row | Control and subject | Before and after values describe the named test, followed by its decision
+## Control objective and scope
 
-## Review and disposition
+Each quarter, system owners should verify that human access remains appropriate to employment status and job duties, and that administrative rights have documented approval. The control owner should track exceptions through resolution and retain evidence of independent review.
 
-1. HR (P010) supplies a dated employment snapshot. IT Operations (P007)
-   supplies directory records. Reconcile record counts and timestamps before
-   relying on the sample. Join account.person to the person ID. Unresolved
-   references stop evaluation. Names and email addresses are display data.
-2. For A01, compare inactive P012 to E11. Enabled access fails CTL01.
-   P007 should disable access, invalidate sessions and retain a dated export.
-   The sample retest simulates only the disablement.
-3. For A02, P005 is active and privileged. E12 lacks approval, so CTL02 fails
-   even though MFA passes in E16. Suspend privilege pending an independent
-   decision. Require a dated, role-specific approval before reinstatement.
-   This finding remains open after the A01 retest.
-4. P006 independently compares new exports to the [evidence register](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/docs/capabilities/M04.md)
-   and sends unresolved R1 exposure to [risk review](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/docs/capabilities/M05.md).
+This workpaper tests the preparation of a review at one cutoff. It covers six fictional accounts. It excludes nonhuman identities, application-level entitlements and any determination of financial reporting scope.
 
-After [installation](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/README.md), run `novatrust` then
-`novatrust --remediate --output outputs/after`. Filter each printed directory's
-`results.json` to module M03. [Verification](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/docs/capabilities/verification.md) compares the
-three rows with the report. The [shared engine](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/src/novatrust/core.py)
-samples two fixed accounts from twelve HR records representing a workforce of
-250. It does not enumerate additional accounts or connect to a directory,
-revoke credentials, verify tickets or establish population completeness.
+## Population reconciliation
 
-[Testing kit](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/docs/capabilities/M01.md) · [Catalog](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/docs/capabilities/README.md)
+| Source | Declared | Examined | Difference | Flagged |
+|---|---:|---:|---:|---:|
+| Amazon Web Services | 2 | 2 | 0 | 1 |
+| GitHub | 2 | 2 | 0 | 1 |
+| Identity provider | 2 | 2 | 0 | 2 |
+| **Total** | **6** | **6** | **0** | **4** |
 
-## Quarterly review exercise
+The count is by account, not by person. The review examined every row in the [supplied exports](https://github.com/richard-dor/novatrust/blob/d9033bb3927e010fc9552292056f839f0948bc3c/src/novatrust/data/quarterly-access.json). A file can omit an account and still agree with its own declared total. Obtain independent system totals before relying on population completeness.
 
-From the repository root with dependencies installed, run
+## Procedure and decision criteria
 
-```sh
-PYTHONPATH=src python -m novatrust.quarterly
-PYTHONPATH=src python -m unittest discover -s tests -p test_quarterly.py
-```
+1. Validate the three source names, cutoff date, required fields and account counts. Stop if the expected structure or population count fails validation.
+2. Preserve the source system and account identifier. Match the person identifier to the [workforce roster](https://github.com/richard-dor/novatrust/blob/d9033bb3927e010fc9552292056f839f0948bc3c/src/novatrust/data/orion.json). Retain unmatched rows for review.
+3. Apply each rule below. An account can trigger more than one rule. Count each flagged account once.
+4. Compare each system’s detail rows with its summary. Submit all rows, including those without flags, to a reviewer who can evaluate business need.
 
-The [review](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/src/novatrust/quarterly.py) joins three separate
-[synthetic exports](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/src/novatrust/data/quarterly-access.json) to
-the reference HR sample by person ID. Each packet lists every account,
-exceptions and blank sign-off fields. Account IDs are local to a system.
-This supplement leaves the original directory sample unchanged.
+| Code | Trigger | Review implication |
+|---|---|---|
+| UNMATCHED_OWNER | Person reference absent or missing from the roster | Establish accountability and purpose |
+| ENABLED_LEAVER | Enabled account matches an inactive person | Investigate residual access immediately |
+| UNAPPROVED_ADMIN | Enabled administrator has approval set to false | Investigate the grant and determine whether to revoke it |
+| APPROVAL_UNKNOWN | Enabled administrator has no recorded approval value | Obtain evidence for the exact privilege and period |
 
-At quarter close, reconcile each export to its source count and cutoff.
-Stop on missing systems, invalid fields, mismatched totals or stale dates.
-Investigate unmatched human owners even on disabled accounts. Escalate
-enabled leavers and explicitly unapproved administrators immediately.
-Obtain missing approval evidence separately. Review every remaining
-entitlement with the system owner, record a reviewer, decision and date,
-then preserve the original packet alongside tickets and retest results.
+A row without a flag passed only the automated checks. The rules do not test whether a current employee still needs a particular role.
 
-The quarterly objective requires a complete population, independent review
-and documented disposition of each exception. This December 15 snapshot
-demonstrates the workflow only. No owner has signed and no access changed.
+## Closure and retention
 
-### Compare corrected exports
+Record each disposition, its rationale, supporting record, accountable owner and due date. After a change, obtain a new export and have an independent reviewer verify the affected grant. Reconcile all open items to the signed system decisions before closing the quarter.
 
-Use `recheck(original, corrected)` on two complete exports for the same
-December 15 cutoff. It compares exceptions by system, account and issue.
-For example, replacing an unknown approval with an explicit denial sends
-the previous question to REVIEW and opens a NEW unapproved administrator
-finding. The [tests](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/tests/test_quarterly.py) reproduce this case.
+The [comparison routine](https://github.com/richard-dor/novatrust/blob/d9033bb3927e010fc9552292056f839f0948bc3c/src/novatrust/quarterly.py) can compare corrected versions of the same cutoff. A missing row or changed person requires investigation. A cleared flag in a corrected file alone cannot establish when access changed.
 
-MISSING and IDENTITY_CHANGED require investigation. Even a resolved owner
-needs confirmation of the new binding. CLEARED_IN_SNAPSHOT means the same
-account and person have no current flags. It grants no sign-off. Both runs
-use the same HR sample. This comparison cannot prove a later remediation
-or detect an account absent from both submissions.
-
-### What I would do differently in production
-
-Reconcile paginated exports against independently obtained source totals
-and bind approvals to the exact grant and review period. This costs more
-than trusting a declared count but catches omitted pages. HR and identity
-owners should verify effective dates and classify service accounts before
-the join. Keep identifiers and signed decisions in restricted storage.
-
-### Lessons learned
-
-The [six-account exercise](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/tests/test_quarterly.py) flags one AWS
-account, one GitHub account and two identity accounts. GitHub A02 is a
-disabled leaver while identity A01 is still enabled for that same person.
-Joining only by person would hide that difference. A missing approval
-also requires evidence collection even when no denial exists.
-
-Delivery and verification are partial. Owned exports, independent review
-and acceptance remain outstanding. Shipping is blocked.
+**Evidence retained in this example** — normalized exports, workforce records, generated packets and [six automated checks](https://github.com/richard-dor/novatrust/blob/d9033bb3927e010fc9552292056f839f0948bc3c/tests/test_quarterly.py). Independent source totals, approvals, production changes and signed decisions remain outstanding.

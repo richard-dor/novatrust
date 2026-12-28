@@ -1,14 +1,10 @@
-# M06 · Cyber underwriting decision memo
+# Cyber renewal memorandum
 
-## 1 · Decision and loss scenarios
+**To the underwriting committee · Orion Dynamics · 15 December 2026**
 
-**Defer favorable renewal terms for fictional Orion Dynamics.** Reconsider
-after the identity, storage and investigation conditions below are independently
-verified. The December 15, 2026 [workbook](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/docs/capabilities/samples/workbook.md) and
-[risk register](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/docs/capabilities/samples/risks.md) are synthetic. This exercise provides
-no estimate of insured loss, no quotation and no public issuer assessment.
+**Recommendation — Defer favorable renewal terms.** Retained access, an exposed evidence store and an uncertain investigation window could increase response costs. The available records do not establish a loss event. This memorandum covers a fictional applicant and contains no premium estimate.
 
-### What the sample establishes
+## Evidence supporting the decision
 
 | Risk | Dated sample | Interpretation |
 |---|---|---|
@@ -18,74 +14,20 @@ no estimate of insured loss, no quotation and no public issuer assessment.
 | R4 | CTL07 PASS E17, CTL08 PASS E18 | Transport and provider review leave callback authenticity untested |
 | R5 | CTL09 PASS E19 | The drill supplies no measured settlement recovery time |
 
-The simulated A01 correction changes only CTL01 to PASS. No evidence
-establishes that all sessions were revoked or other leavers were checked.
+The evidence identifiers refer to the [control workbook](../../GHM-1_%5BNovaTrust%20M1%5D/artifacts/workbook.csv). The five risk scenarios are recorded in the [risk register](../../GHM-5_%5BNovaTrust%20M5%5D/artifacts/risks.csv). A simulated account correction does not demonstrate that every session ended.
 
-### How losses could develop
+## Questions for the applicant
 
-**Fraud and investigation costs.** A retained privileged account could
-change payment permissions. If the first disputed settlement comes after
-the retrievable log window, investigators may have to reconcile records
-with each processor. Ask for transaction limits, the longest detection
-delay and the proportion of changes requiring a second person.
+| Loss pathway | Question for management | Condition for reconsideration |
+|---|---|---|
+| Unauthorized payment changes | Which sessions and privileged grants remained usable after departure? | P007 reconciles departures, session invalidation and prior authorization for each grant. |
+| Disclosure and response costs | How long was public access possible and which records were reachable? | P003 supplies a dated exposure analysis, corrected permissions and an independent read test. |
+| Extended investigation | Can responders reconstruct changes throughout the required period? | P004 demonstrates retrieval of the oldest required event and documents any gap. |
 
-**Disclosure and response costs.** If an anonymous reader can download
-evidence, encryption at rest may offer little protection during retrieval.
-Determine what was accessible, for how long and which contracts require
-notice. The sample does not demonstrate that anyone accessed the records.
+Before extending the recommendation to business interruption, obtain a measured settlement recovery time and verify how processor callbacks are authenticated. A drill and protected transport leave those questions open.
 
-**Interruption.** A processor outage during settlement could leave a queue
-of unmatched payments after service restoration. Estimate backlog exposure
-from measured peak volume, outage duration and reconciliation capacity.
-Obtain these inputs before estimating a business interruption limit.
+## Limits of comparison
 
-## 2 · Governance questions and underwriting conditions
+The [filing rubric](rubric.md) provides a separate procedure for examining public issuers. No primary filing pair has been assessed. The committee should withhold any comparative ranking.
 
-The [risk owners](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/docs/capabilities/samples/risks.csv) are operational contacts. The workbook
-does not identify board oversight, escalation cadence or the authority to
-accept a material exposure. Ask for the committee charter, a recent decision
-record and evidence that management followed up on an overdue finding.
-
-### Questions for the CISO
-
-- Who can override separation controls during an emergency, and who
-  verifies that temporary access is removed?
-- How do you identify every exposed object and reconcile access events
-  during a possible disclosure?
-- Which processor failures trigger board notification, and how does a
-  drill establish that the backlog can be cleared within tolerance?
-
-### Three recommendations
-
-1. **Identity owner P007.** Reconcile every departure and administrator
-   grant to HR and approval records. Require an independent sample of
-   revocations and session invalidation before allowing access credit.
-2. **Storage owner P003.** Establish the exposure interval, obtain a
-   permissions export and an authorized denial test, and document the
-   incident assessment before reconsidering disclosure exposure.
-3. **Investigation owner P004.** Demonstrate retrieval of the oldest
-   required event and lead a timed investigation and settlement exercise
-   with the processor. Require a documented executive disposition of gaps.
-
-If any evidence is absent, keep that condition open. Revisit the decision
-on material changes to the payment flow or evidence boundary.
-
-## Comparative review
-
-Use the [disclosure rubric](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/docs/capabilities/underwriting-rubric.md) for a separate
-two-issuer assessment. Both issuer columns remain unscored until primary
-filings are available. Keep the fictional results out of those columns.
-
-### What I would do differently in production
-
-Have an independent analyst reconcile the reporting window, amendments,
-incident updates and financial loss evidence. A second review takes time
-but reduces the chance that an obsolete disclosure drives pricing.
-
-### Lessons learned
-
-Reperforming the [trace checks](https://github.com/richard-dor/novatrust/blob/b9dd118bf67602433a164e45bc2fdca11582b310/tests/test_underwriting.py) shows
-why a single pass cannot settle a risk. R2 has both a pass and a failure.
-Run `python -m unittest discover -s tests -p test_underwriting.py` from the
-repository root. Verification covers local traceability only. Real issuer
-research, independent scoring and shipping remain outstanding.
+[Return to M06](../README.md)
