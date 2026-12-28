@@ -10,7 +10,7 @@ For optional regeneration, use Python with Pillow and set INTER_FONT_DIR to a fo
 
 Check the two result distributions against the sample, preserve the unchanged findings and unknown result, and inspect both themes and narrow screens before merging. The root README contains the textual equivalent. In the explorer the motion toggle also hides animated README images. For reduced motion the text remains available.
 
-The [customer assurance animation](customer-trust.svg) is an editable SVG. It illustrates the workflow. Only the ten-check replay is a measured result. The colored paths animate in sequence and settle into a static overview for reduced motion.
+The [architecture map](architecture-map.svg) is an editable SVG. Update the capability ranges and descriptions when the development scope changes. Keep the static view complete for readers who prefer reduced motion.
 
 ## Engineering reference
 
@@ -48,7 +48,35 @@ no assessment and makes no compliance determination.
 
 ## Diagram maintenance
 
-The [animation source](../../../docs/assets/visuals/animate.py) generates both GIFs. The explorer uses a dated sample and runs offline. Its source links open GitHub. Edit customer-trust.svg directly for the connected workflow animation.
+The [animation source](../../../docs/assets/visuals/animate.py) generates both GIFs. The explorer uses a dated sample and runs offline. Its source links open GitHub. 
 
 The diagrams in docs/assets/diagrams are rendered from adjacent Graphviz `.dot` sources. Edit the source and regenerate both in the same change, e.g. `dot -Tsvg docs/assets/diagrams/architecture.dot -o docs/assets/diagrams/architecture.svg`. Graphviz is documentation tooling only, not a new NovaTrust runtime dependency. No external renderer required to view SVG. See [documentation decision](../../../docs/decisions/BIP-AMD-02-documentation-architecture.md). Review labels and layout in the actual repository renderer.
 
+## Run locally
+
+Download and extract the source tree from **Code → Download ZIP**, or clone this repository. From the folder containing pyproject.toml, use Python 3.12+. Run these commands in a macOS or Linux terminal.
+
+```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements-ci.txt
+python -m pip install --no-build-isolation .
+python -m pip check
+python -m unittest discover -s tests -v
+novatrust
+novatrust --remediate --output outputs/after
+```
+
+Each command prints a unique `Reports:` directory under its output root. Compare
+`results.json` and `results.md` in those two directories. The second run disables A01 in memory. The package includes the synthetic records. Reinstall after editing the source tree.
+
+```text
+PASS=6 FAIL=3 UNKNOWN=1 CTL01=FAIL storage=BLOCK
+PASS=7 FAIL=2 UNKNOWN=1 CTL01=PASS storage=BLOCK
+```
+
+A successful run exits 0 even with findings. Invalid inputs exit 2. Use only the directory printed
+by the successful invocation. Previous runs and legacy root files are historical.
+Supply synthetic v2 scenarios and the supported scanner sample with `--scenario PATH` and `--prowler PATH`.
+See [slice evidence and boundaries](../../../docs/engineering/nvt-5.md) for the control
+assumptions, framework mappings, scanner contract and remaining release gates.
