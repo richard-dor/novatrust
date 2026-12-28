@@ -40,8 +40,8 @@ M22 | [Machine-readable system security plan](../product/GHM-22-23-intake.md) | 
 M23 | [Defense subcontract assurance](../product/GHM-22-23-intake.md) | Extended development | Scoped | Pending
 M24 | [AI management system assurance](../product/GHM-24-intake.md) | Extended development | Scoped | Pending
 M25 | [Local agent governance](../../development/agent/demo.py) | Extended development | Implemented | Local demo only
-M26 | — | — | Unknown | —
-M27 | — | — | Unknown | —
+M26 | [AI vendor assessment and scoring rubric](../roadmap.md) | Extended development | Scoped | Pending
+M27 | [AI-assisted System Security Plan (SSP) review](../roadmap.md#m27-review-design) | Extended development | Scoped | Pending
 M28 | — | — | Unknown | —
 M29 | — | — | Unknown | —
 M30 | — | — | Unknown | —
