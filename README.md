@@ -6,7 +6,7 @@
 
 [Inspect access findings](docs/capabilities/samples/access.md) · [Browse capabilities](docs/capabilities/README.md) · [Open the testing workbook](docs/capabilities/samples/workbook.md) · [Offline explorer](docs/assets/visuals/explorer.html)
 
-**Development preview** · Python 3.12+ · Synthetic data · No live remediation or production deployment
+**M01–M14 accepted at synthetic MVP depth** · Python 3.12+ · Synthetic data · No live remediation or production deployment
 
 ## One fix, one changed result
 
@@ -29,9 +29,9 @@ Open **Offline explorer** above, choose **Download raw file** on GitHub, then op
 | [Evidence requests](docs/capabilities/samples/requests.md) | What an assessor needs to collect |
 | [Risk register](docs/capabilities/samples/risks.md) | How findings inform risk decisions |
 | [SOC 2 readiness kit](docs/capabilities/M02.md) | Readiness artifacts and limitations |
-| [OCCF register](data/occf/README.md) | 425 synthetic inclusion decisions. These are not 425 executable tests. |
+| [OCCF register](data/occf/README.md) | Spreadsheet-only OCCF design accepted. All 425 individual control reviews remain separate and pending. |
 
-**Planning snapshot · 27 December 2026.** Of 30 targets, 14 are in initial release scope and 12 are extended, including the M26 intake for AI vendor assessment. Four remain reserved. M26 is an intake item. The [snapshot catalog](https://github.com/richard-dor/novatrust/blob/27e639dbd32cf32767c11cb2e848aa4818b0124f/docs/capabilities/README.md) lists it as unknown. Scope does not establish acceptance.
+**28 December 2026 · [M01–M14 accepted at synthetic MVP depth](docs/capabilities/verification.md).** The 30 targets include 14 initial capabilities, 12 extended exercises or proposals and four reserved slots. M26 has an offline vendor questionnaire exercise. Acceptance covers synthetic examples only. Formal release remains on hold.
 
 ## Run Operation Customer Trust
 
