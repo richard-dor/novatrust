@@ -101,7 +101,7 @@ no assessment and makes no compliance determination.
 
 ## Diagram maintenance
 
-The [visual assets](docs/assets/visuals/) include the animation source and a standalone, editable explorer. The explorer uses a dated sample and runs offline. Its source links open GitHub. See the [maintenance notes](docs/assets/visuals/README.md) before changing sample data.
+The [animation source](docs/assets/visuals/animate.py) include the animation source and a standalone, editable explorer. The explorer uses a dated sample and runs offline. Its source links open GitHub. See the [maintenance notes](docs/assets/visuals/README.md) before changing sample data.
 
 The SVG files are rendered from adjacent Graphviz `.dot` sources. Edit the source and regenerate both in the same change, e.g. `dot -Tsvg docs/assets/diagrams/architecture.dot -o docs/assets/diagrams/architecture.svg`. Graphviz is documentation tooling only, not a new NovaTrust runtime dependency. No external renderer required to view SVG. See [documentation decision](docs/decisions/BIP-AMD-02-documentation-architecture.md). Review labels and layout in the actual repository renderer.
 
