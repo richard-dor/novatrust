@@ -39,7 +39,7 @@ You can start in a browser. All examples use synthetic data. No cloud account or
 3. **See how NovaTrust is built.** A single [Python package](pyproject.toml) contains modules for distinct assurance tasks. JSON Schema checks the structure of incoming records. The offline explorer uses HTML, CSS and JavaScript.
 4. **Explore the assurance frameworks.** See how [SOC 2 readiness](docs/capabilities/M02.md) and [payment card security scoping](docs/capabilities/M07.md) draw on common controls while keeping their evidence requirements distinct.
 
-> **Community Preview** · Use the individual files above today. **Code → Download ZIP** gives you the source tree. The separate Community Preview ZIP with **START-HERE.html** is awaiting release.
+> **[Download the Community Preview ZIP](https://github.com/richard-dor/novatrust/releases/download/v0.1.0-preview.1/NovaTrust-Community-Preview.zip)** · Extract the archive and open **START-HERE.html** in your browser. [Release notes and checksum](https://github.com/richard-dor/novatrust/releases/tag/v0.1.0-preview.1) · GitHub’s **Code → Download ZIP** contains the source tree.
 
 ## What you can work with
 

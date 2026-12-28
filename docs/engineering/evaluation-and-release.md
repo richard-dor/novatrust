@@ -13,7 +13,11 @@ population evaluation, accuracy, correlation, benchmarks, human governance,
 consumability measurements and release authorization remain open. Wave 1
 synthetic MVP acceptance alone cannot close RG01 or authorize a tag.
 
-## Required exit criteria
+## Community Preview approval · 28 December 2026
+
+Richard Dor authorized **v0.1.0-preview.1** as a GitHub pre-release for M01–M14 at synthetic MVP depth only. This narrow amendment permits this preview tag after passing CI and package verification. It does not waive or close any full-release criteria (RG01–RG10) or scale criteria (SG01–SG10). All 425 Orion control inclusion decisions remain pending individual review. No production readiness, live enforcement or certification is implied.
+
+## Required exit criteria for the full release
 
 | Gate | Required evidence | Current status |
 |---|---|---|

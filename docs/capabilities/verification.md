@@ -5,7 +5,7 @@ On 28 December 2026 the maintainer confirmed all three waves at synthetic MVP de
 - **M01–M05** · Eight Markdown and CSV samples reproduced exactly. Remediation moved one of ten outcomes from FAIL to PASS. One UNKNOWN remained.
 - **M06–M08** · Fictional underwriting, provisional payment scoping and training clauses. These exercises establish no legal or compliance conclusions.
 - **M09–M10** · Offline Prowler 5.5.0 fixture validated against py-ocsf-models 0.3.1 with Pydantic 1.10.21. The adapter accepted two valid projections and rejected twelve invalid inputs. No live monitoring. Catalog structure passed. Mappings remain draft.
-- **M11** · The private spreadsheet defines OCCF. Design acceptance leaves all 425 individual control decisions pending at this checkpoint.
+- **M11** · The public Orion spreadsheet records OCCF decisions. Design acceptance leaves all 425 individual control decisions pending at this checkpoint.
 - **M12–M14** · Simulated block, exception and expiry, five offline cross-source checks and a 20-slot ranking with a synthetic supplement. Live enforcement and authenticated provenance remain unverified.
 
 Targeted isolated runs passed 44 Wave 2 tests and 18 Wave 3 tests. These runs used selected files and do not establish a clean installation or release readiness.
@@ -20,7 +20,7 @@ not establish complete original GHM rubrics for these five capabilities.
 [Independent review of PR #3](https://github.com/richard-dor/novatrust/pull/3)
 accepted the five integrated kits at synthetic MVP depth. The Orion context
 differs from the original 40-person SaaS scenario. Full assignment acceptance
-and release approval remain outstanding.
+and full-release approval remain outstanding.
 
 ## Reproduce the published examples
 
