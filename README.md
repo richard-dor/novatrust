@@ -2,9 +2,15 @@
 
 # NovaTrust — An Enterprise Assurance System
 
-NovaTrust is an open-source GRC engineering lab for auditors, security engineers and anyone learning how to test controls. Follow a customer assurance request through [Orion Dynamics](docs/scenario/orion-dynamics.md), a fictional payments company. Inspect the evidence, challenge the findings and see what changes after a fix.
+NovaTrust is an open-source system for engineering **governance, risk and compliance (GRC)** across an enterprise. It connects the promises a company makes to customers with the systems it operates, the controls it relies on and the evidence behind its decisions.
 
-**[14 capabilities](docs/capabilities/README.md) · [425 control decisions](data/occf/README.md) · [30 roadmap targets](docs/roadmap.md) · [MIT](LICENSE)**
+In [Orion Dynamics](docs/scenario/orion-dynamics.md), a fictional payments company, a single finding can change a risk assessment, a contract negotiation and the answer a customer receives. Follow those connections across security, engineering, legal and audit, then test what changes when a team fixes the problem.
+
+**Created and maintained by [Richard Dor](https://www.linkedin.com/in/richarddor/)** · Inspired by the **Get Hired Month** series from the [GRC Engineering Club](https://grcengclub.com/).
+
+I built NovaTrust around one question. What if all the Club’s projects took place inside the same company, and evidence from one project became the starting point for the next?
+
+**[14 capabilities](docs/capabilities/README.md) · [425 control decisions](data/occf/README.md) · [30 roadmap targets](docs/roadmap.md) · [MIT license](LICENSE)**
 
 ## Start here
 
@@ -20,36 +26,55 @@ You can start in a browser. All examples use synthetic data. No cloud account or
 
 ## Operation Customer Trust
 
-A customer asks whether former employees can still sign in. The access review finds an active account for a departed employee and another account with unapproved privileges. Disable the first account, then check what you can honestly report back.
+**Can Orion support the security commitments in a new customer contract?** Sales needs an answer. Legal needs to know which terms Orion can accept. Security and engineering need to show what the controls actually did. The assurance team brings those views together.
 
-![A01 retest changes CTL01 only. Six passes become seven, three failures become two, one unknown remains.](docs/assets/visuals/retest.gif)
+![Orion connects customer commitments and system records through control tests, evidence review, risk decisions and remediation. The retest feeds back into the customer response.](docs/assets/visuals/customer-trust.svg)
 
-| Evidence | Baseline | Retest | What changed |
-|---|---|---|---|
-| E11 · Departed account | FAIL | PASS | A01 was disabled in memory. |
-| E12 · Privileged approval | FAIL | FAIL | A02 still lacks approval, even with MFA. |
-| E14 · Public evidence access | FAIL | FAIL | Public evidence access still fails its check. |
-| E20 · Audit history | UNKNOWN | UNKNOWN | The available evidence cannot establish a pass. |
+[Open the architecture animation](docs/assets/visuals/customer-trust.svg) · [Explore the system design](docs/architecture/logical-architecture.md) · [Inspect the evidence](docs/capabilities/samples/requests.md)
 
+1. **Define the promise.** Start with the [contract terms](docs/capabilities/M08.md). Identify the systems in scope and the controls that support each commitment.
+2. **Test the operating evidence.** Join workforce records with account permissions. Compare cloud settings with storage requirements. Keep missing evidence visible.
+3. **Decide what Orion can say.** A former employee still has access. A privileged account lacks approval. The evidence store permits public reads. Audit retention remains unproven. Trace the findings into the [risk register](docs/capabilities/samples/risks.md) before promising a customer that every control works.
+4. **Fix and retest.** Disable the former employee’s account in the simulation. Six passes become seven. Two failures and one unknown remain. The reviewer can now explain exactly which claim changed and which commitments still need work.
 
-**Six passes become seven.** Two failures and one unknown remain. Follow [E11 in the workbook](docs/capabilities/samples/workbook.md) to see why fixing one account leaves the other findings open.
+[Watch the ten checks change](docs/assets/visuals/retest.gif) · [Compare the access findings](docs/capabilities/samples/access.md)
 
 ## What you can work with
 
-| Area | Guides and exercises |
-|---|---|
-| Assurance fundamentals | [M01 ITGC testing](docs/capabilities/M01.md) · [M02 SOC 2 readiness](docs/capabilities/M02.md) · [M03 Access reviews](docs/capabilities/M03.md) · [M04 Evidence requests](docs/capabilities/M04.md) · [M05 Risk register](docs/capabilities/M05.md) |
-| Business decisions | [M06 Cyber risk memo](docs/capabilities/M06.md) · [M07 Payment scoping](docs/capabilities/M07.md) · [M08 Contract terms](docs/capabilities/M08.md) |
-| Controls and monitoring | [M09 Offline monitoring](docs/capabilities/M09.md) · [M10 Control catalog](docs/capabilities/M10.md) · [M11 Common controls](data/occf/README.md) |
-| Engineering | [M12 Policy simulation](docs/capabilities/M12.md) · [M13 Cross-source checks](docs/capabilities/M13.md) · [M14 Evidence quality](docs/capabilities/M14.md) |
+Each row connects a NovaTrust guide to the **Get Hired Month (GHM)** project that inspired it. The examples share Orion’s synthetic records. The [verification notes](docs/capabilities/verification.md) explain how far each exercise goes.
 
-**Orion Common Control Framework (OCCF)** is spreadsheet-only. Open the [public workbook](data/occf/OCCF.xlsx) or [CSV](data/occf/occf.csv). Filter by owner or scope, then use the **Basis** tab to investigate why a control was selected. All 425 decisions await individual review.
+| Domain | Guides and exercises | Get Hired Month project |
+|---|---|---|
+| Assurance | [M01 · IT general controls testing](docs/capabilities/M01.md) | **#01** · Testing workbook |
+| Assurance | [M02 · System and Organization Controls 2 (SOC 2) readiness](docs/capabilities/M02.md) | **#02** · 30-day readiness kit |
+| Identity | [M03 · User access reviews](docs/capabilities/M03.md) | **#03** · Access review automation |
+| Audit | [M04 · Evidence requests](docs/capabilities/M04.md) | **#04** · Auditor request tracker |
+| Risk | [M05 · Enterprise risk register](docs/capabilities/M05.md) | **#05** · Fintech risk assessment |
+| Risk | [M06 · Cyber risk memo](docs/capabilities/M06.md) | **#06** · Underwriting from a 10-K |
+| Compliance | [M07 · Payment security scoping](docs/capabilities/M07.md) | **#07** · Payment Card Industry Data Security Standard and SOC 2 overlap |
+| Legal | [M08 · Security terms and negotiation](docs/capabilities/M08.md) | **#08** · Contract playbook |
+| Cloud security | [M09 · Offline monitoring](docs/capabilities/M09.md) | **#09** · Continuous monitoring in Amazon Web Services |
+| Control design | [M10 · Machine-readable control catalog](docs/capabilities/M10.md) | **#10** · Automated catalog validation |
+| Control design | [M11 · Orion Common Control Framework](data/occf/README.md) | **#11** · One control, many frameworks |
+| Engineering | [M12 · Policy simulation](docs/capabilities/M12.md) | **#12** · Policy checks in delivery pipelines |
+| Engineering | [M13 · Cross-system data checks](docs/capabilities/M13.md) | **#13** · Compliance data pipeline |
+| Evidence | [M14 · Evidence quality and ranking](docs/capabilities/M14.md) | **#14** · Evidence system design |
 
-**[M01–M14 accepted at synthetic MVP depth](docs/capabilities/verification.md).** Acceptance covers the exercises above. It establishes no real-world compliance, live monitoring or production enforcement. Of 30 roadmap targets, 12 more are extended work and four are reserved. Formal release remains on hold.
+## Orion Common Control Framework
+
+The **Orion Common Control Framework (OCCF)** is Orion’s register of which safeguards it needs, why each belongs in scope and who should review it. It gives teams a common starting point when a customer contract, a security standard and an internal risk assessment ask for similar protections.
+
+For example, two reviewers might both ask how Orion removes access when someone leaves. Start with the same access review. Check whether the systems, people and dates match both requests before reusing the evidence. If the scope differs, record what still needs testing.
+
+The public register contains **425 inclusion decisions** across nine operating areas. Orion classified 100 as mandatory, adopted 44 voluntarily and selected 281 in response to risk. All 425 await individual review. The register tracks scope. Test results are recorded separately.
+
+[Open the OCCF workbook](data/occf/OCCF.xlsx) · [Browse the register as CSV](data/occf/occf.csv) · [How to read the decisions](data/occf/README.md)
+
+**Project status.** The first 14 capabilities have been accepted for the synthetic demonstration. The [roadmap](docs/roadmap.md) covers 30 targets in total. No live monitoring, production enforcement or certification is claimed.
 
 ## Run Operation Customer Trust
 
-Download and extract the source tree from **Code → Download ZIP**, or clone this repository. From the folder containing pyproject.toml, use Python 3.12+. The following commands use a POSIX shell.
+Download and extract the source tree from **Code → Download ZIP**, or clone this repository. From the folder containing pyproject.toml, use Python 3.12+. Run these commands in a macOS or Linux terminal.
 
 ```sh
 python -m venv .venv
@@ -63,8 +88,7 @@ novatrust --remediate --output outputs/after
 ```
 
 Each command prints a unique `Reports:` directory under its output root. Compare
-`results.json` and `results.md` in those two directories. The second run disables A01 in memory. The installed package includes
-the fixtures. Reinstall after editing the source tree.
+`results.json` and `results.md` in those two directories. The second run disables A01 in memory. The package includes the synthetic records. Reinstall after editing the source tree.
 
 ```text
 PASS=6 FAIL=3 UNKNOWN=1 CTL01=FAIL storage=BLOCK
@@ -77,48 +101,13 @@ Supply synthetic v2 scenarios and the supported scanner sample with `--scenario 
 See [slice evidence and boundaries](docs/engineering/nvt-5.md) for the control
 assumptions, framework mappings, scanner contract and remaining release gates.
 
+## Go deeper
 
-## Architecture and engineering references
+- [Enterprise blueprint](docs/architecture/enterprise-blueprint.md) · How Orion organizes its people, systems and responsibilities.
+- [System context](docs/architecture/system-context.md) · [Data flows](docs/architecture/data-architecture.md) · [Security boundaries](docs/architecture/security-and-trust-boundaries.md)
+- [Engineering guide](docs/assets/visuals/README.md) · Model validation, architecture decisions and visual maintenance.
+- [Contributing](.github/CONTRIBUTING.md) · [Report a security issue](.github/SECURITY.md) · [Change history](docs/CHANGELOG.md)
 
-[Target architecture diagram](docs/assets/diagrams/architecture.svg) · Planned relationships, separate from the runnable scenario.
+## License
 
-### Validate the S1 enterprise blueprint
-
-After installing with the commands above, run `python -m novatrust.blueprint`
-to reconcile the [synthetic S1 configuration](src/novatrust/data/orion-enterprise-blueprint.v1.json).
-The [003A interface and architecture](docs/architecture/enterprise-blueprint.md)
-describe the approved business model and outstanding assumptions. S1 validation
-is separate from the S0 assurance demonstration and creates no estate.
-
-### Validate common control contracts
-
-After installation, run `python -m novatrust.control_catalog --export-summary`
-for a synthetic example of one objective with two implementations. See the
-[003B1 contracts](docs/architecture/control-contracts.md) for revision checks,
-applicability, mapping direction and export restrictions. Validation performs
-no assessment and makes no compliance determination.
-
-| Start here | Purpose |
-|---|---|
-| [Decision index](docs/bootstrap-index.md) | Seven bootstrap decisions and three controlling amendments |
-| [Capability roadmap](docs/roadmap.md) | All thirty IDs; known vs unknown, initial depth |
-| [System context](docs/architecture/system-context.md) | Actors and systems |
-| [Logical architecture](docs/architecture/logical-architecture.md) | Module relationships |
-| [Future capability extension map](docs/architecture/future-capability-extension-map.md) | Historical planning map through M25 |
-| [Data architecture](docs/architecture/data-architecture.md) | Evidence model and flow |
-| [Security boundaries](docs/architecture/security-and-trust-boundaries.md) | Defensive design and tests |
-| [Scenario](docs/scenario/orion-dynamics.md) | Synthetic enterprise |
-| [Implementation handoff](docs/implementation-handoff.md) | Build sequence |
-| [Execution plan](docs/engineering/execution-plan.md) | Delivery work packages |
-| [Evaluation and release](docs/engineering/evaluation-and-release.md) | Outcome gates |
-| [GHM intake](docs/product/GHM-11-14-intake.md) | Original new capability targets |
-
-## Diagram maintenance
-
-The [animation source](docs/assets/visuals/animate.py) generates both GIFs. The explorer uses a dated sample and runs offline. Its source links open GitHub. See the [maintenance notes](docs/assets/visuals/README.md) before changing sample data.
-
-The SVG files are rendered from adjacent Graphviz `.dot` sources. Edit the source and regenerate both in the same change, e.g. `dot -Tsvg docs/assets/diagrams/architecture.dot -o docs/assets/diagrams/architecture.svg`. Graphviz is documentation tooling only, not a new NovaTrust runtime dependency. No external renderer required to view SVG. See [documentation decision](docs/decisions/BIP-AMD-02-documentation-architecture.md). Review labels and layout in the actual repository renderer.
-
-## Publication
-
-MIT is the accepted default for eligible original materials, subject to rights review and verified copyright holder. This public edition uses generic role/ID labels pending rights review. Working names are not legally cleared. No private collaboration URLs or source email contents are included. See [LICENSE](LICENSE) for eligible original material; third-party rights are not granted.
+Original project material is available under the [MIT license](LICENSE). Third-party materials retain their own terms. NovaTrust is an independent community project. All enterprise data is fictional.
