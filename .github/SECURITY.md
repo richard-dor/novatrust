@@ -1,3 +1,11 @@
 # Security
 
-NovaTrust is an experimental assurance engineering project, not a production service or certification. Do not submit real credentials, customer data, or live findings. Report vulnerabilities privately via GitHub's private vulnerability reporting if enabled; otherwise contact the repository maintainer privately before public disclosure. Do not include secrets in public issues. Security settings and supported versions will be documented after validation.
+NovaTrust is an experimental assurance engineering project. The Community Preview uses synthetic data and provides no production assurance or certification.
+
+## Report a vulnerability privately
+
+[Submit a private vulnerability report on GitHub](https://github.com/richard-dor/novatrust/security/advisories/new). You can also open the repository’s **Security** tab, select **Advisories** and choose **Report a vulnerability**.
+
+Include the release or commit, affected component, expected behavior, observed behavior and a minimal example using synthetic data. Richard Dor, the maintainer, handles triage. Follow up in the private advisory.
+
+Keep reports out of public issues, pull requests and community channels. Never include credentials, personal information, customer records or live findings.
