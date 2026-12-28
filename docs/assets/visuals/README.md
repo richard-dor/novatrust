@@ -1,6 +1,6 @@
 # NovaTrust visual walkthrough
 
-Open explorer.html locally. The evidence tab replays the public [test workbook](https://github.com/richard-dor/novatrust/blob/27e639dbd32cf32767c11cb2e848aa4818b0124f/docs/capabilities/samples/workbook.md). The architecture tab follows the [target graph](../../diagrams/architecture.dot). Select nodes to trace dependencies. No backend or network connection is needed to interact. Source links open GitHub.
+Open explorer.html locally. The evidence tab replays the public [test workbook](https://github.com/richard-dor/novatrust/blob/27e639dbd32cf32767c11cb2e848aa4818b0124f/docs/capabilities/samples/workbook.md). The architecture tab follows the [target graph](../diagrams/architecture.dot). Select nodes to trace dependencies. No backend or network connection is needed to interact. Source links open GitHub.
 
 ## Maintaining this snapshot
 
