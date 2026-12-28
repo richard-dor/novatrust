@@ -29,3 +29,21 @@ synthetic MVP acceptance alone cannot close RG01 or authorize a tag.
 | RG10 | Explicit authorization and verified release settings/tag | Pending |
 
 No fixed time ceiling. Record effort and blockers. Do not tag v0.1.0 if required gates fail unless the maintainer explicitly approves a further amendment. Original GHM assignment depth is not equivalent to initial acceptance. See [BOOT-06](../decisions/BIP-BOOT-06-mvp-specification.md), [AMD-01](../decisions/BIP-AMD-01-outcome-based-release.md) and [roadmap](../roadmap.md).
+
+## Following a synthetic result
+
+Run the [two CLI examples](../../README.md) and compare the evidence lineage
+tables. Join each result to its original observation by evidence ID in
+`results.json` under `lineage.slots`. A null slot means absent. Its date
+when present is the collection day. The result timestamp is the simulated
+evaluation cutoff. The v2 test set uses the catalog and the checks in
+[core.py](../../src/novatrust/core.py). Preserve the exact source revision
+with each report. Compare `lineage.original` with `results` to see the
+effect of the optional E11 simulation.
+
+The SHA-256 values identify parsed JSON serialized with Python's sorted keys,
+compact separators, default ASCII escaping and UTF-8 encoding. Recompute
+from trusted inputs to detect changes. Anyone able to replace both data and
+digests can recompute them. A source review flag identifies no reviewer.
+Use the [review queue](review-queue.md) for the separate fictional decision
+record, expiry and reopening. Neither operation grants real approval.
