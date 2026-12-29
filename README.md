@@ -25,7 +25,7 @@ I am building NovaTrust around a simple idea. Put the Club’s projects inside o
 > **Show me the JSON file.**  
 > *And please, don’t ask me “Who is JSON?”*
 
-**Project status.** The [Community Preview](https://github.com/richard-dor/novatrust/releases/tag/v0.1.0-preview.3) covers 14 capabilities demonstrated with synthetic data. It supports offline testing and review. Live monitoring, production enforcement and certification are outside its scope.
+**Project status.** The [Community Preview](https://github.com/richard-dor/novatrust/releases/tag/v0.1.0-preview.4) covers 14 capabilities demonstrated with synthetic data. It supports offline testing and review. Live monitoring, production enforcement and certification are outside its scope.
 
 ## NovaTrust architecture
 
@@ -49,7 +49,7 @@ The architecture connects three questions that different teams often answer sepa
 
 ## Start here
 
-**[Explore the architecture](https://novatrust.richarddor.com/#map)** · **[Browse the case studies](#what-you-can-work-with)** · **[Download the offline kit](https://github.com/richard-dor/novatrust/releases/download/v0.1.0-preview.3/NovaTrust-Community-Preview.zip)**
+**[Explore the architecture](https://novatrust.richarddor.com/#map)** · **[Browse the case studies](#what-you-can-work-with)** · **[Download the offline kit](https://github.com/richard-dor/novatrust/releases/download/v0.1.0-preview.4/NovaTrust-Community-Preview.zip)**
 
 Start in a browser. No installation, cloud account or credentials are required.
 
@@ -57,7 +57,7 @@ Start in a browser. No installation, cloud account or credentials are required.
 2. **Inspect the engineering.** The [Python package](pyproject.toml) organizes checks by task. JSON Schema defines the expected structure of incoming records. The explorer uses HTML, CSS and JavaScript and works online or offline.
 3. **Reproduce the results.** With Python 3.12 or later, follow the [local setup and run instructions](docs/assets/visuals/README.md#run-locally). Compare the results before and after a simulated change against the [testing workbook](docs/capabilities/samples/workbook.md).
 
-> **Work offline.** Download NovaTrust-Community-Preview.zip from the [release assets](https://github.com/richard-dor/novatrust/releases/tag/v0.1.0-preview.3), extract it and open START-HERE.html. GitHub’s Code → Download ZIP provides the source repository.
+> **Work offline.** Download NovaTrust-Community-Preview.zip from the [release assets](https://github.com/richard-dor/novatrust/releases/tag/v0.1.0-preview.4), extract it and open START-HERE.html. GitHub’s Code → Download ZIP provides the source repository.
 
 ## What you can work with
 
