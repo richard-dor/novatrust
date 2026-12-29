@@ -10,7 +10,7 @@ NovaTrust is an open-source enterprise assurance system for governance, risk man
 
 I am building NovaTrust around one question. What if all the Club’s projects took place inside the same company, and evidence from one project became the starting point for the next?
 
-**[14 capabilities](docs/capabilities/README.md) · [425 control decisions](data/occf/README.md) · [30 roadmap targets](docs/roadmap.md) · [MIT license](LICENSE)**
+**[Explore NovaTrust](https://novatrust.richarddor.com/) · [14 capabilities](docs/capabilities/README.md) · [425 control decisions](data/occf/README.md) · [30 roadmap targets](docs/roadmap.md) · [MIT license](LICENSE)**
 
 > **Plug and play, not prompt and pray!**
 
@@ -32,16 +32,16 @@ By connecting operational evidence with control performance, NovaTrust enables s
 
 ## Start here
 
-**[Explore the architecture](docs/assets/diagrams/architecture.svg)** · **[Open the testing workbook](docs/capabilities/samples/workbook.md)** · **[Get OCCF.xlsx](data/occf/OCCF.xlsx)**
+**[Explore the architecture](https://novatrust.richarddor.com/#map)** · **[Open the testing workbook](docs/capabilities/samples/workbook.md)** · **[Get OCCF.xlsx](data/occf/OCCF.xlsx)**
 
 You can start in a browser. All examples use synthetic data. No cloud account or credentials are needed.
 
-1. **Explore in your browser.** Open the [interactive explorer](docs/assets/visuals/explorer.html) on GitHub and choose **Download raw file**. Open the saved HTML and select **Retest A01**.
+1. **Explore in your browser.** Open [NovaTrust](https://novatrust.richarddor.com/), select a component or search by module. Try [user access reviews](https://novatrust.richarddor.com/#M03) to trace an exception from the source records to the reviewer’s decision.
 2. **Run with Python 3.12+.** Follow the [setup and run commands](docs/assets/visuals/README.md#run-locally) to execute ten checks, disable a departed employee’s account in memory and compare the results.
-3. **See how NovaTrust is built.** A single [Python package](pyproject.toml) contains modules for distinct assurance tasks. JSON Schema checks the structure of incoming records. The offline explorer uses HTML, CSS and JavaScript.
-4. **Explore the assurance frameworks.** See how [SOC 2 readiness](docs/capabilities/M02.md) and [payment card security scoping](docs/capabilities/M07.md) draw on common controls while keeping their evidence requirements distinct.
+3. **See how NovaTrust is built.** A single [Python package](pyproject.toml) contains modules for distinct assurance tasks. JSON Schema checks the structure of incoming records. The explorer works online and offline using HTML, CSS and JavaScript.
+4. **Explore the assurance frameworks.** See how [SOC 2 readiness](https://novatrust.richarddor.com/#M02) and [payment card security scoping](https://novatrust.richarddor.com/#M07) draw on common controls while keeping their evidence requirements distinct.
 
-> **[Download the Community Preview ZIP](https://github.com/richard-dor/novatrust/releases/download/v0.1.0-preview.2/NovaTrust-Community-Preview.zip)** · Extract the archive and open **START-HERE.html** in your browser. [Release notes and checksum](https://github.com/richard-dor/novatrust/releases/tag/v0.1.0-preview.2) · GitHub’s **Code → Download ZIP** contains the source tree.
+> **Work offline.** Open [Community Preview releases](https://github.com/richard-dor/novatrust/releases) and download **NovaTrust-Community-Preview.zip** from the latest preview’s assets. Extract the ZIP and open **START-HERE.html**. The release notes include the checksum. GitHub’s **Code → Download ZIP** contains the source tree.
 
 ## What you can work with
 
