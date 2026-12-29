@@ -2,50 +2,66 @@
 
 # NovaTrust — An Enterprise Assurance System
 
-NovaTrust is an open-source enterprise assurance system for governance, risk management, and compliance as code (GRC-as-Code). It translates business obligations into controls that teams can test and connects each risk decision to the evidence behind it. That gives executives, engineers and auditors a shared basis for judging where safeguards work and where the business remains exposed.
+What would governance, risk management and compliance (GRC) look like if we engineered them into the fabric of an enterprise from the ground up?
 
-[Orion Dynamics](docs/scenario/orion-dynamics.md), a fictional payments company, provides the enterprise setting. Its teams work from the same systems, contracts and operating records. When engineering uncovers a control gap, risk leaders can assess the exposure, legal counsel can reconsider a contractual commitment, and auditors can trace the decision back to its source.
+A company can pass an audit, run a polished trust portal, fill SharePoint with PDF policies and standard operating procedures, and go through the annual rituals of a SOC 2 examination and an ISMS review. It can still struggle to answer three basic questions about its ability to honor its commitments.
 
-**Created and maintained by [Richard Dor](https://www.linkedin.com/in/richarddor/)** · Inspired by the **Get Hired Month** series from the [GRC Engineering Club](https://grcengclub.com/).
+When a product or a requirement changes, which commitments are affected? Who owns the risk? What evidence would justify moving forward?
 
-I am building NovaTrust around one question. What if all the Club’s projects took place inside the same company, and evidence from one project became the starting point for the next?
+The answers are often scattered across contracts, system records, risk registers and audit files. Each time something changes, teams have to piece the story back together.
 
-**[Explore NovaTrust](https://novatrust.richarddor.com/) · [14 capabilities](docs/capabilities/README.md) · [425 control decisions](data/occf/README.md) · [30 roadmap targets](docs/roadmap.md) · [MIT license](LICENSE)**
+NovaTrust is an open-source project that brings those decisions into the design and operation of the business. It applies engineering practices to GRC. Teams define what a control must achieve, turn repeatable checks into code, and keep the evidence and reasoning behind each decision available for the next review.
 
-> **Plug and play, not prompt and pray!**
+[Orion Dynamics](docs/scenario/orion-dynamics.md) is the fictional payments company at the heart of NovaTrust. Its products, people, technology, suppliers and customer relationships give the work a common setting. Across that enterprise, the project explores how business leaders set risk priorities, legal teams negotiate commitments, engineers build controls and assurance teams evaluate whether they work.
 
-**Project status.** The first 14 capabilities have been accepted for the synthetic demonstration. The [roadmap](docs/roadmap.md) covers 30 targets in total. No live monitoring, production enforcement or certification is claimed.
+Created and maintained by [Richard Dor](https://www.linkedin.com/in/richarddor/) · Inspired by the [GRC Engineering Club](https://grcengclub.com/) and its Get Hired Month series.
+
+I am building NovaTrust around a simple idea. Put the Club’s projects inside one company and the work starts to connect. A decision about the scope of a service shapes what an engineer tests, what an auditor can rely on and what the company can promise a customer.
+
+> **Let’s retire checklist-driven compliance.**
+>
+> Fewer spreadsheets. Fewer screenshots. More APIs, structured data, executable controls and verifiable evidence.
+>
+> **Show me the JSON file.**  
+> *And please, don’t ask me “Who is JSON?”*
+
+**Project status.** The [Community Preview](https://github.com/richard-dor/novatrust/releases/tag/v0.1.0-preview.3) covers 14 capabilities demonstrated with synthetic data. It supports offline testing and review. Live monitoring, production enforcement and certification are outside its scope.
 
 ## NovaTrust architecture
 
-NovaTrust connects an enterprise’s commitments to the evidence that demonstrates its ability to honor them. A shared control model translates legal and regulatory obligations, contractual commitments, internal policies and risk appetite into measurable management system objectives that drive continual improvement, strengthen assurance and build trust.
+The architecture connects three questions that different teams often answer separately. What has the business committed to? How do its systems carry out those commitments? What would give a reviewer confidence in the result?
 
-By connecting operational evidence with control performance, NovaTrust enables security, engineering, legal, risk and business teams to assess exposure, make informed decisions, prioritize remediation and evaluate the effectiveness of enterprise governance.
+![NovaTrust architecture showing how business obligations and operating records inform control design, testing, evidence and risk decisions.](docs/assets/visuals/architecture-map.svg)
 
-![NovaTrust architecture. Business obligations and operating records feed a shared control model. Policy and testing produce evidence for assurance and risk decisions. The lower tiers distinguish development work from future plans.](docs/assets/visuals/architecture-map.svg)
+**Design.** Legal and regulatory requirements, contractual commitments, internal and external issues, and the organization’s risk appetite shape its assurance objectives. A shared control model identifies what each control protects, where it applies, who owns it and what evidence a reviewer needs.
 
-**Available today · M01–M14.** Fourteen capabilities share Orion’s business context. Teams can scope obligations, design controls, check access and configuration, assess evidence quality and document risk. The [system design](docs/architecture/logical-architecture.md) shows how the modules fit together. The [data architecture](docs/architecture/data-architecture.md) shows how to trace evidence to its source.
+**Implement.** Assurance engineers translate business objectives into durable operating practices, policy rules and repeatable checks. Comparing records across systems can reveal risks that each system, viewed separately, would miss.
 
-**In development · M15–M27.** Work spans audit evidence reuse, continuous monitoring, customer assurance, change management, security plans, supplier risk and artificial intelligence governance. M15–M24 have defined scopes. [Agent governance](development/agent/demo.py) and [AI vendor assessment](development/vendor/README.md) have local exercises outside the first 14. [M27](docs/roadmap.md#m27-review-design) will compare AI-assisted reviews of 30 System Security Plan statements with independent human assessments to identify when a reviewer must intervene.
+**Assure.** Reviewers judge the quality of the evidence separately from the performance of the control. A reliable record of a failure calls for corrective action. A weak record of success calls for better evidence. That distinction guides what teams fix, what they test again and when management should revisit the original decision.
 
-**Coming later · M28–M30.** Three roadmap slots remain open pending requirements.
+[System design](docs/architecture/logical-architecture.md) · [Data flows](docs/architecture/data-architecture.md) · [Capability roadmap](docs/roadmap.md)
+
+**Available today · M01–M14.** The preview combines working code, decision records and practitioner workpapers. The modules share Orion’s business context. Some connections are made by a reviewer comparing the workpapers. The architecture shows how the pieces fit together, including connections still to be built.
+
+**In development · M15–M27.** M15–M24 define further work in audit, monitoring, customer assurance, change management, security planning, supplier risk and artificial intelligence (AI) governance. [Agent governance](development/agent/demo.py) and [AI vendor assessment](development/vendor/README.md) have local exercises. [M27](docs/roadmap.md#m27-review-design) proposes comparing AI-assisted reviews of 30 System Security Plan statements with independent human judgments.
+
+**Coming later · M28–M30.** Three roadmap slots remain open.
 
 ## Start here
 
-**[Explore the architecture](https://novatrust.richarddor.com/#map)** · **[Open the testing workbook](docs/capabilities/samples/workbook.md)** · **[Get OCCF.xlsx](data/occf/OCCF.xlsx)**
+**[Explore the architecture](https://novatrust.richarddor.com/#map)** · **[Browse the case studies](#what-you-can-work-with)** · **[Download the offline kit](https://github.com/richard-dor/novatrust/releases/download/v0.1.0-preview.3/NovaTrust-Community-Preview.zip)**
 
-You can start in a browser. All examples use synthetic data. No cloud account or credentials are needed.
+Start in a browser. No installation, cloud account or credentials are required.
 
-1. **Explore in your browser.** Open [NovaTrust](https://novatrust.richarddor.com/), select a component or search by module. Try [user access reviews](https://novatrust.richarddor.com/#M03) to trace an exception from the source records to the reviewer’s decision.
-2. **Run with Python 3.12+.** Follow the [setup and run commands](docs/assets/visuals/README.md#run-locally) to execute ten checks, disable a departed employee’s account in memory and compare the results.
-3. **See how NovaTrust is built.** A single [Python package](pyproject.toml) contains modules for distinct assurance tasks. JSON Schema checks the structure of incoming records. The explorer works online and offline using HTML, CSS and JavaScript.
-4. **Explore the assurance frameworks.** See how [SOC 2 readiness](https://novatrust.richarddor.com/#M02) and [payment card security scoping](https://novatrust.richarddor.com/#M07) draw on common controls while keeping their evidence requirements distinct.
+1. **See the whole enterprise.** Open the [interactive explorer](https://novatrust.richarddor.com/). Use the architecture map to see how the domains relate, then select a module to inspect its work.
+2. **Inspect the engineering.** The [Python package](pyproject.toml) organizes checks by task. JSON Schema defines the expected structure of incoming records. The explorer uses HTML, CSS and JavaScript and works online or offline.
+3. **Reproduce the results.** With Python 3.12 or later, follow the [local setup and run instructions](docs/assets/visuals/README.md#run-locally). Compare the results before and after a simulated change against the [testing workbook](docs/capabilities/samples/workbook.md).
 
-> **Work offline.** Open [Community Preview releases](https://github.com/richard-dor/novatrust/releases) and download **NovaTrust-Community-Preview.zip** from the latest preview’s assets. Extract the ZIP and open **START-HERE.html**. The release notes include the checksum. GitHub’s **Code → Download ZIP** contains the source tree.
+> **Work offline.** Download NovaTrust-Community-Preview.zip from the [release assets](https://github.com/richard-dor/novatrust/releases/tag/v0.1.0-preview.3), extract it and open START-HERE.html. GitHub’s Code → Download ZIP provides the source repository.
 
 ## What you can work with
 
-Open a module to review the work and its supporting evidence. The final column identifies the corresponding Get Hired Month projects. See the [verification notes](docs/capabilities/verification.md) for the scope of each exercise.
+Each module opens a case study with the business question, the work performed and links to the supporting evidence. The four domains group the work by the decisions it supports. The final column traces each group to the original Get Hired Month projects.
 
 | Domains | Modules | Get Hired Month Reference |
 |---|---|---|
@@ -56,21 +72,24 @@ Open a module to review the work and its supporting evidence. The final column i
 
 ## Orion Common Control Framework
 
-The **Orion Common Control Framework (OCCF)** is Orion’s register of which safeguards it needs, why each belongs in scope and who should review it. It gives teams a common starting point when a customer contract, a security standard and an internal risk assessment ask for similar protections.
+**Do once, use many.**
 
-For example, two reviewers might both ask how Orion removes access when someone leaves. Start with the same access review. Check whether the systems, people and dates match both requests before reusing the evidence. If the scope differs, record what still needs testing.
+Several security standards, certification programs and customer contracts may require multi-factor authentication (MFA). If Orion creates a separate control for every mention of MFA, teams end up maintaining duplicate descriptions, collecting the same records and testing the same systems repeatedly.
 
-The public register contains 425 inclusion decisions across nine operating areas. Orion classified 100 as mandatory, adopted 44 voluntarily and selected 281 in response to risk. All 425 await individual review. The register tracks scope. Test results are recorded separately.
+The Orion Common Control Framework (OCCF) brings overlapping requirements together under a common control. Where requirements align, Orion can design, implement, operate and test the control once, then map the results to each obligation. Where a requirement goes further, such as requiring phishing-resistant authentication for administrators, the additional protection gets its own test.
+
+Orion recorded 425 inclusion decisions across nine operating areas. It classified 100 as mandatory, adopted 44 voluntarily and selected 281 in response to risk. All 425 await individual review. Inclusion establishes the proposed scope of a control. Separate testing establishes how well it operates.
 
 [Open the OCCF workbook](data/occf/OCCF.xlsx) · [Browse the register as CSV](data/occf/occf.csv) · [How to read the decisions](data/occf/README.md)
 
 ## Go deeper
 
-- [Enterprise blueprint](docs/architecture/enterprise-blueprint.md) · How Orion organizes its people, systems and responsibilities.
-- [System context](docs/architecture/system-context.md) · [Data flows](docs/architecture/data-architecture.md) · [Security boundaries](docs/architecture/security-and-trust-boundaries.md)
-- [Engineering guide](docs/assets/visuals/README.md) · Model validation, architecture decisions and visual maintenance.
-- [Contributing](.github/CONTRIBUTING.md) · [Report a security issue](.github/SECURITY.md) · [Change history](docs/CHANGELOG.md)
+- **Understand the business.** The [enterprise blueprint](docs/architecture/enterprise-blueprint.md) describes Orion’s people, systems and responsibilities. The [system context](docs/architecture/system-context.md) shows where they interact.
+- **Trace the evidence.** Follow [data flows](docs/architecture/data-architecture.md) and examine the [security and trust boundaries](docs/architecture/security-and-trust-boundaries.md) that shape what a reviewer can rely on.
+- **Inspect the implementation.** The [engineering guide](docs/assets/visuals/README.md) covers model validation, design decisions and visual maintenance. The [change history](docs/CHANGELOG.md) records how the project has evolved.
+- **Challenge and contribute to the work.** [Fork it.](https://github.com/richard-dor/novatrust/fork) Study it. Challenge it. Extend it. Make it your own. Give credit where it's due. And if it helps you land your next role, we'd genuinely love to hear about it. [Contribution guidelines](.github/CONTRIBUTING.md) · [Report a security issue privately](https://github.com/richard-dor/novatrust/security/advisories/new)
 
 ## License
 
-Original project material is available under the [MIT license](LICENSE). Third-party materials retain their own terms. NovaTrust is an independent community project. All enterprise data is fictional.
+NovaTrust is an independent community project. The [MIT license](LICENSE) covers original project material. Third-party materials retain their own terms. Orion Dynamics and its enterprise records are fictional.
+
