@@ -23,3 +23,36 @@ for(let doc of Object.values(pages))for(let [,link] of doc.matchAll(/href="#([^"
 assert(pages['m11-occf-xlsx'].includes('download="OCCF.xlsx"'))
 assert(!html.includes('<script src='))
 console.log('PASS: 30 roadmap slots, 27 named modules, 14 case studies, offline links, 9 architecture nodes, 10 checks.')
+
+// Check the offline explorer's evidence and navigation without executing browser code.
+const model = vm.runInNewContext(
+  script.split("$('query').addEventListener")[0] +
+  ';({views,routes,tracks,proof,detail,trace,enterprise,bench,outcomes})'
+)
+assert.deepEqual(Array.from(model.views), ['Enterprise','Architecture','Ecosystem','Engineering','Outcomes'])
+assert.equal(new Set(model.routes).size, 5)
+for (const route of model.routes) assert(!Object.hasOwn(groups,route), route)
+for (const kind of [0,1,2]) assert(model.tracks.some(t => t[0] === kind))
+for (const [index,track] of model.tracks.entries()) {
+  assert(track[7].every(n => n >= 1 && n <= 27))
+  assert(model.trace(index).includes(track[1]))
+  const destination = track[8].toLowerCase()
+  assert(Object.hasOwn(pages,destination) || /^(engineering|outcomes)-[0-2]$/.test(destination) || destination === 'm27', destination)
+}
+for (let n=1;n<=14;n++) {
+  assert(model.tracks.some(t => t[7].includes(n)), 'Missing connection for M'+n)
+  assert(model.detail(n).includes('href="#eco-'+n+'"'))
+}
+for (const [index,n] of [13,12,14].entries()) {
+  const [,source,file,moduleName] = model.proof[n]
+  assert(source.includes('def '))
+  assert(model.bench(index,false).includes(file+'.json'))
+  assert(model.bench(index,true).includes(moduleName+'.py'))
+  assert(model.enterprise(index).includes('Orion'))
+  const decision = ['BLOCK','EXCEPTION','BLOCK'][index]
+  assert.equal(model.proof[12][0][index].decision,decision)
+  assert(model.outcomes(index).includes(decision))
+}
+assert.equal(model.proof[13][0].rows.filter(r => r.person==='P005' && r.checks.separate_admins==='FAIL').length,2)
+assert.equal(model.proof[14][0].ranking.find(r=>r.id==='E11').score,4)
+console.log('PASS: five experiences, three relationship types, 14 connected modules and recorded decisions.')
