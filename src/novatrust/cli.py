@@ -3,6 +3,8 @@
 import argparse
 import json
 from collections import Counter
+from copy import deepcopy
+from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -11,6 +13,39 @@ from jsonschema import ValidationError
 from .contracts import DATA, load
 from .core import evaluate
 from .prowler import normalize
+
+
+def digest(value):
+    payload = json.dumps(value, sort_keys=True, separators=(",", ":"))
+    return sha256(payload.encode("utf-8")).hexdigest()
+
+
+def assessment(data, scanner, remediate):
+    baseline = evaluate(data)
+    evaluated = data
+    change = None
+    if remediate:
+        if baseline["results"][0]["status"] != "FAIL":
+            raise ValueError("expected a failed departed account check")
+        evaluated = deepcopy(data)
+        evaluated["evidence"]["E11"]["value"] = False
+        change = {"evidence": "E11", "from": True, "to": False}
+
+    report = evaluate(evaluated) if remediate else baseline
+    report["scanner"] = normalize(scanner)
+    report["lineage"] = {
+        "version": 1,
+        "test_set": "synthetic-v2",
+        "input_sha256": digest(data),
+        "evaluated_sha256": digest(evaluated),
+        "scanner_sha256": digest(scanner),
+        "controls_sha256": digest(report["controls"]),
+        "original": baseline["results"],
+        "slots": {row["evidence"]: data["evidence"].get(row["evidence"])
+                  for row in baseline["results"]},
+        "change": change,
+    }
+    return report
 
 
 def markdown(report):
@@ -60,6 +95,18 @@ def markdown(report):
     lines.extend(
         f"- {item['id']} scored {item['score']}/4" for item in report["ranking"]
     )
+    trace = report["lineage"]
+    lines.extend(["", "## Evidence lineage", "",
+                  f"Tests {trace['test_set']} · Input SHA-256 {trace['input_sha256']}", "",
+                  "Evidence | Source date | Original | Evaluated",
+                  "---|---|---|---"])
+    for before, after in zip(trace["original"], report["results"], strict=True):
+        key = before["evidence"]
+        slot = trace["slots"][key]
+        observed = slot["date"] if slot else "absent"
+        lines.append(f"{key} | {observed} | {before['status']} | {after['status']}")
+    if trace["change"]:
+        lines.extend(["", "Simulated retest only. E11 was changed in memory."])
     return "\n".join(lines) + "\n"
 
 
@@ -74,13 +121,7 @@ def main():
     args = parser.parse_args()
     try:
         data = load(args.scenario)
-        report = evaluate(data)
-        if args.remediate:
-            if report["results"][0]["status"] != "FAIL":
-                parser.error("expected a failed departed account check")
-            data["evidence"]["E11"]["value"] = False
-            report = evaluate(data)
-        report["scanner"] = normalize(load(args.prowler))
+        report = assessment(data, load(args.prowler), args.remediate)
         args.output.mkdir(parents=True, exist_ok=True)
         with TemporaryDirectory(prefix=".pending-", dir=args.output) as staging:
             pending = Path(staging) / "reports"
